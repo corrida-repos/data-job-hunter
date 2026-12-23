@@ -1,7 +1,13 @@
 name: Job hunter
 on:
   schedule:
-    - cron: '2-57/5 * * * *'
+    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
+  push:
+    paths:
+      - 'inbox/*.json'
+      - 'config/scheduler-heartbeat.json'
+  repository_dispatch:
+    types: [job-hunter-tick]
   workflow_dispatch:
     inputs:
       send:
@@ -23,30 +29,39 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       HUNTER_STATE_KEY: ${{ secrets.HUNTER_STATE_KEY }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      HUNTER_ALLOWED_RESIDENCE: ${{ secrets.HUNTER_ALLOWED_RESIDENCE }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt 'playwright>=1.50,<2'
       - name: Restore encrypted state
         run: |
           set -euo pipefail
           test -n "$HUNTER_STATE_KEY"
           mkdir -p state
-          latest=$(gh release view hunter-state --json assets --jq '[.assets[] | select(.name | startswith("state-"))] | sort_by(.createdAt) | last | .name // empty')
-          if [ -n "$latest" ]; then
-            gh release download hunter-state --pattern "$latest" --dir state
-            PYTHONPATH=src python -m job_hunter.snapshot decrypt "state/$latest" state/hunter.sqlite3
+          mapfile -t assets < <(gh release view hunter-state --json assets --jq '[.assets[] | select(.name | startswith("state-"))] | sort_by(.createdAt) | reverse | .[].name')
+          for name in "${assets[@]}"; do
+            if gh release download hunter-state --pattern "$name" --dir state && PYTHONPATH=src python -m job_hunter.snapshot decrypt "state/$name" state/restored.sqlite3; then
+              mv state/restored.sqlite3 state/hunter.sqlite3
+              echo "Restored durable snapshot $name"
+              break
+            fi
+            echo "::warning::Could not restore snapshot $name"
+          done
+          if [ "${#assets[@]}" -gt 0 ] && [ ! -f state/hunter.sqlite3 ]; then
+            echo 'Every saved snapshot failed validation.'
+            exit 1
           fi
       - name: Check due sources
         env:
-          SEND: ${{ github.event_name == 'schedule' || inputs.send }}
+          SEND: ${{ github.event_name != 'workflow_dispatch' || inputs.send }}
         run: |
           set -euo pipefail
           args=()
           if [ "$SEND" = "true" ]; then args+=(--send); fi
-          PYTHONPATH=src python -m job_hunter --workers 24 --limit 30 "${args[@]}"
+          PYTHONPATH=src python -m job_hunter --workers 32 --limit 40 --inbox inbox "${args[@]}"
       - name: Persist encrypted state
         if: always()
         run: |
@@ -58,3 +73,11 @@ jobs:
           gh release view hunter-state --json assets --jq '[.assets[] | select(.name | startswith("state-"))] | sort_by(.createdAt) | reverse | .[3:][] | .name' | while read -r old; do
             if [ -n "$old" ]; then gh release delete-asset hunter-state "$old" --yes; fi
           done
+      - name: Publish coverage and measured intervals
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -f state/hunter.sqlite3 ]; then exit 0; fi
+          PYTHONPATH=src python -m job_hunter.coverage --output state/coverage.md
+          gh release upload hunter-state state/coverage.md --clobber
+          cat state/coverage.md >> "$GITHUB_STEP_SUMMARY"
