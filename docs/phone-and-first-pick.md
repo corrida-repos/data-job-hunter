@@ -1,0 +1,116 @@
+# First alert setup and first-pick procedure
+
+## 1. Subscribe on your phone
+
+1. Install ntfy for Android or iOS.
+2. Add a topic subscription.
+3. Enter the exact private topic stored in the GitHub secret `NTFY_TOPIC`.
+4. Use the topic name only in ntfy and this private repository configuration. Do not publish it in issues, screenshots or source files.
+5. Enable notifications for the ntfy app and, on Android, disable battery optimization if alerts are delayed.
+
+The ntfy topic is already configured in the GitHub Actions runner as a repository secret. No topic value is stored in this repository.
+
+## 2. Trigger a test alert
+
+The safest end-to-end cloud test is a workflow dispatch:
+
+```powershell
+gh workflow run hunter.yml --repo corrida-repos/data-job-hunter -f send=true
+```
+
+Wait for the run to finish:
+
+```powershell
+gh run list --repo corrida-repos/data-job-hunter --workflow hunter.yml --limit 1
+```
+
+A test run may find no vacancy and therefore may send no alert. To test phone delivery directly, configure `NTFY_TOPIC` locally and run:
+
+```powershell
+$env:NTFY_TOPIC='your-private-topic'
+$env:PYTHONPATH='src'
+python -m job_hunter --test-notification
+```
+
+Confirm the phone receives a notification titled `Data Job Hunter test`. The test alert explicitly does not create a vacancy.
+
+## 3. Verify the GitHub secrets
+
+```powershell
+gh secret list --repo corrida-repos/data-job-hunter
+```
+
+The required secrets are:
+
+- `NTFY_TOPIC`: private ntfy subscription topic.
+- `HUNTER_STATE_KEY`: Fernet key used for encrypted runtime state.
+- `HUNTER_ALLOWED_RESIDENCE`: additional confirmed Portugal-compatible residence locations, if any.
+
+Do not print or copy secret values into chat, documentation or source files.
+
+## 4. Start the priority watch
+
+The active watchlist already contains 200 employers. The first pass should cover ranks 1–40:
+
+```powershell
+$env:PYTHONPATH='src'
+python -m job_hunter --force --rank 1 --rank 2 --rank 3 --rank 4 --rank 5 --rank 6 --rank 7 --rank 8 --rank 9 --rank 10
+```
+
+This is a local observation run and does not send unless `--send` is added. First run without `--send` to verify source behavior.
+
+The GitHub workflow already runs every five minutes and selects due sources, so normal cloud delivery uses `--send` automatically for scheduled and dispatched runs.
+
+## 5. Approve a real or synthetic LinkedIn hiring post
+
+LinkedIn personal timelines require reviewed or authorized evidence. Do not attempt to scrape LinkedIn without approval.
+
+Add one JSON file under `inbox/` using the format documented in `inbox/README.md`. The file must identify:
+
+- the employer in `company_id`;
+- a direct public post URL;
+- the verified watched author and LinkedIn profile;
+- the exact role;
+- verified publication evidence.
+
+The inbox run reconciles the post against official listing identity, such as a requisition ID or canonical application link, and deduplicates confirmed vacancies.
+
+## 6. Validate the first real pick
+
+A first alert is usable only when all of these are visible:
+
+- the role and employer;
+- direct official or application source link;
+- publication time or an explicit unconfirmed date;
+- confirmed and unconfirmed role conditions;
+- author identity for a timeline post;
+- source kind;
+- detection and delivery evidence.
+
+For an official listing, confirm that the URL is the employer or official ATS board, not an aggregator. For a social post, keep the original post link and reconcile it to the official listing when available.
+
+## 7. Confirm deduplication
+
+Observe the same vacancy through:
+
+1. a recruiter or hiring-manager post;
+2. the employer listing or ATS.
+
+The system should preserve both source links while sending one vacancy identity and one alert. Repeat observations must not send another pending alert.
+
+## 8. Monitor coverage
+
+Generate the coverage report locally:
+
+```powershell
+$env:PYTHONPATH='src'
+python -m job_hunter.coverage --output state/coverage.md
+```
+
+Interpret the results separately:
+
+- **Covered**: at least two successful recent checks for one source.
+- **Untracked, with a path to coverage**: the employer remains ranked, but the official board or recruiter channel needs follow-up.
+- **No viable coverage**: replacement requires documented evidence across official listings, LinkedIn Jobs, people timelines and credible third-party fallback.
+
+LinkedIn personal timelines remain unresolved until a permitted feed, approved API access or reviewed manual ingestion is available.

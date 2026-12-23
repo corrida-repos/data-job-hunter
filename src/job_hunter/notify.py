@@ -30,6 +30,25 @@ def publish(topic, message, title, link, sequence_id=None):
         return json.load(response)['id']
 
 
+def send_test(topic=None):
+    topic = topic or os.environ.get('NTFY_TOPIC')
+    if not topic:
+        raise RuntimeError('NTFY_TOPIC is not configured')
+    message = (
+        'Data Job Hunter test notification\n'
+        'This confirms ntfy publishing is working.\n'
+        'No vacancy alert was created.'
+    )
+    message_id = publish(
+        topic,
+        message,
+        'Data Job Hunter test',
+        'https://github.com/corrida-repos/data-job-hunter',
+        sequence_id='data-job-hunter-test',
+    )
+    return message_id
+
+
 def deliver(store, topic=None):
     topic = topic or os.environ.get('NTFY_TOPIC')
     if not topic:

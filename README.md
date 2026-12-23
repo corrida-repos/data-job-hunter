@@ -15,6 +15,18 @@ PYTHONPATH=src python -m job_hunter.coverage
 
 The `--send` flag enables delivery to `NTFY_TOPIC`. A run without this flag records observations without sending anything. All sources write their individual status, elapsed time and coverage evidence, including zero-vacancy successful checks. State lives in `state/hunter.sqlite3`. To enable the limited browser renderer, install Playwright and use a local Chrome/Chromium executable.
 
+### Test notification locally
+
+Set `NTFY_TOPIC` in the local terminal, then publish one test alert:
+
+```powershell
+$env:NTFY_TOPIC='your-private-topic'
+$env:PYTHONPATH='src'
+python -m job_hunter --test-notification
+```
+
+The command prints a JSON status and message ID. It does not create or modify a vacancy.
+
 ## Cloud runner
 
 GitHub Actions runs on standard public-repository Linux runners, requesting a five-minute schedule. Trigger on demand from the Actions page. An updated inbox file or recovery heartbeat also triggers execution. The scheduler selects due employers by overdue duration, limiting each pass to 40. Fast proven priority boards target five minutes, other priority boards 15 minutes, and remaining sources hourly. Actual intervals can differ and are published separately.

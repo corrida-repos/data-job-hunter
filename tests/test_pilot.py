@@ -8,6 +8,7 @@ from job_hunter.maintenance import apply_review
 from job_hunter.__main__ import run
 from job_hunter.data_roles import DataRoles
 from job_hunter.models import Job, utcnow
+from job_hunter.notify import send_test
 from job_hunter.social import ingest
 from job_hunter.store import Store
 
@@ -96,6 +97,19 @@ class Pilot(unittest.TestCase):
         self.assertFalse(self.role.family('Talent Pool: Data Engineer'))
         job=self.job(location='Portugal',metadata={'compensation':{'compensationTiers':[{'title':None,'components':[{'compensationType':'Salary','interval':'1 YEAR','currencyCode':'EUR','minValue':35000,'maxValue':50000}]}]}})
         self.assertIsNone(self.role.evaluate(job))
+
+    def test_test_notification_requires_topic(self):
+        with patch.dict('os.environ',{},clear=True):
+            with self.assertRaisesRegex(RuntimeError,'NTFY_TOPIC'):
+                send_test()
+
+    def test_test_notification_uses_sequence_and_topic(self):
+        with patch('job_hunter.notify.publish',return_value='test-message') as publish:
+            self.assertEqual(send_test(topic='private-topic'),'test-message')
+        args=publish.call_args.args
+        kwargs=publish.call_args.kwargs
+        self.assertEqual(args[0],'private-topic')
+        self.assertEqual(kwargs.get('sequence_id'),'data-job-hunter-test')
 
 if __name__=='__main__':
     unittest.main()

@@ -10,7 +10,7 @@ from .data_boards import DataFetcher
 from .data_roles import DataRoles, ORIGINS
 from .http import HttpClient
 from .models import utcnow
-from .notify import deliver
+from .notify import deliver, send_test
 from .posting_dates import publication_candidate
 from .store import Store
 from .social import ingest
@@ -102,7 +102,16 @@ def main():
     parser.add_argument('--ingest',type=Path,help='Import a verified announcement from an authorized source')
     parser.add_argument('--inbox',type=Path,help='Process reviewed announcement JSON files before scanning')
     parser.add_argument('--inbox-only',action='store_true')
+    parser.add_argument('--test-notification',action='store_true',
+                        help='Publish one test alert to NTFY_TOPIC and exit')
     args=parser.parse_args()
+    if args.test_notification:
+        try:
+            message_id=send_test()
+        except RuntimeError as error:
+            parser.error(str(error))
+        print(json.dumps({'status':'published','message_id':message_id}))
+        return
     companies=json.loads(args.config.read_text(encoding='utf-8-sig'))
     store=Store(args.state)
     if args.inbox:
