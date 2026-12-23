@@ -1,139 +1,161 @@
-"""Portugal data-role screening. Unknown conditions stay visible in the report."""
+"""One evidence-based screen for official listings and hiring announcements."""
+import os
 import re
 from .htmlutil import norm
 from .models import parse_date, utcnow
 from .residence import foreign_posting_location, incompatible_residence
 
-ROLE = re.compile(r'\b(?:data(?:base)?(?: [\w-]+){0,3} (?:engineer|architect)|analytics engineer|(?:lakehouse|etl|elt|pyspark|celonis|aws glue|big data|data integration|data pipeline) (?:developer|engineer|architect)|(?:cloud|solutions?|aws) architect|(?:engenheir[oa]|arquitet[oa]|programador) (?:de |de integracao de )?dados)\b')
+ORIGINS = {'LU','IS','CH','DK','NO','IE','BE','AT','NL','DE','GB','FI','SE','FR','ES','IT','PT'}
+ROLE = re.compile(r'\b(?:data(?:base)?(?: [\w-]+){0,3} (?:engineer|architect)|analytics engineer|(?:lakehouse|etl|elt|pyspark|celonis|aws glue|big data|data integration|data pipeline) (?:developer|engineer|architect)|(?:cloud|solutions?|aws) architect|(?:engenheir[oa]|arquitet[oa]|programador[ae]?) (?:de |de integracao de )?dados)\b')
 GENERIC = re.compile(r'\b(?:software|platform|infrastructure|integration|cloud|backend) engineer\b')
-DELIVERY = re.compile(r'\b(?:build\w*|implement\w*|design\w*|develop\w*|maintain\w*|operat\w*|constru\w*)\b[^.\n]{0,100}\b(?:data (?:pipelines?|platforms?|infrastructure|integration)|etl|elt|lakehouse|data lakes?|pipelines? de dados)\b')
+DELIVERY = re.compile(r'\b(?:build\w*|implement\w*|design\w*|develop\w*|maintain\w*|operat\w*|constru\w*|architect\w*|orchestrat\w*|transform\w*|desenvolv\w*)\b[^.\n]{0,160}\b(?:data (?:pipelines?|platforms?|infrastructure|integration|models?|warehouse)|etl|elt|lakehouse|data lakes?|pipelines? de dados)\b')
 SKILLS = ('AWS Glue', 'Apache Iceberg', 'PySpark', 'AWS', 'Terraform', 'Athena', 'S3', 'Celonis', 'ETL', 'Python', 'SQL')
 PT = r'\b(?:portugal|porto|lisbon|lisboa|braga|coimbra|aveiro)\b'
 MONEY = r'(?:€\s*|EUR\s*)(\d{2,3}(?:[., ]\d{3}|\s?[kK]))'
-BASE = re.compile(r'\b(?:annual base salary|base salary|salario base anual)\b', re.I)
+BASE = re.compile(r'\b(?:annual base salary|base salary|salario base anual|base pay|base compensation|salario base)\b', re.I)
+EXCLUDED_TITLE = re.compile(r'\b(?:manager|director|chief|head of|internship|intern|estagio|staff|principal|temporary|freelance|fixed.term|contractor|presales|pre.sales|talent pool|spontaneous application|speculative application|expression of interest)\b')
 
 
 def local_salary(job):
     """Only use explicit annual base evidence attributable to the PT location."""
-    country_codes = {norm(value) for value in job.countries if value}
-    location_is_pt = bool(re.fullmatch(r'(?:remote[, -]*)?(?:portugal|porto|lisboa|lisbon)(?:[ ,(-]*remote[)]?)?', norm(job.location)))
+    country_codes={norm(value) for value in job.countries if value}
+    loc=norm(job.location)
+    location_is_pt=bool(re.fullmatch(r'(?:remote[, -]*)?(?:portugal|pt|prt|porto|lisboa|lisbon)(?:[ ,(-]*remote[)]?)?',loc))
     if country_codes:
-        location_is_pt = country_codes <= {'pt', 'prt', 'portugal'}
-    salary = job.salary if isinstance(job.salary, dict) else {}
-    value = salary.get('value')
-    if location_is_pt and salary.get('currency') == 'EUR' and isinstance(value, dict) and value.get('unitText') == 'YEAR':
-        low = value.get('minValue', value.get('value'))
-        high = value.get('maxValue', value.get('value'))
-        if isinstance(low, (float, int)) and isinstance(high, (float, int)) and 0 < low <= high:
-            return low, high
+        location_is_pt=country_codes <= {'pt','prt','portugal'}
+    salary=job.salary if isinstance(job.salary,dict) else {}
+    value=salary.get('value')
+    if location_is_pt and salary.get('currency')=='EUR' and isinstance(value,dict) and value.get('unitText')=='YEAR':
+        low=value.get('minValue',value.get('value'))
+        high=value.get('maxValue',value.get('value'))
+        if isinstance(low,(float,int)) and isinstance(high,(float,int)) and 0<low<=high:
+            return low,high
+    tiers=(job.metadata.get('compensation') or {}).get('compensationTiers') or []
+    for tier in tiers:
+        title=norm(tier.get('title') or '')
+        if not (re.search(PT,title) or location_is_pt and len(tiers)==1):
+            continue
+        for component in tier.get('components',[]):
+            low,high=component.get('minValue'),component.get('maxValue')
+            if component.get('compensationType')=='Salary' and component.get('interval')=='1 YEAR' and component.get('currencyCode')=='EUR' and isinstance(low,(int,float)) and isinstance(high,(int,float)) and 0<low<=high:
+                return low,high
     for line in job.description.splitlines():
-        if re.search(r'total (?:pay|compensation)|depending on (?:country|location)|\bOTE\b', line, re.I):
+        text=norm(line)
+        if re.search(r'total (?:pay|compensation)|depending on (?:country|location)|\bote\b|on.target earnings',text):
             continue
-        if not BASE.search(line) or not re.search(r'annual|per year|/year|anual|por ano', line, re.I):
+        if not BASE.search(text) or not re.search(r'annual|per year|/year|anual|por ano',text):
             continue
-        if not re.search(PT, norm(line)) and not location_is_pt:
+        if not re.search(PT,text) and not location_is_pt:
             continue
-        if re.search(r'global|worldwide|total compensation|on.target earnings|\bOTE\b|\b(?:US|UK|Germany|Spain)\b', line, re.I):
+        if re.search(r'global|worldwide|\b(?:us|uk|germany|spain)\b',text) and (not re.search(PT,text) or len(re.findall(MONEY,line,re.I))>2):
             continue
-        amounts = re.findall(MONEY, line, re.I)
-        # Ranges may omit the second currency symbol.
+        amounts=re.findall(MONEY,line,re.I)
         if amounts:
-            tail = re.search(MONEY + r'\s*(?:-|–|to)\s*(?:€|EUR)?\s*(\d{2,3}(?:[., ]\d{3}|\s?k))', line, re.I)
-            values = [int(re.sub(r'[^0-9]', '', a)) * (1000 if 'k' in a.lower() else 1) for a in (tail.groups() if tail else amounts)]
-            return (0, max(values)) if re.search(r'up to|maximum',line,re.I) else (min(values),max(values))
+            tail=re.search(MONEY+r'\s*(?:-|–|to)\s*(?:€|EUR)?\s*(\d{2,3}(?:[., ]\d{3}|\s?k))',line,re.I)
+            values=[int(re.sub(r'[^0-9]','',a))*(1000 if 'k' in a.lower() else 1) for a in (tail.groups() if tail else amounts)]
+            return (0,max(values)) if re.search(r'up to|maximum|ate',text) else (min(values),max(values))
     return None
 
 
+def experience_requirement(description):
+    """Extract clearly expressed minimums, avoiding explicit optional experience."""
+    values=[]
+    optional=False
+    for original in re.split(r'[\n;.!?]+',description):
+        line=norm(original)
+        if re.search(r'^(?:nice to have|preferred qualifications|desirable|optional|a plus)\b',line):
+            optional=True
+        if re.search(r'^(?:required|requirements|minimum qualifications|must have|essential)\b',line):
+            optional=False
+        if optional or re.search(r'\b(?:preferred|desirable|nice to have|a plus|ideally)\b',line):
+            continue
+        matches=re.findall(r'\b(\d{1,2})\s*(?:[-–—]|to|a)\s*\d{1,2}\s*(?:years?|anos?)\b',line)
+        without_ranges=re.sub(r'\b\d{1,2}\s*(?:[-–—]|to|a)\s*\d{1,2}\s*(?:years?|anos?)\b','',line)
+        matches+=re.findall(r'\b(\d{1,2})\s*\+?\s*(?:years?|anos?)\s*(?:of |de )?(?:hands.on |professional |relevant |commercial |data engineering )?(?:experience|experiencia)\b',without_ranges)
+        matches+=re.findall(r'\b(?:minimum(?: of)?|at least|requires?|minimo(?: de)?|pelo menos)\s*(\d{1,2})\s*\+?\s*(?:years?|anos?)\b',without_ranges)
+        values.extend(map(int,matches))
+    return max(values) if values else None
+
+
 class DataRoles:
-    def family(self, title):
-        title = norm(title)
-        if re.search(r'\b(?:manager|director|chief|head of|internship|estagio|staff|principal|temporary|freelance|fixed.term|contractor|presales|pre.sales)\b', title):
-            return False
-        return bool(ROLE.search(title) or GENERIC.search(title))
+    def family(self,title):
+        title=norm(title)
+        return not EXCLUDED_TITLE.search(title) and bool(ROLE.search(title) or GENERIC.search(title))
 
-    def evaluate(self, job):
-        title, text, loc = map(norm, (job.title, job.description, job.location))
-        questions = job.metadata.get("application_questions", [])
-        required_questions = " ".join(q.get("label", "") + " " + q.get("description", "") for q in questions if q.get("required"))
-        text += " " + norm(required_questions)
-        if job.metadata.get("origin") and job.metadata["origin"] not in {"LU", "IS", "CH", "DK", "NO", "IE", "BE", "AT", "NL", "DE", "GB", "FI", "SE", "FR", "ES", "IT", "PT"}:
+    def evaluate(self,job):
+        title,text,loc=map(norm,(job.title,job.description,job.location))
+        questions=job.metadata.get('application_questions',[])
+        required_questions='\n'.join(q.get('label','')+' '+(q.get('description') or '') for q in questions if q.get('required'))
+        text += ' '+norm(required_questions)
+        origin=job.metadata.get('origin')
+        if origin and origin not in ORIGINS or not self.family(title):
             return None
-        needs_scope = not ROLE.search(title) or bool(re.search(r'analytics engineer|solutions? architect|cloud architect', title))
-        if not self.family(title) or needs_scope and not DELIVERY.search(text) and job.detail_ok:
+        if job.metadata.get('known_recommendation') is not None and job.metadata['known_recommendation']<=40:
             return None
-        if re.search(r'(?:not remote|no remote work|cannot work remotely|requires? relocation|must relocate|fixed.term|temporary project|independent contractor|contrato de prestacao de servicos)', text):
+        needs_scope=not ROLE.search(title) or bool(re.search(r'analytics engineer|solutions? architect|cloud architect|aws architect',title))
+        substantive=bool(DELIVERY.search(text))
+        if needs_scope and not substantive and (job.detail_ok or GENERIC.search(title)):
             return None
-        if re.search(r'\b(?:main focus|primary responsibility)\b.{0,50}(?:dashboards|reporting)', text):
+        if re.search(r'\b(?:main focus|primary responsibility)\b.{0,50}(?:dashboards|reporting)',text):
             return None
-        expiry = parse_date(job.valid_through)
-        if expiry and expiry <= utcnow():
+        employment=norm(str(job.metadata.get('employment_type') or ''))
+        if re.search(r'(?:not remote|no remote work|cannot work remotely|requires? relocation|must relocate|fixed.term(?: contract| role| employment)|temporary project|independent contractor|contrato de prestacao de servicos|contrato a termo certo|freelance only|b2b only)',text) or re.search(r'\bcontract\b|contractor|freelance|temporary|fixed.term|part.?time|internship|^intern$',employment):
             return None
-        countries = {norm(c) for c in job.countries if c}
-        portugal = bool(countries & {'pt', 'prt', 'portugal'} or re.search(PT, loc) or re.search(r'remote (?:from|within|in) portugal', text))
-        if (countries and not countries & {'pt', 'prt', 'portugal'}) or (not portugal and foreign_posting_location(loc)):
+        if re.search(r'\b(?:on.?site only|fully on.?site|part.time only|part.time position|part.time employment|tempo parcial)\b',text+' '+loc) or norm(job.workplace) in ('onsite','on-site'):
             return None
-        if incompatible_residence(job.description + '\n' + required_questions, ['Portugal', 'Porto', 'Braga']) or re.search(r'excluding portugal|except portugal|cannot hire in portugal', text):
+        expiry=parse_date(job.valid_through)
+        if expiry and expiry<=utcnow():
             return None
-        if re.search(r'\b(?:on.?site only|fully on.?site|freelance only|b2b only|fixed.term contract|contrato a termo certo)\b', text+' '+loc) or norm(job.workplace) in ('onsite','on-site'):
+        countries={norm(c) for c in job.countries if c}
+        eligible_codes={'pt','prt','portugal'}
+        portugal=bool(countries&eligible_codes or loc in eligible_codes or re.search(PT,loc) or re.search(r'remote (?:from|within|in) portugal|based in portugal|resid\w* in portugal',text))
+        broad={'eu','eea','europe','european union','european economic area','worldwide','global','emea'}
+        if countries and not countries & (eligible_codes|broad) or not portugal and foreign_posting_location(loc):
             return None
-        years = re.search(r'(?:(?:minimum (?:of )?|at least |requires? )(\d+)\+? years|(?<!\d)(\d+)\+? years (?:of )?(?:professional |relevant |data engineering )?experience (?:required|is required))', text)
-        minimum = int(next(filter(None, years.groups()))) if years else None
-        single_year_text = re.sub(r'\b\d+\s*(?:-|–|to)\s*\d+ years', '', text)
-        requirements = [int(value) for value in re.findall(r'\b(\d+)\+? years (?:of )?(?:hands.on |professional |relevant |commercial |data engineering )?experience\b', single_year_text)]
-        ranges = [int(value) for value in re.findall(r'\b(\d+)\s*(?:-|–|to)\s*\d+ years (?:of )?experience', text)]
-        if requirements or ranges:
-            minimum = max([minimum or 0, *requirements, *ranges])
-        if minimum is not None and minimum > 4:
+        allowed=['Portugal',*filter(None,os.environ.get('HUNTER_ALLOWED_RESIDENCE','').split(','))]
+        if incompatible_residence(job.description+'\n'+required_questions,allowed) or re.search(r'excluding portugal|except portugal|cannot hire in portugal|not eligible.*portugal',text):
             return None
-        remote = norm(job.workplace) == 'remote' or bool(re.search(r'\bremote\b', loc) or re.search(r'fully remote|remote (?:from|within|in) portugal', text))
-        salary = local_salary(job)
-        if salary and salary[1] < 55000:
+        for q in questions:
+            if q.get('required') and re.search(r'\b(?:do you (?:live|reside)|are you (?:based|located|resident|living)) (?:in|near|local to) (?:lisbon|lisboa)\b',norm(q.get('label',''))) and not any(norm(place) in {'lisbon','lisboa'} for place in allowed):
+                return None
+        minimum=experience_requirement(job.description+'\n'+required_questions)
+        if minimum is not None and minimum>4:
             return None
-        common = []
-        if not job.detail_ok or job.metadata.get('application_requirements_checked') is False:
-            common.append('full requirements')
-        if not portugal:
-            common.append('Portugal eligibility')
-        if not remote:
-            common.append('remote arrangement')
-        if not re.search(r'permanent (?:employment|contract|role|position)|indefinite (?:employment|contract)|contrato sem termo', text):
-            common.append('indefinite employment')
-        if re.search(r'(?:(?:fluent|proficient|native|fluency|proficiency) (?:in )?(?:german|french|dutch)|(?:german|french|dutch) (?:language )?(?:is )?(?:mandatory|required)|(?:alemao|frances|neerlandes) (?:obrigatorio|obrigatoria))', text):
+        if re.search(r'(?:(?:fluent|proficient|native|fluency|proficiency) (?:in )?(?:german|french|dutch)|(?:german|french|dutch) (?:language )?(?:is )?(?:mandatory|required)|(?:alemao|frances|neerlandes) (?:obrigatorio|obrigatoria))',text):
             return None
-        if not DELIVERY.search(text) or re.search(r'\bsenior\b|architect', title) and minimum is None:
-            common.append('responsibilities and experience level')
-        if minimum is None and (not re.search(r'\bmid(?:dle)?[- ]?level|\bintermediate|\bassociate|\bmedior', title+' '+text) and not re.search(r'\b[1-4]\+? years (?:of )?(?:relevant |professional |data engineering )?experience', text)):
-            if 'responsibilities and experience level' not in common:
-                common.append('experience level')
-        missing = common.copy()
-        if not salary or salary[0] < 55000:
-            missing.append('Portugal base salary')
-        if re.search(r'\b(?:part.time only|part.time position|part.time employment|tempo parcial)\b', text):
+        if re.search(r'(?:office|on.site).{0,30}(?:every week|weekly|[1-5] days? (?:a|per) week)|(?:[1-5] days? (?:a|per) week).{0,30}(?:office|on.site)|(?:mandatory|required) on.call rotation|participat\w* in (?:an? )?on.call rotation',text) and not re.search(r'no (?:mandatory |required )?office attendance|no on.call rotation',text):
             return None
-        if not re.search(r'full.time|tempo inteiro', text):
-            missing.append('full-time')
-        if not re.search(r'health insurance|medical insurance|seguro de saude', text):
-            missing.append('health insurance')
-        if re.search(r'(?:office|on.site).{0,30}(?:every week|weekly|[1-5] days? (?:a|per) week)|(?:[1-5] days? (?:a|per) week).{0,30}(?:office|on.site)|(?:mandatory|required) on.call rotation|participat\w* in (?:an? )?on.call rotation', text):
+        if re.search(r'\b(?:[5-9]|[1-9]\d) weeks (?:of )?(?:business )?travel per year|\b(?:[2-9]\d|1[0-9])% travel required',text):
             return None
-        if re.search(r'\b(?:[5-9]|[1-9]\d) weeks (?:of )?(?:business )?travel per year|\b(?:[2-9]\d|1[0-9])% travel required', text):
+        salary=local_salary(job)
+        if salary and salary[1]<55000:
             return None
-        checks = {
-            'office attendance': r'no (?:mandatory |required )?office (?:visits|attendance)|no office attendance required',
-            'travel': r'no (?:business )?travel (?:is )?required|up to (?:four|[1-4]) weeks (?:of )?travel per year',
-            'team time zone': r'(?:team|working hours).{0,35}(?:\b(?:cet|cest|wet|west)\b|utc[+-][012]\b)',
-            'work–life balance': r'no on.call.{0,80}no (?:overtime|out.of.hours)',
+        remote=bool(norm(job.workplace)=='remote' or re.search(r'\b(?:fully remote|remote)\b',loc) or re.search(r'fully remote|remote (?:from|within|in) portugal',text))
+        permanent=bool(re.search(r'permanent\s*[-–]?\s*(?:employment|contract|role|position|full.time)|indefinite (?:employment|contract)|contrato sem termo|contrato indeterminado',text) or 'permanent' in employment or 'indefinite' in employment)
+        full_time=bool(re.search(r'full.?time|tempo inteiro',text+' '+employment))
+        checks={
+            'role scope':bool(ROLE.search(title) and not needs_scope or substantive),
+            'full requirements':bool(job.detail_ok and job.metadata.get('application_requirements_checked') is not False),
+            'Portugal eligibility':portugal,
+            'remote arrangement':remote,
+            'indefinite employment':permanent,
+            'experience ceiling':minimum is not None and minimum<=4,
+            'Portugal base salary':bool(salary and salary[0]>=55000),
+            'full-time':full_time,
+            'health insurance':bool(re.search(r'health insurance|medical insurance|private healthcare|seguro de saude|seguro medico',text)),
+            'office attendance':bool(re.search(r'no (?:mandatory |required )?office (?:visits|attendance|days)|no office attendance required|office.*optional',text)),
+            'business travel':bool(re.search(r'no (?:business )?travel (?:is )?required|up to (?:four|[1-4]) weeks (?:of )?travel per year',text)),
+            'team time zone':bool(re.search(r'(?:team|working hours).{0,35}(?:\b(?:cet|cest|wet|west)\b|utc[+-][012]\b)',text)),
+            'routine on-call':bool(re.search(r'no (?:routine |mandatory )?on.call|on.call (?:is )?not required',text)),
+            'routine overtime/out-of-hours':bool(re.search(r'no (?:routine |mandatory )?(?:overtime|out.of.hours)',text)),
+            'flexible hours':bool(re.search(r'flexible (?:working )?hours|flexitime|horario flexivel',text)),
+            'autonomy':bool(re.search(r'\bautonomy|autonomia|self.directed|self.managed\b',text)),
+            'uninterrupted leave':bool(re.search(r'uninterrupted (?:leave|holidays)|disconnect (?:during|on) (?:leave|holiday)',text)),
+            'employer origin':origin in ORIGINS,
         }
-        missing.extend(label for label, pattern in checks.items() if not re.search(pattern, text))
-        # Never infer a corporate origin or Glassdoor score from the location of a job.
-        if job.metadata.get('known_recommendation') is not None and job.metadata['known_recommendation'] <= 40:
-            return None
-        if not job.metadata.get('standard_origin_verified'):
-            missing.append('employer origin')
-        if not re.search(r'flexible (?:working )?hours', text) or not re.search(r'uninterrupted (?:leave|holidays)|disconnect (?:during|on) (?:leave|holiday)', text):
-            missing.append('team hours, autonomy and leave practices')
-        return self.result(job, missing, 'potential' if missing else 'confirmed', salary)
-
-    def result(self, job, missing, route, salary):
-        skills = [s for s in SKILLS if re.search(r'\b'+re.escape(s)+r'\b', job.description, re.I)]
-        return {'unknown': missing, 'status': route, 'skills': skills, 'salary': salary}
+        if re.search(r'\b(?:[1-5] days? (?:per|a) month|monthly office|mandatory office visits)\b',text):
+            checks['office attendance']=False
+        confirmed=[label for label,value in checks.items() if value]
+        unknown=[label for label,value in checks.items() if not value]
+        skills=[s for s in SKILLS if re.search(r'\b'+re.escape(s)+r'\b',job.description,re.I)]
+        return {'unknown':unknown,'confirmed':confirmed,'status':'potential' if unknown else 'confirmed','skills':skills,'salary':salary,'minimum_years':minimum}

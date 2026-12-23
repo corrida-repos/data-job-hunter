@@ -3,7 +3,6 @@ import json
 import re
 import time
 from collections import deque
-from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit, unquote, urlencode
 
 from lxml import etree, html
@@ -13,29 +12,6 @@ from .htmlutil import document, from_schema, jsonld_nodes, norm, plain
 from .http import FetchError
 from .models import canonical_url
 from .posting_dates import enrich_dates
-
-
-def employers(config):
-    config = Path(config)
-    existing = {c['id']: c for c in json.loads((config / 'companies.json').read_text())}
-    rows = json.loads((config / 'data-employers.json').read_text())
-    if ([c['rank'] for c in rows] != list(range(1, 201))
-            or len({c['careers_url'] for c in rows}) != 200
-            or len({norm(c['name']) for c in rows}) != 200):
-        raise ValueError('Expected 200 distinct ranked companies and career pages')
-    rows = [row for row in rows if not (row.get('exclude_by_request') or row.get('exclude_for_layoffs'))]
-    for row in rows:
-        row['id'] = 'data-' + re.sub(r'[^a-z0-9]+', '-', norm(row['name'])).strip('-')
-        if 'source_ref' in row:
-            row.setdefault('source', dict(existing[row['source_ref']]['source']))
-        row.setdefault('source', {'adapter': 'career_site'})
-        source = row['source']
-        if source.get('kind') == 'teamtailor':
-            source['adapter'] = 'teamtailor'
-        if source['adapter'] in {'career_site', 'rendered_site'}:
-            source.setdefault('max_pages', 10)
-        source.setdefault('budget_seconds', 120)
-    return rows
 
 
 # On unknown sites only follow vacancy navigation and plausible job details.

@@ -1,5 +1,7 @@
 """Render public JS listings when static discovery cannot find vacancy links."""
 import re
+import os
+from pathlib import Path
 import shutil
 import threading
 import time
@@ -12,7 +14,10 @@ _slots = threading.BoundedSemaphore(3)
 
 def rendered_listing(url, client):
     from playwright.sync_api import sync_playwright
-    executable = shutil.which('google-chrome') or shutil.which('chromium')
+    executable = os.environ.get('CHROME_PATH') or shutil.which('google-chrome') or shutil.which('chromium')
+    if not executable and os.name == 'nt':
+        candidate = Path(os.environ.get('ProgramFiles', 'C:/Program Files')) / 'Google/Chrome/Application/chrome.exe'
+        if candidate.exists(): executable = str(candidate)
     if not executable:
         raise RuntimeError('Chrome unavailable')
     # Load script dependencies referenced by the official listing. Do not let

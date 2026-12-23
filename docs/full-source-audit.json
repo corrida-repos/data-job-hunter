@@ -1,0 +1,4030 @@
+{
+  "date": "2026-12-23",
+  "environment": "local Windows pilot",
+  "employers": [
+    {
+      "company": "lastminute.com",
+      "company_id": "data-lastminute-com",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.26,
+      "elapsed_with_screen_seconds": 0.261008,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/lastminutecom/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "Revolut",
+      "company_id": "data-revolut",
+      "adapter": "revolut_jobs",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.07,
+      "elapsed_with_screen_seconds": 1.072253,
+      "messages": [
+        "HTTP 403: https://www.revolut.com/en-PT/careers/"
+      ],
+      "source_urls": [
+        "https://www.revolut.com/en-PT/careers/"
+      ]
+    },
+    {
+      "company": "Typeform",
+      "company_id": "data-typeform",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 6,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.17,
+      "elapsed_with_screen_seconds": 1.171475,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/typeform/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Paddle",
+      "company_id": "data-paddle",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 10,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.19,
+      "elapsed_with_screen_seconds": 1.192507,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/paddle?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "DEUS",
+      "company_id": "data-deus",
+      "adapter": "teamtailor",
+      "status": "robots_denied",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.06,
+      "elapsed_with_screen_seconds": 0.059299,
+      "messages": [
+        "robots.txt disallows this URL: https://talent.deus.ai/jobs"
+      ],
+      "source_urls": [
+        "https://talent.deus.ai/jobs"
+      ]
+    },
+    {
+      "company": "DareData",
+      "company_id": "data-daredata",
+      "adapter": "html",
+      "status": "limited",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.41,
+      "elapsed_with_screen_seconds": 1.41262,
+      "messages": [
+        "Careers page monitored; spontaneous applications only, no enumerated vacancy feed"
+      ],
+      "source_urls": [
+        "https://www.daredata.ai/about/careers"
+      ]
+    },
+    {
+      "company": "Coverflex",
+      "company_id": "data-coverflex",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 5,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.44,
+      "elapsed_with_screen_seconds": 1.438018,
+      "messages": [],
+      "source_urls": [
+        "https://careers.coverflex.com/jobs"
+      ]
+    },
+    {
+      "company": "Keyrus",
+      "company_id": "data-keyrus",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 3,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.56,
+      "elapsed_with_screen_seconds": 1.560799,
+      "messages": [],
+      "source_urls": [
+        "https://jobs.keyrus.pt/jobs"
+      ]
+    },
+    {
+      "company": "Zartis",
+      "company_id": "data-zartis",
+      "adapter": "lever",
+      "status": "ok",
+      "complete": true,
+      "discovered": 2,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.7,
+      "elapsed_with_screen_seconds": 1.701863,
+      "messages": [],
+      "source_urls": [
+        "https://api.lever.co/v0/postings/zartis?mode=json&skip=0&limit=100"
+      ]
+    },
+    {
+      "company": "Hostelworld",
+      "company_id": "data-hostelworld",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 2,
+      "candidates": 1,
+      "matched_conditions": 1,
+      "elapsed_seconds": 2.05,
+      "elapsed_with_screen_seconds": 2.06838,
+      "messages": [],
+      "source_urls": [
+        "https://people.hostelworld.com/jobs",
+        "https://people.hostelworld.com/jobs/8747563-database-site-reliability-engineer"
+      ]
+    },
+    {
+      "company": "Jimdo",
+      "company_id": "data-jimdo",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.07,
+      "elapsed_with_screen_seconds": 2.065383,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/jimdo.com?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Celfocus",
+      "company_id": "data-celfocus",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 6,
+      "candidates": 1,
+      "matched_conditions": 1,
+      "elapsed_seconds": 2.4,
+      "elapsed_with_screen_seconds": 2.405523,
+      "messages": [],
+      "source_urls": [
+        "https://careers.celfocus.com/jobs",
+        "https://careers.celfocus.com/jobs/8774439-data-architect"
+      ]
+    },
+    {
+      "company": "Canonical",
+      "company_id": "data-canonical",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 319,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.79,
+      "elapsed_with_screen_seconds": 2.786929,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/canonical/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Codacy",
+      "company_id": "data-codacy",
+      "adapter": "personio_xml",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.04,
+      "elapsed_with_screen_seconds": 1.040371,
+      "messages": [],
+      "source_urls": [
+        "https://qamine-portugal.jobs.personio.com/xml?language=en"
+      ]
+    },
+    {
+      "company": "Devoteam",
+      "company_id": "data-devoteam",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 219,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 3.05,
+      "elapsed_with_screen_seconds": 3.053694,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Devoteam/postings?limit=100&offset=0&country=pt",
+        "https://api.smartrecruiters.com/v1/companies/Devoteam/postings?limit=100&offset=100&country=pt",
+        "https://api.smartrecruiters.com/v1/companies/Devoteam/postings?limit=100&offset=200&country=pt"
+      ]
+    },
+    {
+      "company": "Zego",
+      "company_id": "data-zego",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 9,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 3.08,
+      "elapsed_with_screen_seconds": 3.082017,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/zego?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Imaginary Cloud",
+      "company_id": "data-imaginary-cloud",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 9,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.54,
+      "elapsed_with_screen_seconds": 1.540218,
+      "messages": [],
+      "source_urls": [
+        "https://teamtailor.imaginarycloud.com/jobs"
+      ]
+    },
+    {
+      "company": "KCS iT",
+      "company_id": "data-kcs-it",
+      "adapter": "cvwarehouse",
+      "status": "network_error",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.14,
+      "elapsed_with_screen_seconds": 0.137555,
+      "messages": [
+        "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>: https://jobpage.cvwarehouse.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://jobpage.cvwarehouse.com/?companyGuid=488b6259-1e95-443a-aefc-c526c05b2d9a&lang=pt-PT"
+      ]
+    },
+    {
+      "company": "CameraMatics",
+      "company_id": "data-cameramatics",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 15,
+      "candidates": 1,
+      "matched_conditions": 1,
+      "elapsed_seconds": 2.26,
+      "elapsed_with_screen_seconds": 2.263132,
+      "messages": [],
+      "source_urls": [
+        "https://cameramatics-1639649453.teamtailor.com/jobs",
+        "https://cameramatics-1639649453.teamtailor.com/jobs/8426617-senior-cloud-data-engineer-remote"
+      ]
+    },
+    {
+      "company": "Sportradar",
+      "company_id": "data-sportradar",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.25,
+      "elapsed_with_screen_seconds": 1.249653,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Sportradar/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "Camunda",
+      "company_id": "data-camunda",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 47,
+      "candidates": 3,
+      "matched_conditions": 0,
+      "elapsed_seconds": 4.1,
+      "elapsed_with_screen_seconds": 4.106718,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/camunda?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Feedzai",
+      "company_id": "data-feedzai",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 9,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 3.03,
+      "elapsed_with_screen_seconds": 3.034298,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/feedzai/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Aubay",
+      "company_id": "data-aubay",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.73,
+      "elapsed_with_screen_seconds": 2.728843,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified"
+      ],
+      "source_urls": [
+        "https://www.aubay.pt/carreira",
+        "https://www.aubay.pt/sitemap.xml"
+      ]
+    },
+    {
+      "company": "Unit4",
+      "company_id": "data-unit4",
+      "adapter": "html",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.18,
+      "elapsed_with_screen_seconds": 0.176871,
+      "messages": [
+        "HTTP 429: https://careers.unit4.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://careers.unit4.com/jobs"
+      ]
+    },
+    {
+      "company": "Pennylane",
+      "company_id": "data-pennylane",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 212,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 5.17,
+      "elapsed_with_screen_seconds": 5.170087,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/pennylane?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Pleo",
+      "company_id": "data-pleo",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 21,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 6.08,
+      "elapsed_with_screen_seconds": 6.082905,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/pleo?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Storyblok",
+      "company_id": "data-storyblok",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 9,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 6.1,
+      "elapsed_with_screen_seconds": 6.104578,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/storyblok/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Dellent",
+      "company_id": "data-dellent",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.72,
+      "elapsed_with_screen_seconds": 2.716267,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified"
+      ],
+      "source_urls": [
+        "https://dellentconsulting.com/projetos",
+        "https://dellentconsulting.com/sitemap.xml"
+      ]
+    },
+    {
+      "company": "team.blue",
+      "company_id": "data-team-blue",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 76,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 6.94,
+      "elapsed_with_screen_seconds": 6.949246,
+      "messages": [],
+      "source_urls": [
+        "https://careers.team.blue/jobs",
+        "https://careers.team.blue/jobs/show_more?page=2",
+        "https://careers.team.blue/jobs/8825296-senior-data-platform-engineer",
+        "https://careers.team.blue/jobs/show_more?page=3",
+        "https://careers.team.blue/jobs/show_more?page=4",
+        "https://windsorai.teamtailor.com/jobs/8436730-backend-engineer"
+      ]
+    },
+    {
+      "company": "Equal Experts",
+      "company_id": "data-equal-experts",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 18,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 7.08,
+      "elapsed_with_screen_seconds": 7.078749,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/equalexperts/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Teya",
+      "company_id": "data-teya",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 97,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 5.42,
+      "elapsed_with_screen_seconds": 5.423385,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/teya?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Contentsquare",
+      "company_id": "data-contentsquare",
+      "adapter": "lever",
+      "status": "ok",
+      "complete": true,
+      "discovered": 18,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.89,
+      "elapsed_with_screen_seconds": 0.886613,
+      "messages": [],
+      "source_urls": [
+        "https://api.lever.co/v0/postings/contentsquare?mode=json&skip=0&limit=100"
+      ]
+    },
+    {
+      "company": "RoomPriceGenie",
+      "company_id": "data-roompricegenie",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 10,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 6.97,
+      "elapsed_with_screen_seconds": 6.972926,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/roompricegenie?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Nexthink",
+      "company_id": "data-nexthink",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.15,
+      "elapsed_with_screen_seconds": 1.148009,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Nexthink/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "GFT",
+      "company_id": "data-gft",
+      "adapter": "successfactors_listing",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.37,
+      "elapsed_with_screen_seconds": 1.371054,
+      "messages": [
+        "Employer search explicitly returned zero vacancies for Portugal"
+      ],
+      "source_urls": [
+        "https://jobs.gft.com/search/?q=&locationsearch=Portugal"
+      ]
+    },
+    {
+      "company": "BI4ALL",
+      "company_id": "data-bi4all",
+      "adapter": "html",
+      "status": "schema_changed",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.18,
+      "elapsed_with_screen_seconds": 2.175066,
+      "messages": [
+        "No recognizable vacancies or explicit empty-board marker; dynamic page/schema may have changed"
+      ],
+      "source_urls": [
+        "https://careers.bi4allconsulting.com/en/opportunities/overview"
+      ]
+    },
+    {
+      "company": "Devexperts",
+      "company_id": "data-devexperts",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 4,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.63,
+      "elapsed_with_screen_seconds": 1.628491,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/devexperts/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "Mews",
+      "company_id": "data-mews",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 3.98,
+      "elapsed_with_screen_seconds": 3.976254,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/mewssystemshub/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Volkswagen Group Digital Solutions Portugal",
+      "company_id": "data-volkswagen-group-digital-solutions-portugal",
+      "adapter": "lever",
+      "status": "ok",
+      "complete": true,
+      "discovered": 15,
+      "candidates": 5,
+      "matched_conditions": 1,
+      "elapsed_seconds": 6.46,
+      "elapsed_with_screen_seconds": 6.467447,
+      "messages": [],
+      "source_urls": [
+        "https://api.eu.lever.co/v0/postings/vwgds?mode=json&skip=0&limit=100",
+        "https://jobs.eu.lever.co/vwgds/5e74bf66-b39b-4ad3-9ef9-6077dc76f07b",
+        "https://jobs.eu.lever.co/vwgds/4c0fd0a7-16e5-441e-87f5-c2ebd8411939",
+        "https://jobs.eu.lever.co/vwgds/108640ed-8aff-47c5-9815-0b090229d866",
+        "https://jobs.eu.lever.co/vwgds/a5c685e2-89ff-4979-9bd6-c9dd70d8e0e7",
+        "https://jobs.eu.lever.co/vwgds/b144886c-9111-487f-9b52-8d164ef8201b"
+      ]
+    },
+    {
+      "company": "ZÃ¼hlke",
+      "company_id": "data-za1-4hlke",
+      "adapter": "workday",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 7.49,
+      "elapsed_with_screen_seconds": 7.49162,
+      "messages": [
+        "Query scope: Portugal, Porto, Braga and remote/EMEA/Europe/worldwide keyword searches"
+      ],
+      "source_urls": [
+        "https://zuehlke.wd3.myworkdayjobs.com/wday/cxs/zuehlke/Zuhlke-Careers/jobs"
+      ]
+    },
+    {
+      "company": "Valtech",
+      "company_id": "data-valtech",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 137,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 11.73,
+      "elapsed_with_screen_seconds": 11.735373,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/valtech/jobs?content=true",
+        "https://boards-api.greenhouse.io/v1/boards/valtech/jobs/5087507101?questions=true"
+      ]
+    },
+    {
+      "company": "Inetum",
+      "company_id": "data-inetum",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 434,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 8.78,
+      "elapsed_with_screen_seconds": 8.780729,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Inetum2/postings?limit=100&offset=0&country=pt",
+        "https://api.smartrecruiters.com/v1/companies/Inetum2/postings?limit=100&offset=100&country=pt",
+        "https://api.smartrecruiters.com/v1/companies/Inetum2/postings?limit=100&offset=200&country=pt",
+        "https://api.smartrecruiters.com/v1/companies/Inetum2/postings?limit=100&offset=300&country=pt",
+        "https://api.smartrecruiters.com/v1/companies/Inetum2/postings?limit=100&offset=400&country=pt"
+      ]
+    },
+    {
+      "company": "Noesis",
+      "company_id": "data-noesis",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 63,
+      "candidates": 3,
+      "matched_conditions": 0,
+      "elapsed_seconds": 9.96,
+      "elapsed_with_screen_seconds": 9.965503,
+      "messages": [],
+      "source_urls": [
+        "https://opportunities.noesis.pt/jobs",
+        "https://opportunities.noesis.pt/jobs?page=2",
+        "https://opportunities.noesis.pt/jobs?page=3",
+        "https://opportunities.noesis.pt/jobs/it-ot-support-engineer",
+        "https://opportunities.noesis.pt/jobs/senior-data-engineer-lakehouse-cloud",
+        "https://opportunities.noesis.pt/jobs?page=4",
+        "https://opportunities.noesis.pt/jobs/platform-engineer-openshift-hibrido",
+        "https://opportunities.noesis.pt/jobs?page=5",
+        "https://opportunities.noesis.pt/jobs?page=6"
+      ]
+    },
+    {
+      "company": "Endava",
+      "company_id": "data-endava",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.18,
+      "elapsed_with_screen_seconds": 0.177247,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Endava/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "Dashlane",
+      "company_id": "data-dashlane",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 20,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 7.06,
+      "elapsed_with_screen_seconds": 7.057317,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/dashlane/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Mercedes-Benz.io",
+      "company_id": "data-mercedes-benz-io",
+      "adapter": "recruitee",
+      "status": "ok",
+      "complete": true,
+      "discovered": 7,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.53,
+      "elapsed_with_screen_seconds": 2.526028,
+      "messages": [],
+      "source_urls": [
+        "https://mbio.recruitee.com/api/offers/",
+        "https://mbio.recruitee.com/o/backend-engineer-fmx"
+      ]
+    },
+    {
+      "company": "Sngular",
+      "company_id": "data-sngular",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 5,
+      "candidates": 4,
+      "matched_conditions": 3,
+      "elapsed_seconds": 5.51,
+      "elapsed_with_screen_seconds": 5.524049,
+      "messages": [],
+      "source_urls": [
+        "https://www.sngular.com/talent-and-culture/jobs",
+        "https://www.sngular.com/talent-and-culture/jobs/76/cloud-engineer-1",
+        "https://www.sngular.com/talent-and-culture/jobs/79/ingeniero-lider-en-arquitectura-de-datos-cloud",
+        "https://www.sngular.com/talent-and-culture/jobs/80/data-engineer-junior",
+        "https://www.sngular.com/talent-and-culture/jobs/81/senior-data-engineer-pipelines-transformations"
+      ]
+    },
+    {
+      "company": "Celonis",
+      "company_id": "data-celonis",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 250,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 10.28,
+      "elapsed_with_screen_seconds": 10.277554,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/celonis/jobs?content=true"
+      ]
+    },
+    {
+      "company": "FOX IT",
+      "company_id": "data-fox-it",
+      "adapter": "html",
+      "status": "partial",
+      "complete": false,
+      "discovered": 4,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 5.23,
+      "elapsed_with_screen_seconds": 5.22792,
+      "messages": [
+        "Some candidate details are unavailable; see per-job detail_error"
+      ],
+      "source_urls": [
+        "https://www.foxit.pt/jobs",
+        "https://www.foxit.pt/jobs/sr-platform-engineer-remote-from-portugal-foxit-2026-5ebf57e8730f",
+        "https://www.foxit.pt/jobs/rpa-developer-uipath-foxit-2026-5516f3e4188a",
+        "https://www.foxit.pt/jobs/senior-data-engineer-databricks-foxit-2026-c882ed8fd682",
+        "https://www.foxit.pt/jobs/cloud-data-platform-engineer-azure-ai-ml-e-databricks-foxit-2026-d4030032d03c"
+      ]
+    },
+    {
+      "company": "RELEX Solutions",
+      "company_id": "data-relex-solutions",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 30,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 5.62,
+      "elapsed_with_screen_seconds": 5.622721,
+      "messages": [],
+      "source_urls": [
+        "https://www.relexsolutions.com/careers/jobs/",
+        "https://www.relexsolutions.com/careers/jobs/senior-solution-architect-emea-or-apac-based",
+        "https://www.relexsolutions.com/careers/jobs/page/2/"
+      ]
+    },
+    {
+      "company": "Shift Technology",
+      "company_id": "data-shift-technology",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 16,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 4.01,
+      "elapsed_with_screen_seconds": 4.009872,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/shifttechnology/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Plain Concepts",
+      "company_id": "data-plain-concepts",
+      "adapter": "workable",
+      "status": "ok",
+      "complete": true,
+      "discovered": 18,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.96,
+      "elapsed_with_screen_seconds": 1.955652,
+      "messages": [],
+      "source_urls": [
+        "https://apply.workable.com/api/v3/accounts/plainconcepts/jobs"
+      ]
+    },
+    {
+      "company": "Neotalent Conclusion",
+      "company_id": "data-neotalent-conclusion",
+      "adapter": "html",
+      "status": "network_error",
+      "complete": false,
+      "discovered": 10,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 10.09,
+      "elapsed_with_screen_seconds": 10.09213,
+      "messages": [
+        "TimeoutError: The read operation timed out: https://neotalentconclusion.com/en/careers/job-opportunities/?pagenum=1"
+      ],
+      "source_urls": [
+        "https://neotalentconclusion.com/en/careers/job-opportunities/",
+        "https://neotalentconclusion.com/en/careers/job-opportunities/?pagenum=1"
+      ]
+    },
+    {
+      "company": "Tieto",
+      "company_id": "data-tieto",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.11,
+      "elapsed_with_screen_seconds": 0.109735,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Tieto2/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "BearingPoint",
+      "company_id": "data-bearingpoint",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 3.79,
+      "elapsed_with_screen_seconds": 3.790202,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified"
+      ],
+      "source_urls": [
+        "https://www.bearingpoint.com/en/careers/open-roles/",
+        "https://www.bearingpoint.com/en/careers/open-roles",
+        "https://www.bearingpoint.com/sitemap.xml"
+      ]
+    },
+    {
+      "company": "Mindera",
+      "company_id": "data-mindera",
+      "adapter": "workable",
+      "status": "ok",
+      "complete": true,
+      "discovered": 39,
+      "candidates": 9,
+      "matched_conditions": 0,
+      "elapsed_seconds": 15.25,
+      "elapsed_with_screen_seconds": 15.253345,
+      "messages": [],
+      "source_urls": [
+        "https://apply.workable.com/api/v3/accounts/minderacraft/jobs",
+        "https://apply.workable.com/api/v2/accounts/minderacraft/jobs/EB1D655D2B",
+        "https://apply.workable.com/api/v2/accounts/minderacraft/jobs/68E0992ADF",
+        "https://apply.workable.com/api/v2/accounts/minderacraft/jobs/00BDAF3C30",
+        "https://apply.workable.com/api/v2/accounts/minderacraft/jobs/07AC75DFBC",
+        "https://apply.workable.com/api/v2/accounts/minderacraft/jobs/960C44AB89",
+        "https://apply.workable.com/api/v2/accounts/minderacraft/jobs/21E43CC7FC",
+        "https://apply.workable.com/api/v2/accounts/minderacraft/jobs/D0329511DF",
+        "https://apply.workable.com/api/v2/accounts/minderacraft/jobs/F4548E664C",
+        "https://apply.workable.com/api/v2/accounts/minderacraft/jobs/864912E2A2"
+      ]
+    },
+    {
+      "company": "Mimacom",
+      "company_id": "data-mimacom",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 18,
+      "candidates": 3,
+      "matched_conditions": 2,
+      "elapsed_seconds": 4.75,
+      "elapsed_with_screen_seconds": 4.756288,
+      "messages": [],
+      "source_urls": [
+        "https://www.mimacom.com/jobs",
+        "https://www.mimacom.com/jobs/senior-data-enginee?hsLang=en",
+        "https://www.mimacom.com/jobs/ai-solution-architect?hsLang=en",
+        "https://www.mimacom.com/jobs/senior-data-engineer-germany?hsLang=en"
+      ]
+    },
+    {
+      "company": "Capgemini",
+      "company_id": "data-capgemini",
+      "adapter": "capgemini_jobs",
+      "status": "error",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 5.49,
+      "elapsed_with_screen_seconds": 5.485425,
+      "messages": [
+        "Query scope: Capgemini public vacancy index, Portugal country locale",
+        "HTTP 502: https://www.capgemini.com/wp-json/llm/v1/jobs?country_code=en-pt&size=50&page=1"
+      ],
+      "source_urls": [
+        "https://www.capgemini.com/wp-json/llm/v1/jobs?country_code=en-pt&size=50&page=1"
+      ]
+    },
+    {
+      "company": "valantic",
+      "company_id": "data-valantic",
+      "adapter": "valantic_jobs",
+      "status": "ok",
+      "complete": true,
+      "discovered": 32,
+      "candidates": 3,
+      "matched_conditions": 0,
+      "elapsed_seconds": 4.63,
+      "elapsed_with_screen_seconds": 4.634807,
+      "messages": [],
+      "source_urls": [
+        "https://www.valantic.com/wp-content/json/jobs-data-en.json",
+        "https://www.valantic.com/en/careers/vacancies/anaplan-solution-architect-all-genders-481",
+        "https://www.valantic.com/en/careers/vacancies/connected-planning-analytics-senior-consultant-anaplan-solution-architect-all-genders-487",
+        "https://www.valantic.com/en/careers/vacancies/senior-solution-architect-plm-all-genders-948"
+      ]
+    },
+    {
+      "company": "T-Systems",
+      "company_id": "data-t-systems",
+      "adapter": "career_site",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.13,
+      "elapsed_with_screen_seconds": 1.128784,
+      "messages": [
+        "HTTP 403: https://careers.telekom.com/en/jobs?search=T-Systems"
+      ],
+      "source_urls": [
+        "https://careers.telekom.com/en/jobs?search=T-Systems"
+      ]
+    },
+    {
+      "company": "Catawiki",
+      "company_id": "data-catawiki",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 21,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 14.71,
+      "elapsed_with_screen_seconds": 14.705271,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/catawiki/jobs?content=true"
+      ]
+    },
+    {
+      "company": "SUSE",
+      "company_id": "data-suse",
+      "adapter": "workday",
+      "status": "ok",
+      "complete": true,
+      "discovered": 15,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 4.72,
+      "elapsed_with_screen_seconds": 4.724965,
+      "messages": [
+        "Query scope: configured Workday search terms"
+      ],
+      "source_urls": [
+        "https://suse.wd3.myworkdayjobs.com/wday/cxs/suse/Jobsatsuse/jobs",
+        "https://suse.wd3.myworkdayjobs.com/wday/cxs/suse/Jobsatsuse/job/Taipei-Taiwan/Senior-Software-Engineer_71007927-1",
+        "https://suse.wd3.myworkdayjobs.com/en-US/Jobsatsuse/job/Taipei-Taiwan/Senior-Software-Engineer_71007927-1"
+      ]
+    },
+    {
+      "company": "Aircall",
+      "company_id": "data-aircall",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 98,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 4.94,
+      "elapsed_with_screen_seconds": 4.940413,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/aircallioinc/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Kraken Technologies",
+      "company_id": "data-kraken-technologies",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 41,
+      "candidates": 4,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.2,
+      "elapsed_with_screen_seconds": 0.204473,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/krakentech?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Visma",
+      "company_id": "data-visma",
+      "adapter": "html",
+      "status": "partial",
+      "complete": false,
+      "discovered": 40,
+      "candidates": 4,
+      "matched_conditions": 2,
+      "elapsed_seconds": 5.54,
+      "elapsed_with_screen_seconds": 5.799429,
+      "messages": [
+        "Some candidate descriptions could not be extracted",
+        "Some candidate details are unavailable; see per-job detail_error"
+      ],
+      "source_urls": [
+        "https://www.visma.com/careers/open-positions",
+        "https://karriere.integaone.dk/jobs/8866273-bliv-vores-platform-engineer-paa-platform-og-leverancer",
+        "https://jobs.eu.lever.co/silverfin/ea440b8d-5e2e-4413-a5a8-e4ca41c5bd22?lever-source%5B%5D=Visma+Careers+Site",
+        "https://vismacc.teamtailor.com/jobs/8533194-analytics-engineer",
+        "https://jobb.spiris.se/jobs/7875508-data-architect-till-spiris",
+        "https://vismacc.teamtailor.com/jobs/8533194-analytics-engineer"
+      ]
+    },
+    {
+      "company": "Xpand IT",
+      "company_id": "data-xpand-it",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 9,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 16.61,
+      "elapsed_with_screen_seconds": 16.606319,
+      "messages": [
+        "Some candidate descriptions could not be extracted",
+        "HTML discovery; full vacancy inventory unverified"
+      ],
+      "source_urls": [
+        "https://xpand-it.com/pt-pt/carreiras/oportunidades-emprego/",
+        "https://xpand-it.com/pt-pt/oportunidades-emprego/data-engineering/junior-platform-engineer",
+        "https://xpand-it.com/pt-pt/oportunidades-emprego/data-engineering/junior-data-engineer",
+        "https://xpand-it.com/pt-pt/oportunidades-emprego/core-services/senior-software-engineer",
+        "https://xpand-it.com/pt-pt/oportunidades-emprego/core-services/mid-level-software-engineer",
+        "https://xpand-it.com/pt-pt/oportunidades-emprego/core-services/cloud-solutions-architect",
+        "https://xpand-it.com/pt-pt/carreiras/oportunidades-emprego?_page=2",
+        "https://xpand-it.com/pt-pt/oportunidades-emprego/platform-engineering/platform-engineer",
+        "https://xpand-it.com/pt-pt/oportunidades-emprego/data-engineering/data-engineer",
+        "https://xpand-it.com/pt-pt/oportunidades-emprego/analytics/analytics-engineer",
+        "https://xpand-it.com/pt-pt/oportunidades-emprego/analytics/junior-analytics-engineer",
+        "https://xpand-it.com/sitemap.xml",
+        "https://xpand-it.com/career-sitemap.xml",
+        "https://xpand-it.com/careers_slots-sitemap.xml",
+        "https://xpand-it.com/career_type-sitemap.xml",
+        "https://xpand-it.com/career_seniority-sitemap.xml"
+      ]
+    },
+    {
+      "company": "Elastic",
+      "company_id": "data-elastic",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 318,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 20.1,
+      "elapsed_with_screen_seconds": 20.107304,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/elastic/jobs?content=true",
+        "https://boards-api.greenhouse.io/v1/boards/elastic/jobs/8486320?questions=true",
+        "https://boards-api.greenhouse.io/v1/boards/elastic/jobs/8500543?questions=true"
+      ]
+    },
+    {
+      "company": "GetYourGuide",
+      "company_id": "data-getyourguide",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 77,
+      "candidates": 5,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.36,
+      "elapsed_with_screen_seconds": 0.357601,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/getyourguide?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Decskill",
+      "company_id": "data-decskill",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 2,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 9.03,
+      "elapsed_with_screen_seconds": 9.032403,
+      "messages": [
+        "Some candidate descriptions could not be extracted",
+        "HTML discovery; full vacancy inventory unverified"
+      ],
+      "source_urls": [
+        "https://decskill.com/comunidade/",
+        "https://decskill.com/portfolio/data-engineer",
+        "https://decskill.com/portfolio/cloud-engineer",
+        "https://decskill.com/sitemap.xml"
+      ]
+    },
+    {
+      "company": "Perk",
+      "company_id": "data-perk",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 109,
+      "candidates": 5,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.16,
+      "elapsed_with_screen_seconds": 1.169073,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/perk?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "TomTom",
+      "company_id": "data-tomtom",
+      "adapter": "lever",
+      "status": "ok",
+      "complete": true,
+      "discovered": 18,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.58,
+      "elapsed_with_screen_seconds": 0.579096,
+      "messages": [],
+      "source_urls": [
+        "https://api.eu.lever.co/v0/postings/tomtom?mode=json&skip=0&limit=100",
+        "https://jobs.eu.lever.co/tomtom/b138dcab-b46d-4d57-b8b6-ec114b465d61"
+      ]
+    },
+    {
+      "company": "We Are META",
+      "company_id": "data-we-are-meta",
+      "adapter": "wearemeta_jobs",
+      "status": "ok",
+      "complete": true,
+      "discovered": 111,
+      "candidates": 19,
+      "matched_conditions": 2,
+      "elapsed_seconds": 21.85,
+      "elapsed_with_screen_seconds": 21.872195,
+      "messages": [],
+      "source_urls": [
+        "https://wearemeta.io/wp-admin/admin-ajax.php?action=load_jobs",
+        "https://wearemeta.io/careers/job/5929",
+        "https://wearemeta.io/careers/job/5918",
+        "https://wearemeta.io/careers/job/5904",
+        "https://wearemeta.io/careers/job/5882",
+        "https://wearemeta.io/careers/job/5868",
+        "https://wearemeta.io/careers/job/5846",
+        "https://wearemeta.io/careers/job/5828",
+        "https://wearemeta.io/careers/job/5826",
+        "https://wearemeta.io/careers/job/5804",
+        "https://wearemeta.io/careers/job/5793",
+        "https://wearemeta.io/careers/job/5792",
+        "https://wearemeta.io/careers/job/5539",
+        "https://wearemeta.io/careers/job/5724",
+        "https://wearemeta.io/careers/job/5682",
+        "https://wearemeta.io/careers/job/5663",
+        "https://wearemeta.io/careers/job/5636",
+        "https://wearemeta.io/careers/job/5605",
+        "https://wearemeta.io/careers/job/5443",
+        "https://wearemeta.io/careers/job/5328"
+      ]
+    },
+    {
+      "company": "Sopra Steria",
+      "company_id": "data-sopra-steria",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 1,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.15,
+      "elapsed_with_screen_seconds": 0.145351,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/SopraSteria1/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "Dataiku",
+      "company_id": "data-dataiku",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 33,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 8.86,
+      "elapsed_with_screen_seconds": 8.859201,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/dataiku/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Mollie",
+      "company_id": "data-mollie",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 42,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.85,
+      "elapsed_with_screen_seconds": 1.852032,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/mollie?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Scaleway",
+      "company_id": "data-scaleway",
+      "adapter": "lever",
+      "status": "network_error",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 8.55,
+      "elapsed_with_screen_seconds": 8.546214,
+      "messages": [
+        "TimeoutError: The read operation timed out: https://api.lever.co/v0/postings/scaleway?mode=json&skip=0&limit=100"
+      ],
+      "source_urls": [
+        "https://api.lever.co/v0/postings/scaleway?mode=json&skip=0&limit=100"
+      ]
+    },
+    {
+      "company": "Lokalise",
+      "company_id": "data-lokalise",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 2,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 9.78,
+      "elapsed_with_screen_seconds": 9.784156,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/lokalise/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Atos",
+      "company_id": "data-atos",
+      "adapter": "successfactors_listing",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.24,
+      "elapsed_with_screen_seconds": 1.238678,
+      "messages": [
+        "Employer search explicitly returned zero vacancies for Portugal"
+      ],
+      "source_urls": [
+        "https://jobs.atos.net/search/?q=&locationsearch=Portugal"
+      ]
+    },
+    {
+      "company": "Job&Talent",
+      "company_id": "data-job-talent",
+      "adapter": "lever",
+      "status": "ok",
+      "complete": true,
+      "discovered": 30,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.52,
+      "elapsed_with_screen_seconds": 2.521864,
+      "messages": [],
+      "source_urls": [
+        "https://api.lever.co/v0/postings/jobandtalent?mode=json&skip=0&limit=100"
+      ]
+    },
+    {
+      "company": "CARTO",
+      "company_id": "data-carto",
+      "adapter": "pinpoint",
+      "status": "ok",
+      "complete": true,
+      "discovered": 1,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.22,
+      "elapsed_with_screen_seconds": 1.221484,
+      "messages": [],
+      "source_urls": [
+        "https://carto.pinpointhq.com/jobs.json"
+      ]
+    },
+    {
+      "company": "Contentful",
+      "company_id": "data-contentful",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 14,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 9.91,
+      "elapsed_with_screen_seconds": 9.91415,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/contentful/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Overstory",
+      "company_id": "data-overstory",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 10,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.28,
+      "elapsed_with_screen_seconds": 0.28408,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/overstory?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Ultra Tendency",
+      "company_id": "data-ultra-tendency",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 20,
+      "candidates": 3,
+      "matched_conditions": 1,
+      "elapsed_seconds": 23.71,
+      "elapsed_with_screen_seconds": 23.712512,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/ultratendency/jobs?content=true",
+        "https://boards-api.greenhouse.io/v1/boards/ultratendency/jobs/4885224101?questions=true",
+        "https://boards-api.greenhouse.io/v1/boards/ultratendency/jobs/4885226101?questions=true",
+        "https://boards-api.greenhouse.io/v1/boards/ultratendency/jobs/4885221101?questions=true"
+      ]
+    },
+    {
+      "company": "Swiss Post",
+      "company_id": "data-swiss-post",
+      "adapter": "personio_xml",
+      "status": "not_found",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.05,
+      "elapsed_with_screen_seconds": 1.050387,
+      "messages": [
+        "HTTP 404: https://swisspost.jobs.personio.com/xml?language=en"
+      ],
+      "source_urls": [
+        "https://swisspost.jobs.personio.com/xml?language=en"
+      ]
+    },
+    {
+      "company": "Swisscom",
+      "company_id": "data-swisscom",
+      "adapter": "recruitee",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.15,
+      "elapsed_with_screen_seconds": 1.146686,
+      "messages": [
+        "HTTP 403: https://lisbon.swisscom.com/api/offers/"
+      ],
+      "source_urls": [
+        "https://lisbon.swisscom.com/api/offers/"
+      ]
+    },
+    {
+      "company": "Stratio Automotive",
+      "company_id": "data-stratio-automotive",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 2,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.04,
+      "elapsed_with_screen_seconds": 1.043052,
+      "messages": [],
+      "source_urls": [
+        "https://careers.stratioautomotive.com/jobs"
+      ]
+    },
+    {
+      "company": "TUI Technology",
+      "company_id": "data-tui-technology",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.15,
+      "elapsed_with_screen_seconds": 1.149037,
+      "messages": [
+        "Employer search explicitly returned zero results for the configured Portugal scope"
+      ],
+      "source_urls": [
+        "https://careers.tuigroup.com/en/jobs-portugal"
+      ]
+    },
+    {
+      "company": "Consort Group",
+      "company_id": "data-consort-group",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 244,
+      "candidates": 10,
+      "matched_conditions": 2,
+      "elapsed_seconds": 23.28,
+      "elapsed_with_screen_seconds": 23.308027,
+      "messages": [],
+      "source_urls": [
+        "https://careers.consort-group.com/jobs",
+        "https://careers.consort-group.com/jobs/show_more?page=2",
+        "https://careers.consort-group.com/jobs/show_more?page=3",
+        "https://careers.consort-group.com/jobs/8896676-senior-bi-data-engineer-h-f",
+        "https://careers.consort-group.com/jobs/show_more?page=4",
+        "https://careers.consort-group.com/jobs/show_more?page=5",
+        "https://careers.consort-group.com/jobs/8852849-data-engineer-h-f",
+        "https://careers.consort-group.com/jobs/8819424-data-engineer",
+        "https://careers.consort-group.com/jobs/show_more?page=6",
+        "https://careers.consort-group.com/jobs/8809589-data-engineer",
+        "https://careers.consort-group.com/jobs/show_more?page=7",
+        "https://careers.consort-group.com/jobs/show_more?page=8",
+        "https://careers.consort-group.com/jobs/8750607-data-engineer-gcp-h-f",
+        "https://careers.consort-group.com/jobs/8750565-data-engineer",
+        "https://careers.consort-group.com/jobs/8745989-data-engineer",
+        "https://careers.consort-group.com/jobs/8723540-database-infrastructure-engineer",
+        "https://careers.consort-group.com/jobs/show_more?page=9",
+        "https://careers.consort-group.com/jobs/8630123-data-engineer",
+        "https://careers.consort-group.com/jobs/show_more?page=10",
+        "https://careers.consort-group.com/jobs/show_more?page=11",
+        "https://careers.consort-group.com/jobs/show_more?page=12",
+        "https://careers.consort-group.com/jobs/6576833-data-engineer-h-f",
+        "https://careers.consort-group.com/jobs/show_more?page=13"
+      ]
+    },
+    {
+      "company": "YellowIpe",
+      "company_id": "data-yellowipe",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 3.33,
+      "elapsed_with_screen_seconds": 3.333443,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified"
+      ],
+      "source_urls": [
+        "https://www.yellowipe.io/pt/jobs",
+        "https://www.yellowipe.io/sitemap.xml"
+      ]
+    },
+    {
+      "company": "Indra Group",
+      "company_id": "data-indra-group",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 24,
+      "candidates": 3,
+      "matched_conditions": 1,
+      "elapsed_seconds": 4.35,
+      "elapsed_with_screen_seconds": 4.3556,
+      "messages": [],
+      "source_urls": [
+        "https://careers.indragroup.com/search/?q=&locationsearch=Portugal",
+        "https://careers.indragroup.com/job/Portugal-Software-Engineer-for-E2E-systems-Space/1359633755",
+        "https://careers.indragroup.com/job/Portugal-Software-Engineer-in-the-Earth-Observation-Doma-Space-11/1368061455",
+        "https://careers.indragroup.com/job/Data-Engineer/1359225755"
+      ]
+    },
+    {
+      "company": "Mirakl",
+      "company_id": "data-mirakl",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 23,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 7.62,
+      "elapsed_with_screen_seconds": 7.623359,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/mirakl/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Seedtag",
+      "company_id": "data-seedtag",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 14,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.44,
+      "elapsed_with_screen_seconds": 1.440298,
+      "messages": [],
+      "source_urls": [
+        "https://jobs.seedtag.com/jobs"
+      ]
+    },
+    {
+      "company": "Landbot",
+      "company_id": "data-landbot",
+      "adapter": "recruitee",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.23,
+      "elapsed_with_screen_seconds": 1.22628,
+      "messages": [],
+      "source_urls": [
+        "https://jobs.landbot.io/api/offers/"
+      ]
+    },
+    {
+      "company": "Reply",
+      "company_id": "data-reply",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 6.12,
+      "elapsed_with_screen_seconds": 6.122785,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified"
+      ],
+      "source_urls": [
+        "https://www.reply.com/en/about/careers",
+        "https://www.reply.com/sitemap.xml",
+        "https://www.reply.com/de/about/careers/pages/sitemap.xml",
+        "https://www.reply.com/de/about/careers/contents/sitemap.xml",
+        "https://www.reply.com/en/about/careers/pages/sitemap.xml",
+        "https://www.reply.com/en/about/careers/contents/sitemap.xml"
+      ]
+    },
+    {
+      "company": "DeepL",
+      "company_id": "data-deepl",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 7,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.07,
+      "elapsed_with_screen_seconds": 0.071938,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/DeepL?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Siemens",
+      "company_id": "data-siemens",
+      "adapter": "career_site",
+      "status": "network_error",
+      "complete": false,
+      "discovered": 4,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 13.04,
+      "elapsed_with_screen_seconds": 13.041074,
+      "messages": [
+        "TimeoutError: The read operation timed out: https://jobs.siemens.com/en_US/externaljobs/SearchJobs"
+      ],
+      "source_urls": [
+        "https://jobs.siemens.com/en_US/externaljobs",
+        "https://jobs.siemens.com/en_US/externaljobs/SearchJobs"
+      ]
+    },
+    {
+      "company": "Wise",
+      "company_id": "data-wise",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.14,
+      "elapsed_with_screen_seconds": 0.137739,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Wise/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "Factorial",
+      "company_id": "data-factorial",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 37,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.17,
+      "elapsed_with_screen_seconds": 1.166704,
+      "messages": [],
+      "source_urls": [
+        "https://careers.factorial.com/"
+      ]
+    },
+    {
+      "company": "Smartly",
+      "company_id": "data-smartly",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 65,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 5.87,
+      "elapsed_with_screen_seconds": 5.866719,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/smartlyio/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Xebia",
+      "company_id": "data-xebia",
+      "adapter": "recruitee",
+      "status": "ok",
+      "complete": true,
+      "discovered": 47,
+      "candidates": 23,
+      "matched_conditions": 0,
+      "elapsed_seconds": 24.88,
+      "elapsed_with_screen_seconds": 24.897854,
+      "messages": [],
+      "source_urls": [
+        "https://xebiacareers.recruitee.com/api/offers/",
+        "https://xebiacareers.recruitee.com/o/data-engineer-scala",
+        "https://xebiacareers.recruitee.com/o/cloud-engineer-nl",
+        "https://xebiacareers.recruitee.com/o/data-engineer-northern-belgium",
+        "https://xebiacareers.recruitee.com/o/fabric-data-engineer-belgium",
+        "https://xebiacareers.recruitee.com/o/medior-data-engineer",
+        "https://xebiacareers.recruitee.com/o/azure-cloud-engineer-3",
+        "https://xebiacareers.recruitee.com/o/data-engineer-nl",
+        "https://xebiacareers.recruitee.com/o/data-engineer-cross-skilling-program",
+        "https://xebiacareers.recruitee.com/o/fabric-data-engineer-1",
+        "https://xebiacareers.recruitee.com/o/databricks-data-engineer-1",
+        "https://xebiacareers.recruitee.com/o/databricks-data-engineer-cross-skilling-program",
+        "https://xebiacareers.recruitee.com/o/data-engineer-databricks",
+        "https://xebiacareers.recruitee.com/o/cloud-engineer-3",
+        "https://xebiacareers.recruitee.com/o/cloud-engineer-2",
+        "https://xebiacareers.recruitee.com/o/analytics-engineer-2-7",
+        "https://xebiacareers.recruitee.com/o/analytics-engineer-2-8",
+        "https://xebiacareers.recruitee.com/o/analytics-engineer-2-5",
+        "https://xebiacareers.recruitee.com/o/data-engineer-2-9",
+        "https://xebiacareers.recruitee.com/o/apprentice-data-engineer-2",
+        "https://xebiacareers.recruitee.com/o/data-engineer-2-7",
+        "https://xebiacareers.recruitee.com/o/data-architect-2",
+        "https://xebiacareers.recruitee.com/o/analytics-engineer-2-4",
+        "https://xebiacareers.recruitee.com/o/data-engineer-7"
+      ]
+    },
+    {
+      "company": "Aiven",
+      "company_id": "data-aiven",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 49,
+      "candidates": 20,
+      "matched_conditions": 0,
+      "elapsed_seconds": 23.16,
+      "elapsed_with_screen_seconds": 23.173085,
+      "messages": [],
+      "source_urls": [
+        "https://aiven.io/careers/job",
+        "https://careers.aiven.io/openings/4902719101",
+        "https://careers.aiven.io/openings/10000002414",
+        "https://careers.aiven.io/openings/4960858101",
+        "https://careers.aiven.io/openings/10000002403",
+        "https://careers.aiven.io/openings/4889290101",
+        "https://careers.aiven.io/openings/10000002415",
+        "https://careers.aiven.io/openings/4889268101",
+        "https://careers.aiven.io/openings/4981582101",
+        "https://careers.aiven.io/openings/10000002413",
+        "https://careers.aiven.io/openings/4981570101",
+        "https://careers.aiven.io/openings/10000002391",
+        "https://careers.aiven.io/openings/4976341101",
+        "https://careers.aiven.io/openings/4702668101",
+        "https://careers.aiven.io/openings/4855509101",
+        "https://careers.aiven.io/openings/4947320101",
+        "https://careers.aiven.io/openings/5003165101",
+        "https://careers.aiven.io/openings/10000002410",
+        "https://careers.aiven.io/openings/4901533101",
+        "https://careers.aiven.io/openings/4889397101",
+        "https://careers.aiven.io/openings/4889277101"
+      ]
+    },
+    {
+      "company": "Qonto",
+      "company_id": "data-qonto",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 57,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.01,
+      "elapsed_with_screen_seconds": 1.008373,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/qonto?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "RavenPack",
+      "company_id": "data-ravenpack",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 6,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.45,
+      "elapsed_with_screen_seconds": 2.455608,
+      "messages": [],
+      "source_urls": [
+        "https://ravenpack.teamtailor.com/jobs",
+        "https://ravenpack.teamtailor.com/jobs/8483717-senior-backend-engineer-structured-data"
+      ]
+    },
+    {
+      "company": "Cloudflight",
+      "company_id": "data-cloudflight",
+      "adapter": "workday",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.26,
+      "elapsed_with_screen_seconds": 0.263103,
+      "messages": [
+        "HTTP 429: https://cloudflight.wd103.myworkdayjobs.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://cloudflight.wd103.myworkdayjobs.com/wday/cxs/cloudflight/external_career_site/jobs"
+      ]
+    },
+    {
+      "company": "Version 1",
+      "company_id": "data-version-1",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.5,
+      "elapsed_with_screen_seconds": 0.502058,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Version1/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "Spendesk",
+      "company_id": "data-spendesk",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 11,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.41,
+      "elapsed_with_screen_seconds": 1.405762,
+      "messages": [],
+      "source_urls": [
+        "https://career.spendesk.com/jobs"
+      ]
+    },
+    {
+      "company": "Flix",
+      "company_id": "data-flix",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 174,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 10.85,
+      "elapsed_with_screen_seconds": 10.854714,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/flix/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Ledger",
+      "company_id": "data-ledger",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 13,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.45,
+      "elapsed_with_screen_seconds": 1.451062,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/ledger?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Netcompany",
+      "company_id": "data-netcompany",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.9,
+      "elapsed_with_screen_seconds": 0.903587,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Netcompany1/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "Akur8",
+      "company_id": "data-akur8",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 16,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 3.57,
+      "elapsed_with_screen_seconds": 3.574939,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/akur8?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Supermetrics",
+      "company_id": "data-supermetrics",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 6,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 9.33,
+      "elapsed_with_screen_seconds": 9.333357,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/supermetricsoy/jobs?content=true"
+      ]
+    },
+    {
+      "company": "OutSystems",
+      "company_id": "data-outsystems",
+      "adapter": "workday",
+      "status": "ok",
+      "complete": true,
+      "discovered": 40,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 7.97,
+      "elapsed_with_screen_seconds": 7.974327,
+      "messages": [
+        "Query scope: configured Workday search terms"
+      ],
+      "source_urls": [
+        "https://outsystems.wd503.myworkdayjobs.com/wday/cxs/outsystems/OutSystems/jobs",
+        "https://outsystems.wd503.myworkdayjobs.com/wday/cxs/outsystems/OutSystems/job/Mexico---Remote/Solutions-Architect---Mexico_R1863",
+        "https://outsystems.wd503.myworkdayjobs.com/en-US/OutSystems/job/Mexico---Remote/Solutions-Architect---Mexico_R1863",
+        "https://outsystems.wd503.myworkdayjobs.com/wday/cxs/outsystems/OutSystems/job/Brazil---Remote/Solutions-Architect---Brazil_R1864",
+        "https://outsystems.wd503.myworkdayjobs.com/en-US/OutSystems/job/Brazil---Remote/Solutions-Architect---Brazil_R1864"
+      ]
+    },
+    {
+      "company": "Temenos",
+      "company_id": "data-temenos",
+      "adapter": "workday",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.28,
+      "elapsed_with_screen_seconds": 0.276345,
+      "messages": [
+        "HTTP 429: https://temenos.wd103.myworkdayjobs.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://temenos.wd103.myworkdayjobs.com/wday/cxs/temenos/Temenoscareers/jobs"
+      ]
+    },
+    {
+      "company": "Avaloq",
+      "company_id": "data-avaloq",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.13,
+      "elapsed_with_screen_seconds": 0.129092,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Avaloq1/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "N26",
+      "company_id": "data-n26",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 21,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 15.03,
+      "elapsed_with_screen_seconds": 15.026146,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/n26/jobs?content=true"
+      ]
+    },
+    {
+      "company": "IONOS",
+      "company_id": "data-ionos",
+      "adapter": "counted_html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 56,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 4.35,
+      "elapsed_with_screen_seconds": 4.354028,
+      "messages": [],
+      "source_urls": [
+        "https://jobs.ionos.de/career/all-jobs",
+        "https://jobs.ionos.de/career/all-jobs/detailed-view/5084316101-software-engineer-fmd-kernel-development-storage-rdma"
+      ]
+    },
+    {
+      "company": "Kuehne+Nagel",
+      "company_id": "data-kuehne-nagel",
+      "adapter": "phenom",
+      "status": "ok",
+      "complete": true,
+      "discovered": 16,
+      "candidates": 4,
+      "matched_conditions": 0,
+      "elapsed_seconds": 8.63,
+      "elapsed_with_screen_seconds": 8.636001,
+      "messages": [],
+      "source_urls": [
+        "https://jobs.kuehne-nagel.com/widgets",
+        "https://jobs.kuehne-nagel.com/global/en/job/KUNAGLOBAL17232EXTERNALENGLOBAL/Data-Solutions-Architect-m-f-d",
+        "https://jobs.kuehne-nagel.com/global/en/job/KUNAGLOBAL19237EXTERNALENGLOBAL/Data-Engineer-m-f-d",
+        "https://jobs.kuehne-nagel.com/global/en/job/KUNAGLOBAL14942EXTERNALENGLOBAL/Cloud-Platform-Engineer-Azure-m-f-d",
+        "https://jobs.kuehne-nagel.com/global/en/job/KUNAGLOBAL18133EXTERNALENGLOBAL/Cloud-Platform-Engineer-AWS-m-f-d"
+      ]
+    },
+    {
+      "company": "Trustpilot",
+      "company_id": "data-trustpilot",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 39,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 18.03,
+      "elapsed_with_screen_seconds": 18.026212,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/trustpilot/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Ageas",
+      "company_id": "data-ageas",
+      "adapter": "career_site",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.07,
+      "elapsed_with_screen_seconds": 1.069275,
+      "messages": [
+        "HTTP 403: https://ageas.com/en/our-jobs"
+      ],
+      "source_urls": [
+        "https://ageas.com/en/our-jobs"
+      ]
+    },
+    {
+      "company": "SoftwareOne",
+      "company_id": "data-softwareone",
+      "adapter": "career_site",
+      "status": "network_error",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 24.09,
+      "elapsed_with_screen_seconds": 24.094615,
+      "messages": [
+        "URLError: <urlopen error timed out>: https://careers.softwareone.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://careers.softwareone.com/en/jobs"
+      ]
+    },
+    {
+      "company": "YLD",
+      "company_id": "data-yld",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 5,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 23.76,
+      "elapsed_with_screen_seconds": 23.763772,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/yld/jobs?content=true",
+        "https://boards-api.greenhouse.io/v1/boards/yld/jobs/5087081101?questions=true",
+        "https://boards-api.greenhouse.io/v1/boards/yld/jobs/5087059101?questions=true"
+      ]
+    },
+    {
+      "company": "Roche",
+      "company_id": "data-roche",
+      "adapter": "phenom",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.17,
+      "elapsed_with_screen_seconds": 1.168974,
+      "messages": [],
+      "source_urls": [
+        "https://careers.roche.com/widgets"
+      ]
+    },
+    {
+      "company": "Allianz",
+      "company_id": "data-allianz",
+      "adapter": "phenom",
+      "status": "network_error",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.14,
+      "elapsed_with_screen_seconds": 0.140881,
+      "messages": [
+        "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1032)>: https://careers.allianz.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://careers.allianz.com/widgets"
+      ]
+    },
+    {
+      "company": "DHL Group",
+      "company_id": "data-dhl-group",
+      "adapter": "phenom",
+      "status": "network_error",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.17,
+      "elapsed_with_screen_seconds": 0.174907,
+      "messages": [
+        "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>: https://careers.dhl.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://careers.dhl.com/widgets"
+      ]
+    },
+    {
+      "company": "Merck KGaA",
+      "company_id": "data-merck-kgaa",
+      "adapter": "phenom",
+      "status": "ok",
+      "complete": true,
+      "discovered": 1,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.83,
+      "elapsed_with_screen_seconds": 1.83419,
+      "messages": [],
+      "source_urls": [
+        "https://careers.merckgroup.com/widgets"
+      ]
+    },
+    {
+      "company": "Octopus Energy",
+      "company_id": "data-octopus-energy",
+      "adapter": "lever",
+      "status": "ok",
+      "complete": true,
+      "discovered": 160,
+      "candidates": 5,
+      "matched_conditions": 0,
+      "elapsed_seconds": 9.3,
+      "elapsed_with_screen_seconds": 9.307319,
+      "messages": [],
+      "source_urls": [
+        "https://api.lever.co/v0/postings/octoenergy?mode=json&skip=0&limit=100",
+        "https://jobs.lever.co/octoenergy/58d1f78b-1dd0-4821-bb5b-b41b6791549f",
+        "https://api.lever.co/v0/postings/octoenergy?mode=json&skip=100&limit=100",
+        "https://jobs.lever.co/octoenergy/c1e81456-666b-4b81-a31b-b2d45107bac1",
+        "https://jobs.lever.co/octoenergy/807448fb-fffc-46b9-afc0-2b38cadaf1a7",
+        "https://jobs.lever.co/octoenergy/ce379206-47ec-4e86-a30d-6daa2ad80527",
+        "https://jobs.lever.co/octoenergy/e84dd485-d194-478b-875f-21d09d30b617"
+      ]
+    },
+    {
+      "company": "GoCardless",
+      "company_id": "data-gocardless",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 27,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 15.3,
+      "elapsed_with_screen_seconds": 15.302357,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/gocardless/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Swiss Re",
+      "company_id": "data-swiss-re",
+      "adapter": "successfactors_listing",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.3,
+      "elapsed_with_screen_seconds": 1.3015,
+      "messages": [
+        "Employer search explicitly returned zero vacancies for Portugal"
+      ],
+      "source_urls": [
+        "https://careers.swissre.com/search/?q=&locationsearch=Portugal"
+      ]
+    },
+    {
+      "company": "Criteo",
+      "company_id": "data-criteo",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 18,
+      "candidates": 4,
+      "matched_conditions": 0,
+      "elapsed_seconds": 10.97,
+      "elapsed_with_screen_seconds": 10.973523,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified",
+        "Some candidate descriptions could not be extracted"
+      ],
+      "source_urls": [
+        "https://careers.criteo.com/en/jobs/",
+        "https://careers.criteo.com/en/jobs",
+        "https://careers.criteo.com/sitemap.xml",
+        "https://careers.criteo.com/en/sitemap.xml",
+        "https://careers.criteo.com/en/criteo-life-blog/from-the-inside/meet-scott-software-engineer",
+        "https://careers.criteo.com/en/criteo-life-blog/start-your-journey/my-hiring-process-at-criteo-as-a-software-engineer",
+        "https://careers.criteo.com/en/jobs/sitemap.xml",
+        "https://careers.criteo.com/en/jobs/r21210/software-engineer-team-lead",
+        "https://careers.criteo.com/en/jobs/r21218/senior-software-engineer",
+        "https://careers.criteo.com/en/jobs/r20703/fullstack-software-engineer-c-angular-vie"
+      ]
+    },
+    {
+      "company": "Nexi Group",
+      "company_id": "data-nexi-group",
+      "adapter": "oracle_careers",
+      "status": "ok",
+      "complete": true,
+      "discovered": 90,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 5.28,
+      "elapsed_with_screen_seconds": 5.277709,
+      "messages": [],
+      "source_urls": [
+        "https://fa-ewwx-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs%3BsiteNumber%3DCX_1%2Climit%3D25%2Coffset%3D0",
+        "https://fa-ewwx-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs%3BsiteNumber%3DCX_1%2Climit%3D25%2Coffset%3D25",
+        "https://fa-ewwx-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs%3BsiteNumber%3DCX_1%2Climit%3D25%2Coffset%3D50",
+        "https://fa-ewwx-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs%3BsiteNumber%3DCX_1%2Climit%3D25%2Coffset%3D75",
+        "https://fa-ewwx-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&expand=all&finder=ById%3BId%3D4127%2CsiteNumber%3DCX_1"
+      ]
+    },
+    {
+      "company": "Futurice",
+      "company_id": "data-futurice",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 3,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.37,
+      "elapsed_with_screen_seconds": 1.373,
+      "messages": [],
+      "source_urls": [
+        "https://careers.futurice.com/jobs"
+      ]
+    },
+    {
+      "company": "Swissquote",
+      "company_id": "data-swissquote",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.15,
+      "elapsed_with_screen_seconds": 0.152608,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Swissquote/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "TrueLayer",
+      "company_id": "data-truelayer",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 4,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.18,
+      "elapsed_with_screen_seconds": 0.179431,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/truelayer?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Iberdrola",
+      "company_id": "data-iberdrola",
+      "adapter": "workday",
+      "status": "ok",
+      "complete": true,
+      "discovered": 20,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.66,
+      "elapsed_with_screen_seconds": 2.662362,
+      "messages": [
+        "Query scope: configured Workday search terms"
+      ],
+      "source_urls": [
+        "https://iberdrola.wd3.myworkdayjobs.com/wday/cxs/iberdrola/Iberdrola/jobs"
+      ]
+    },
+    {
+      "company": "WithSecure",
+      "company_id": "data-withsecure",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 10,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.91,
+      "elapsed_with_screen_seconds": 1.905459,
+      "messages": [],
+      "source_urls": [
+        "https://www.withsecure.com/en/about-us/careers/open-positions/"
+      ]
+    },
+    {
+      "company": "Exxeta",
+      "company_id": "data-exxeta",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 125,
+      "candidates": 8,
+      "matched_conditions": 0,
+      "elapsed_seconds": 9.96,
+      "elapsed_with_screen_seconds": 9.961983,
+      "messages": [],
+      "source_urls": [
+        "https://jobs.exxeta.com/search",
+        "https://jobs.exxeta.com/jobs/senior-data-engineer-celonis-all-genders/ad296673-d868-49b8-856a-3494e90045f3",
+        "https://jobs.exxeta.com/jobs/ai-data-platform-engineer-all-genders/83fba4c0-c1e8-4656-9db7-04faf363ddd0",
+        "https://jobs.exxeta.com/jobs/software-devops-cloud-engineer-all-genders/8fd48e1b-4843-408a-89bd-781eea73d89b",
+        "https://jobs.exxeta.com/jobs/enterprise-data-architect-all-genders/b7c7e2a0-b4af-4635-90d2-68cb5ba73110",
+        "https://jobs.exxeta.com/jobs/devops-cloud-engineer-native-go-all-genders/8b2d0223-3e4a-4900-a26d-912d4e5079b6",
+        "https://jobs.exxeta.com/jobs/cloud-architect-all-genders/fea7df23-631f-461a-97bc-8cde8a8860ad",
+        "https://jobs.exxeta.com/jobs/solution-architect-all-genders/4cd26178-1d49-4472-badb-4b96428d071a",
+        "https://jobs.exxeta.com/jobs/cloud-engineer-azure-infrastructure-all-genders/f4ca3bab-c6fe-4302-98fa-5d976bb0d273"
+      ]
+    },
+    {
+      "company": "Vincit",
+      "company_id": "data-vincit",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 4,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.44,
+      "elapsed_with_screen_seconds": 2.442332,
+      "messages": [],
+      "source_urls": [
+        "https://vincitoyj.teamtailor.com/jobs",
+        "https://vincitoyj.teamtailor.com/jobs/7925926-ai-solution-architect"
+      ]
+    },
+    {
+      "company": "Sophos",
+      "company_id": "data-sophos",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 109,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.14,
+      "elapsed_with_screen_seconds": 1.144753,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/sophos?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "emnify",
+      "company_id": "data-emnify",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 6,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 9.63,
+      "elapsed_with_screen_seconds": 9.62551,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/emnify/jobs?content=true"
+      ]
+    },
+    {
+      "company": "msg group",
+      "company_id": "data-msg-group",
+      "adapter": "msg_jobs",
+      "status": "ok",
+      "complete": true,
+      "discovered": 159,
+      "candidates": 7,
+      "matched_conditions": 0,
+      "elapsed_seconds": 10.39,
+      "elapsed_with_screen_seconds": 10.395917,
+      "messages": [],
+      "source_urls": [
+        "https://karriere.msg.group/.rest/components/jobPublicationList?locale=en&limit=20",
+        "https://karriere.msg.group/.rest/components/jobPublicationList?locale=en&limit=159",
+        "https://jobs.msg.group/de/jobs/494/senior-solution-architect-applied-ai-banking-all-genders",
+        "https://jobs.msg.group/de/jobs/573/cloud-data-architect-all-genders",
+        "https://jobs.msg.group/de/jobs/574/cloud-data-engineer-all-genders",
+        "https://jobs.msg.group/de/jobs/957/junior-cloud-data-engineer-all-genders",
+        "https://jobs.msg.group/de/jobs/120/lead-software-engineer-banking-all-genders",
+        "https://jobs.msg.group/de/jobs/214/senior-cloud-engineer-banking-all-genders",
+        "https://jobs.msg.group/de/jobs/116/software-engineer-junior-bis-senior-banking-all-genders"
+      ]
+    },
+    {
+      "company": "Wolters Kluwer",
+      "company_id": "data-wolters-kluwer",
+      "adapter": "workday",
+      "status": "partial",
+      "complete": false,
+      "discovered": 43,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 5.34,
+      "elapsed_with_screen_seconds": 5.34213,
+      "messages": [
+        "HTTP 429: https://wk.wd3.myworkdayjobs.com/wday/cxs/wk/External/job/PRT---Porto/Senior-Product-Software-Engineer_R0060065",
+        "HTTP 429: https://wk.wd3.myworkdayjobs.com/wday/cxs/wk/External/job/IRL---Dublin/Product-Software-Engineer---Frontend--Brightflag-_R0061303-2",
+        "Query scope: configured Workday search terms"
+      ],
+      "source_urls": [
+        "https://wk.wd3.myworkdayjobs.com/wday/cxs/wk/External/jobs",
+        "https://wk.wd3.myworkdayjobs.com/wday/cxs/wk/External/job/PRT---Porto/Senior-Product-Software-Engineer_R0060065",
+        "https://wk.wd3.myworkdayjobs.com/wday/cxs/wk/External/job/IRL---Dublin/Product-Software-Engineer---Frontend--Brightflag-_R0061303-2"
+      ]
+    },
+    {
+      "company": "Siemens Healthineers",
+      "company_id": "data-siemens-healthineers",
+      "adapter": "workday",
+      "status": "ok",
+      "complete": true,
+      "discovered": 41,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 3.58,
+      "elapsed_with_screen_seconds": 3.584252,
+      "messages": [
+        "Query scope: configured Workday search terms"
+      ],
+      "source_urls": [
+        "https://onehealthineers.wd3.myworkdayjobs.com/wday/cxs/onehealthineers/SHSJB/jobs"
+      ]
+    },
+    {
+      "company": "London Stock Exchange Group",
+      "company_id": "data-london-stock-exchange-group",
+      "adapter": "workday",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.12,
+      "elapsed_with_screen_seconds": 0.119763,
+      "messages": [
+        "HTTP 429: https://lseg.wd3.myworkdayjobs.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://lseg.wd3.myworkdayjobs.com/wday/cxs/lseg/Careers/jobs"
+      ]
+    },
+    {
+      "company": "Airbus",
+      "company_id": "data-airbus",
+      "adapter": "workday",
+      "status": "ok",
+      "complete": true,
+      "discovered": 79,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 5.84,
+      "elapsed_with_screen_seconds": 5.836526,
+      "messages": [
+        "Query scope: configured Workday search terms"
+      ],
+      "source_urls": [
+        "https://ag.wd3.myworkdayjobs.com/wday/cxs/ag/Airbus/jobs"
+      ]
+    },
+    {
+      "company": "Bechtle",
+      "company_id": "data-bechtle",
+      "adapter": "sitemap",
+      "status": "partial",
+      "complete": false,
+      "discovered": 606,
+      "candidates": 9,
+      "matched_conditions": 6,
+      "elapsed_seconds": 10.68,
+      "elapsed_with_screen_seconds": 10.708659,
+      "messages": [
+        "Coverage scope: all sitemap-listed job URLs; allowed titles selected from URL slugs; sitemap lastmod is not original publication",
+        "Some sitemap job pages lack expected job detail fields"
+      ],
+      "source_urls": [
+        "https://jobs.bechtle.com/sitemap.xml",
+        "https://jobs.bechtle.com/ch/job/M%C3%A4genwil-Solution-Architect-Multi-Cloud-%28wmd%29-5506/1371487757",
+        "https://jobs.bechtle.com/job/Bonn-Senior-Cloud-Solution-Architect-%28wmd%29-53177/1366538957",
+        "https://jobs.bechtle.com/job/Frankfurt-am-Main-Datenarchitekt-Data-Architect-Microsoft-Fabric-%28wmd%29-60549/1368041957",
+        "https://jobs.bechtle.com/job/Hamburg-Consultant-Solution-Architect-Cloud-Native-&-Automation-%28mwd%29-22453/1380752357",
+        "https://jobs.bechtle.com/job/N%C3%BCrnberg-Data-Architect-%28wmd%29-90429/1364108557",
+        "https://jobs.bechtle.com/job/Neckarsulm-Software-Engineer-Fullstack-%28wmd%29-74172/521663002",
+        "https://jobs.bechtle.com/job/Regensburg-Solution-Architect-Microsoft-Solutions-%28wmd%29-93049/1370094557",
+        "https://jobs.bechtle.com/nl/job/Eindhoven-Power-Platform-Engineer-5652-BJ/1373715457",
+        "https://jobs.bechtle.com/nl/job/Utrecht-Cloud-Infrastructure-Engineer-3528/1367651657",
+        "https://jobs.bechtle.com/ch/job/M%C3%A4genwil-Solution-Architect-Multi-Cloud-%28wmd%29-5506/1371487757",
+        "https://jobs.bechtle.com/job/Bonn-Senior-Cloud-Solution-Architect-%28wmd%29-53177/1366538957",
+        "https://jobs.bechtle.com/job/Frankfurt-am-Main-Datenarchitekt-Data-Architect-Microsoft-Fabric-%28wmd%29-60549/1368041957",
+        "https://jobs.bechtle.com/job/Hamburg-Consultant-Solution-Architect-Cloud-Native-&-Automation-%28mwd%29-22453/1380752357",
+        "https://jobs.bechtle.com/job/N%C3%BCrnberg-Data-Architect-%28wmd%29-90429/1364108557",
+        "https://jobs.bechtle.com/job/Regensburg-Solution-Architect-Microsoft-Solutions-%28wmd%29-93049/1370094557"
+      ]
+    },
+    {
+      "company": "Wayflyer",
+      "company_id": "data-wayflyer",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 17,
+      "candidates": 3,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.93,
+      "elapsed_with_screen_seconds": 0.936118,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/wayflyer?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Fenergo",
+      "company_id": "data-fenergo",
+      "adapter": "workable",
+      "status": "ok",
+      "complete": true,
+      "discovered": 19,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.36,
+      "elapsed_with_screen_seconds": 2.356825,
+      "messages": [],
+      "source_urls": [
+        "https://apply.workable.com/api/v3/accounts/fenergocareers/jobs",
+        "https://apply.workable.com/api/v2/accounts/fenergocareers/jobs/1E3D4F333A"
+      ]
+    },
+    {
+      "company": "SumUp",
+      "company_id": "data-sumup",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 316,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 24.58,
+      "elapsed_with_screen_seconds": 24.582006,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/sumup/jobs?content=true",
+        "https://boards-api.greenhouse.io/v1/boards/sumup/jobs/8520784002?questions=true",
+        "https://boards-api.greenhouse.io/v1/boards/sumup/jobs/8842348002?questions=true"
+      ]
+    },
+    {
+      "company": "Workhuman",
+      "company_id": "data-workhuman",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 16,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.51,
+      "elapsed_with_screen_seconds": 1.510003,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/workhuman?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Volvo Group",
+      "company_id": "data-volvo-group",
+      "adapter": "successfactors_listing",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.44,
+      "elapsed_with_screen_seconds": 1.435827,
+      "messages": [
+        "Employer search explicitly returned zero vacancies for Portugal"
+      ],
+      "source_urls": [
+        "https://jobs.volvogroup.com/search/?q=&locationsearch=Portugal"
+      ]
+    },
+    {
+      "company": "Euronext",
+      "company_id": "data-euronext",
+      "adapter": "workday",
+      "status": "partial",
+      "complete": false,
+      "discovered": 25,
+      "candidates": 3,
+      "matched_conditions": 1,
+      "elapsed_seconds": 7.45,
+      "elapsed_with_screen_seconds": 8.071949,
+      "messages": [
+        "HTTP 429: https://hrhub.wd3.myworkdayjobs.com/wday/cxs/hrhub/Euronext_Career_Page/job/Paris/Solution-Architect_R29245",
+        "HTTP 429: https://hrhub.wd3.myworkdayjobs.com/wday/cxs/hrhub/Euronext_Career_Page/job/Porto/Business-Intelligence--Data-Analytics-Engineer-Trainee--IEFP-_R27998-1",
+        "Query scope: configured Workday search terms"
+      ],
+      "source_urls": [
+        "https://hrhub.wd3.myworkdayjobs.com/wday/cxs/hrhub/Euronext_Career_Page/jobs",
+        "https://hrhub.wd3.myworkdayjobs.com/wday/cxs/hrhub/Euronext_Career_Page/job/Oslo/Senior-Solution-Architect_R29554",
+        "https://hrhub.wd3.myworkdayjobs.com/en-US/Euronext_Career_Page/job/Oslo/Senior-Solution-Architect_R29554",
+        "https://hrhub.wd3.myworkdayjobs.com/wday/cxs/hrhub/Euronext_Career_Page/job/Paris/Solution-Architect_R29245",
+        "https://hrhub.wd3.myworkdayjobs.com/wday/cxs/hrhub/Euronext_Career_Page/job/Porto/Business-Intelligence--Data-Analytics-Engineer-Trainee--IEFP-_R27998-1",
+        "https://hrhub.wd3.myworkdayjobs.com/en-US/Euronext_Career_Page/job/Porto/Business-Intelligence--Data-Analytics-Engineer-Trainee--IEFP-_R27998-1"
+      ]
+    },
+    {
+      "company": "SDG Group",
+      "company_id": "data-sdg-group",
+      "adapter": "teamtailor",
+      "status": "ok",
+      "complete": true,
+      "discovered": 130,
+      "candidates": 34,
+      "matched_conditions": 3,
+      "elapsed_seconds": 41.91,
+      "elapsed_with_screen_seconds": 41.959952,
+      "messages": [],
+      "source_urls": [
+        "https://careers.sdggroup.com/jobs",
+        "https://careers.sdggroup.com/jobs/8145053-azure-infrastructure-engineer",
+        "https://careers.sdggroup.com/jobs/8931672-analytics-engineer",
+        "https://careers.sdggroup.com/jobs/8875159-gcp-platform-engineer",
+        "https://careers.sdggroup.com/jobs/8867715-ai-data-engineer",
+        "https://careers.sdggroup.com/jobs/8777871-mlops-platform-engineer-llm-serving-model-routing",
+        "https://careers.sdggroup.com/jobs/show_more?page=2",
+        "https://careers.sdggroup.com/jobs/8565376-microsoft-fabric-senior-data-engineer",
+        "https://careers.sdggroup.com/jobs/8430224-data-platform-engineer",
+        "https://careers.sdggroup.com/jobs/8364832-data-platform-cloud-engineer",
+        "https://careers.sdggroup.com/jobs/8048261-cloud-architect-the-netherlands",
+        "https://careers.sdggroup.com/jobs/8048147-data-engineer-the-netherlands",
+        "https://careers.sdggroup.com/jobs/7976877-snowflake-senior-data-engineer",
+        "https://careers.sdggroup.com/jobs/7758227-data-architect",
+        "https://careers.sdggroup.com/jobs/show_more?page=3",
+        "https://careers.sdggroup.com/jobs/7564973-data-engineer-dbt",
+        "https://careers.sdggroup.com/jobs/7564833-data-engineer-snowflake-dbt",
+        "https://careers.sdggroup.com/jobs/7317181-data-engineer-snowflake-dbt",
+        "https://careers.sdggroup.com/jobs/6901759-data-engineer-google-cloud-platform",
+        "https://careers.sdggroup.com/jobs/6608479-data-engineer-dbt-snowflake-bigquery",
+        "https://careers.sdggroup.com/jobs/6608475-data-engineer-dbt-snowflake-bigquery",
+        "https://careers.sdggroup.com/jobs/6608471-data-engineer-dbt-snowflake-bigquery",
+        "https://careers.sdggroup.com/jobs/show_more?page=4",
+        "https://careers.sdggroup.com/jobs/6376210-data-engineer-azure",
+        "https://careers.sdggroup.com/jobs/6246775-cloud-engineer",
+        "https://careers.sdggroup.com/jobs/6099013-data-engineer-with-microsoft-fabric",
+        "https://careers.sdggroup.com/jobs/6026172-data-expansion-architect",
+        "https://careers.sdggroup.com/jobs/5981165-modern-data-engineer",
+        "https://careers.sdggroup.com/jobs/5863686-big-data-architect",
+        "https://careers.sdggroup.com/jobs/5863573-data-engineer-databricks-pyspark",
+        "https://careers.sdggroup.com/jobs/show_more?page=5",
+        "https://careers.sdggroup.com/jobs/5042362-data-engineer-databricks",
+        "https://careers.sdggroup.com/jobs/4523884-data-engineer",
+        "https://careers.sdggroup.com/jobs/show_more?page=6",
+        "https://careers.sdggroup.com/jobs/2988152-senior-data-engineer",
+        "https://careers.sdggroup.com/jobs/2568034-cloud-engineer-aws-azure-gcp-terraform",
+        "https://careers.sdggroup.com/jobs/2567203-spark-data-engineer",
+        "https://careers.sdggroup.com/jobs/2545743-data-engineer-snowflake-dbt",
+        "https://careers.sdggroup.com/jobs/2530971-big-data-engineer",
+        "https://careers.sdggroup.com/jobs/2513132-big-data-architect",
+        "https://careers.sdggroup.com/jobs/show_more?page=7"
+      ]
+    },
+    {
+      "company": "Staffbase",
+      "company_id": "data-staffbase",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 27,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 12.94,
+      "elapsed_with_screen_seconds": 12.940585,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/staffbase/jobs?content=true"
+      ]
+    },
+    {
+      "company": "lemlist",
+      "company_id": "data-lemlist",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 22,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.97,
+      "elapsed_with_screen_seconds": 0.974937,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/lemlist?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Dailymotion",
+      "company_id": "data-dailymotion",
+      "adapter": "career_site",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 1,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.34,
+      "elapsed_with_screen_seconds": 2.341429,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified",
+        "HTTP 403: https://careers.dailymotion.com/sitemap.xml"
+      ],
+      "source_urls": [
+        "https://careers.dailymotion.com/",
+        "https://careers.dailymotion.com/sitemap.xml"
+      ]
+    },
+    {
+      "company": "Adjust",
+      "company_id": "data-adjust",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 6,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 10.41,
+      "elapsed_with_screen_seconds": 10.412301,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/adjustjobs/jobs?content=true"
+      ]
+    },
+    {
+      "company": "TeamSystem",
+      "company_id": "data-teamsystem",
+      "adapter": "workday",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.26,
+      "elapsed_with_screen_seconds": 0.264894,
+      "messages": [
+        "HTTP 429: https://teamsystem.wd103.myworkdayjobs.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://teamsystem.wd103.myworkdayjobs.com/wday/cxs/teamsystem/TeamSystem/jobs"
+      ]
+    },
+    {
+      "company": "Thought Machine",
+      "company_id": "data-thought-machine",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 28,
+      "candidates": 9,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.69,
+      "elapsed_with_screen_seconds": 1.693231,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/thought-machine?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Lucca",
+      "company_id": "data-lucca",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 21,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.45,
+      "elapsed_with_screen_seconds": 2.446667,
+      "messages": [],
+      "source_urls": [
+        "https://jobs.world.luccasoftware.com/lucca",
+        "https://jobs.world.luccasoftware.com/lucca/software-engineer--stage-rd--nantes-bc4379a9-d152-4673-89fb-9b079be4e44d"
+      ]
+    },
+    {
+      "company": "Hetzner",
+      "company_id": "data-hetzner",
+      "adapter": "html",
+      "status": "ok",
+      "complete": true,
+      "discovered": 27,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.61,
+      "elapsed_with_screen_seconds": 1.614606,
+      "messages": [],
+      "source_urls": [
+        "https://career.hetzner.com/de/jobs/"
+      ]
+    },
+    {
+      "company": "AFRY",
+      "company_id": "data-afry",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.19,
+      "elapsed_with_screen_seconds": 0.194571,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/AFRY/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "ESW",
+      "company_id": "data-esw",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 1,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 4.56,
+      "elapsed_with_screen_seconds": 4.555986,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/esw/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Swift",
+      "company_id": "data-swift",
+      "adapter": "workday",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.09,
+      "elapsed_with_screen_seconds": 0.087459,
+      "messages": [
+        "HTTP 429: https://swift.wd3.myworkdayjobs.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://swift.wd3.myworkdayjobs.com/wday/cxs/swift/Join-Swift/jobs"
+      ]
+    },
+    {
+      "company": "Logitech",
+      "company_id": "data-logitech",
+      "adapter": "workday",
+      "status": "blocked",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.39,
+      "elapsed_with_screen_seconds": 0.386434,
+      "messages": [
+        "HTTP 429: https://logitech.wd5.myworkdayjobs.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://logitech.wd5.myworkdayjobs.com/wday/cxs/logitech/Logitech/jobs"
+      ]
+    },
+    {
+      "company": "Proximus",
+      "company_id": "data-proximus",
+      "adapter": "phenom",
+      "status": "network_error",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.16,
+      "elapsed_with_screen_seconds": 0.15818,
+      "messages": [
+        "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>: https://jobs.proximus.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://jobs.proximus.com/widgets"
+      ]
+    },
+    {
+      "company": "Enel",
+      "company_id": "data-enel",
+      "adapter": "html",
+      "status": "network_error",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.13,
+      "elapsed_with_screen_seconds": 0.134917,
+      "messages": [
+        "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1032)>: https://jobs.enel.com/robots.txt"
+      ],
+      "source_urls": [
+        "https://jobs.enel.com/en_US/careers/JobOpenings"
+      ]
+    },
+    {
+      "company": "TOMRA",
+      "company_id": "data-tomra",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.96,
+      "elapsed_with_screen_seconds": 0.9646,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/Tomra/postings?limit=100&offset=0&country=pt"
+      ]
+    },
+    {
+      "company": "Kahoot!",
+      "company_id": "data-kahoot",
+      "adapter": "workable",
+      "status": "ok",
+      "complete": true,
+      "discovered": 6,
+      "candidates": 1,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.24,
+      "elapsed_with_screen_seconds": 1.246815,
+      "messages": [],
+      "source_urls": [
+        "https://apply.workable.com/api/v3/accounts/kahoot/jobs",
+        "https://apply.workable.com/api/v2/accounts/kahoot/jobs/9C1A0D9A53"
+      ]
+    },
+    {
+      "company": "Ocado Group",
+      "company_id": "data-ocado-group",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 54,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 5.35,
+      "elapsed_with_screen_seconds": 5.354671,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/ocadogroup/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Odoo",
+      "company_id": "data-odoo",
+      "adapter": "sitemap",
+      "status": "ok",
+      "complete": true,
+      "discovered": 189,
+      "candidates": 4,
+      "matched_conditions": 0,
+      "elapsed_seconds": 8.54,
+      "elapsed_with_screen_seconds": 8.544571,
+      "messages": [
+        "Coverage scope: all sitemap-listed job URLs; allowed titles selected from URL slugs; sitemap lastmod is not original publication"
+      ],
+      "source_urls": [
+        "https://www.odoo.com/sitemap.xml",
+        "https://www.odoo.com/sitemap-1-349452c1-1.xml",
+        "https://www.odoo.com/sitemap-1-349452c1-2.xml",
+        "https://www.odoo.com/sitemap-1-349452c1-3.xml",
+        "https://www.odoo.com/jobs/full-stack-software-engineer-m-w-d-2781",
+        "https://www.odoo.com/jobs/junior-r-d-software-engineer-2804",
+        "https://www.odoo.com/jobs/software-engineer-1228",
+        "https://www.odoo.com/jobs/software-engineer-nl-eng-2268"
+      ]
+    },
+    {
+      "company": "Algolia",
+      "company_id": "data-algolia",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 19,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 4.48,
+      "elapsed_with_screen_seconds": 4.476799,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/algolia/jobs?content=true"
+      ]
+    },
+    {
+      "company": "MAPFRE",
+      "company_id": "data-mapfre",
+      "adapter": "successfactors_listing",
+      "status": "ok",
+      "complete": true,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.46,
+      "elapsed_with_screen_seconds": 1.455379,
+      "messages": [
+        "Employer search explicitly returned zero vacancies for Portugal"
+      ],
+      "source_urls": [
+        "https://jobs.mapfre.com/search/?q=&locationsearch=Portugal"
+      ]
+    },
+    {
+      "company": "Malt",
+      "company_id": "data-malt",
+      "adapter": "lever",
+      "status": "ok",
+      "complete": true,
+      "discovered": 30,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 4.59,
+      "elapsed_with_screen_seconds": 4.591891,
+      "messages": [],
+      "source_urls": [
+        "https://api.lever.co/v0/postings/malt?mode=json&skip=0&limit=100"
+      ]
+    },
+    {
+      "company": "BBVA",
+      "company_id": "data-bbva",
+      "adapter": "workday",
+      "status": "ok",
+      "complete": true,
+      "discovered": 2,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.73,
+      "elapsed_with_screen_seconds": 2.732396,
+      "messages": [
+        "Query scope: configured Workday search terms"
+      ],
+      "source_urls": [
+        "https://bbva.wd3.myworkdayjobs.com/wday/cxs/bbva/BBVA/jobs"
+      ]
+    },
+    {
+      "company": "Pictet Tech",
+      "company_id": "data-pictet-tech",
+      "adapter": "career_site",
+      "status": "robots_denied",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 1.41,
+      "elapsed_with_screen_seconds": 1.40885,
+      "messages": [
+        "robots.txt disallows this URL: https://career012.successfactors.eu/career?company=banquepict"
+      ],
+      "source_urls": [
+        "https://www.pictet.com/pt/en/careers",
+        "https://career012.successfactors.eu/career?company=banquepict"
+      ]
+    },
+    {
+      "company": "JUPUS",
+      "company_id": "data-jupus",
+      "adapter": "ashby",
+      "status": "ok",
+      "complete": true,
+      "discovered": 8,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 0.2,
+      "elapsed_with_screen_seconds": 0.199004,
+      "messages": [],
+      "source_urls": [
+        "https://api.ashbyhq.com/posting-api/job-board/jupus?includeCompensation=true"
+      ]
+    },
+    {
+      "company": "Exact",
+      "company_id": "data-exact",
+      "adapter": "exact_jobs",
+      "status": "partial",
+      "complete": false,
+      "discovered": 47,
+      "candidates": 9,
+      "matched_conditions": 0,
+      "elapsed_seconds": 10.49,
+      "elapsed_with_screen_seconds": 10.494112,
+      "messages": [
+        "Some candidate details are unavailable; see per-job detail_error"
+      ],
+      "source_urls": [
+        "https://www.exact.com/careers/vacancies",
+        "https://www.exact.com/careers/vacancies/a0tSi000009x6k9IAA-aws-cloud-engineer",
+        "https://www.exact.com/careers/vacancies/a0t4I00000o0ZDNQA2-azure-cloud-engineer",
+        "https://www.exact.com/careers/vacancies/a0t4I00000od5a1QAA-azure-cloud-engineer",
+        "https://www.exact.com/careers/vacancies/a0tSi00000CkSAoIAN-php-software-engineer-ipoh",
+        "https://www.exact.com/careers/vacancies/a0t4I00000nv23VQAQ-senior-software-engineer-net-cloud",
+        "https://www.exact.com/careers/vacancies/a0tSi00000HsIZJIA3-senior-software-engineer-c-net-melaka",
+        "https://www.exact.com/careers/vacancies/a0tSi000006MkpPIAS-senior-software-engineer-c-net-ipoh",
+        "https://www.exact.com/careers/vacancies/a0tc100000c1tMLAAY-senior-software-engineer-net-windows-desktop-application",
+        "https://www.exact.com/careers/vacancies/a0tN200000o8kh5IAA-software-engineer-frontend-c-angular-web"
+      ]
+    },
+    {
+      "company": "Bosch",
+      "company_id": "data-bosch",
+      "adapter": "smartrecruiters",
+      "status": "ok",
+      "complete": true,
+      "discovered": 200,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 2.04,
+      "elapsed_with_screen_seconds": 2.038123,
+      "messages": [],
+      "source_urls": [
+        "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings?limit=100&offset=0&country=pt",
+        "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings?limit=100&offset=100&country=pt"
+      ]
+    },
+    {
+      "company": "Cognite",
+      "company_id": "data-cognite",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 63,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 21.75,
+      "elapsed_with_screen_seconds": 21.74882,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/cognite/jobs?content=true",
+        "https://boards-api.greenhouse.io/v1/boards/cognite/jobs/5059712101?questions=true",
+        "https://boards-api.greenhouse.io/v1/boards/cognite/jobs/5083908101?questions=true"
+      ]
+    },
+    {
+      "company": "DSV",
+      "company_id": "data-dsv",
+      "adapter": "successfactors_listing",
+      "status": "ok",
+      "complete": true,
+      "discovered": 11,
+      "candidates": 3,
+      "matched_conditions": 1,
+      "elapsed_seconds": 5.26,
+      "elapsed_with_screen_seconds": 5.267505,
+      "messages": [],
+      "source_urls": [
+        "https://jobs.dsv.com/search/?q=&locationsearch=Portugal",
+        "https://jobs.dsv.com/job/Lisbon-Data-Engineer-11-1050-094/1459195933",
+        "https://jobs.dsv.com/job/Lisbon-Lead-Solution-Architect-11-1050-094/1425990433",
+        "https://jobs.dsv.com/job/Lisbon-SAP-Senior-Solution-Architect-11-1050-094/1402442633",
+        "https://jobs.dsv.com/search/?q=&locationsearch=Portugal&startrow=10"
+      ]
+    },
+    {
+      "company": "Flipdish",
+      "company_id": "data-flipdish",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 11,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 9.54,
+      "elapsed_with_screen_seconds": 9.535055,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/flipdish/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Proton",
+      "company_id": "data-proton",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 42,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 12.51,
+      "elapsed_with_screen_seconds": 12.513319,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/proton/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Apgar",
+      "company_id": "data-apgar",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 3,
+      "candidates": 3,
+      "matched_conditions": 1,
+      "elapsed_seconds": 5.45,
+      "elapsed_with_screen_seconds": 5.464159,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified"
+      ],
+      "source_urls": [
+        "https://apgar-group.com/careers-en/our-job-offers/",
+        "https://apgar-group.com/offre/ai-solution-architect-lebanon",
+        "https://apgar-group.com/offre/senior-data-engineer",
+        "https://apgar-group.com/offre/ai-solution-architect"
+      ]
+    },
+    {
+      "company": "zeb",
+      "company_id": "data-zeb",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 61,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 11.03,
+      "elapsed_with_screen_seconds": 11.034801,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified"
+      ],
+      "source_urls": [
+        "https://zeb-career.com/de/jobs",
+        "https://zeb-career.com/de/jobs?page=%2C1",
+        "https://zeb-career.com/de/jobs?page=%2C2",
+        "https://zeb-career.com/de/jobs?page=%2C3",
+        "https://zeb-career.com/sitemap.xml"
+      ]
+    },
+    {
+      "company": "Zalando",
+      "company_id": "data-zalando",
+      "adapter": "zalando_jobs",
+      "status": "ok",
+      "complete": true,
+      "discovered": 151,
+      "candidates": 10,
+      "matched_conditions": 1,
+      "elapsed_seconds": 23.4,
+      "elapsed_with_screen_seconds": 23.428182,
+      "messages": [],
+      "source_urls": [
+        "https://jobs.zalando.com/en/jobs?page=1",
+        "https://jobs.zalando.com/en/jobs/2725101-Software-Engineer---SAP-CAP-Developer-(all-genders",
+        "https://jobs.zalando.com/en/jobs?page=2",
+        "https://jobs.zalando.com/en/jobs/2723752-Senior-Software-Engineer---ZEOS-Partner-Foundation",
+        "https://jobs.zalando.com/en/jobs/2726622-Senior-Software-Engineer-(all-genders)",
+        "https://jobs.zalando.com/en/jobs?page=3",
+        "https://jobs.zalando.com/en/jobs/2725121-Senior-Software-Engineer---SAP-ABAP-%2B-Retail-(all-",
+        "https://jobs.zalando.com/en/jobs/2726480-Software-Engineer---Fulfillment-Core-(all-genders)",
+        "https://jobs.zalando.com/en/jobs/2726479-Junior-Software-Engineer---Fulfillment-Core-(all-g",
+        "https://jobs.zalando.com/en/jobs?page=4",
+        "https://jobs.zalando.com/en/jobs?page=5",
+        "https://jobs.zalando.com/en/jobs/2725122-Senior-Software-Engineer---SAP-ABAP-%2B-BRIM-(all-ge",
+        "https://jobs.zalando.com/en/jobs?page=6",
+        "https://jobs.zalando.com/en/jobs/2726373-Algorithmic-Software-Engineer---Junior%2FMid-Level-(",
+        "https://jobs.zalando.com/en/jobs?page=7",
+        "https://jobs.zalando.com/en/jobs/2725756-Software-Engineer-(All-Genders)",
+        "https://jobs.zalando.com/en/jobs?page=8",
+        "https://jobs.zalando.com/en/jobs?page=9",
+        "https://jobs.zalando.com/en/jobs/2725126-Senior-Software-Backend-Engineer---Java-%2F-Kafka-(a",
+        "https://jobs.zalando.com/en/jobs?page=10",
+        "https://jobs.zalando.com/en/jobs?page=11"
+      ]
+    },
+    {
+      "company": "Amplemarket",
+      "company_id": "data-amplemarket",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 17,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 6.5,
+      "elapsed_with_screen_seconds": 6.504696,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/amplemarket/jobs?content=true"
+      ]
+    },
+    {
+      "company": "Sanofi",
+      "company_id": "data-sanofi",
+      "adapter": "sanofi_jobs",
+      "status": "ok",
+      "complete": true,
+      "discovered": 1042,
+      "candidates": 4,
+      "matched_conditions": 0,
+      "elapsed_seconds": 9.03,
+      "elapsed_with_screen_seconds": 9.03527,
+      "messages": [],
+      "source_urls": [
+        "https://jobs.sanofi.com/en/search-jobs",
+        "https://jobs.sanofi.com/en/search-jobs/results?CurrentPage=1&RecordsPerPage=1042&TotalResults=1042&TotalPages=1&IsPagination=True&SearchType=5&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters",
+        "https://jobs.sanofi.com/en/job/paris/software-engineer/2649/38888485440",
+        "https://jobs.sanofi.com/en/job/lyon/accelerator-software-engineer/2649/39959977600",
+        "https://jobs.sanofi.com/en/job/barcelona/ai-platform-engineer/2649/47461216128",
+        "https://jobs.sanofi.com/en/job/budapest/data-engineer/2649/46842253120"
+      ]
+    },
+    {
+      "company": "ComplyAdvantage",
+      "company_id": "data-complyadvantage",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 21,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 6.22,
+      "elapsed_with_screen_seconds": 6.224097,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/complyadvantage/jobs?content=true"
+      ]
+    },
+    {
+      "company": "ISS Tech",
+      "company_id": "data-iss-tech",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 7,
+      "candidates": 5,
+      "matched_conditions": 1,
+      "elapsed_seconds": 7.65,
+      "elapsed_with_screen_seconds": 7.658154,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified"
+      ],
+      "source_urls": [
+        "https://jobs.issworld.com/search/?q=data&locationsearch=Porto",
+        "https://jobs.issworld.com/job/Porto-Data-Operations-Engineer-4000-457/1379916857",
+        "https://jobs.issworld.com/job/Porto-Analytics-Engineer-4000-457/1376361457",
+        "https://jobs.issworld.com/job/Porto-Solution-Architect-4000-457/1363868957",
+        "https://jobs.issworld.com/job/Porto-Software-Engineer-%28PHP%29-4000-457/1377432657",
+        "https://jobs.issworld.com/job/Porto-Senior-Software-Engineer-%28PHP%29-4000-457/1377431957"
+      ]
+    },
+    {
+      "company": "Solita",
+      "company_id": "data-solita",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "complete": true,
+      "discovered": 68,
+      "candidates": 4,
+      "matched_conditions": 2,
+      "elapsed_seconds": 42.3,
+      "elapsed_with_screen_seconds": 42.3078,
+      "messages": [],
+      "source_urls": [
+        "https://boards-api.greenhouse.io/v1/boards/solita/jobs?content=true",
+        "https://boards-api.greenhouse.io/v1/boards/solita/jobs/5472904003?questions=true",
+        "https://boards-api.greenhouse.io/v1/boards/solita/jobs/8228373003?questions=true",
+        "https://boards-api.greenhouse.io/v1/boards/solita/jobs/8241513003?questions=true",
+        "https://boards-api.greenhouse.io/v1/boards/solita/jobs/6305401003?questions=true"
+      ]
+    },
+    {
+      "company": "360Learning",
+      "company_id": "data-360learning",
+      "adapter": "lever",
+      "status": "network_error",
+      "complete": false,
+      "discovered": 0,
+      "candidates": 0,
+      "matched_conditions": 0,
+      "elapsed_seconds": 13.73,
+      "elapsed_with_screen_seconds": 13.726649,
+      "messages": [
+        "TimeoutError: The read operation timed out: https://api.lever.co/v0/postings/360learning?mode=json&skip=0&limit=100"
+      ],
+      "source_urls": [
+        "https://api.lever.co/v0/postings/360learning?mode=json&skip=0&limit=100"
+      ]
+    },
+    {
+      "company": "Euroclear",
+      "company_id": "data-euroclear",
+      "adapter": "oracle_careers",
+      "status": "ok",
+      "complete": true,
+      "discovered": 82,
+      "candidates": 7,
+      "matched_conditions": 0,
+      "elapsed_seconds": 12.46,
+      "elapsed_with_screen_seconds": 12.465884,
+      "messages": [],
+      "source_urls": [
+        "https://don.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs%3BsiteNumber%3DCX_1003%2Climit%3D25%2Coffset%3D0",
+        "https://don.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&expand=all&finder=ById%3BId%3D7323%2CsiteNumber%3DCX_1003",
+        "https://don.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&expand=all&finder=ById%3BId%3D7579%2CsiteNumber%3DCX_1003",
+        "https://don.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&expand=all&finder=ById%3BId%3D8584%2CsiteNumber%3DCX_1003",
+        "https://don.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs%3BsiteNumber%3DCX_1003%2Climit%3D25%2Coffset%3D25",
+        "https://don.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&expand=all&finder=ById%3BId%3D9303%2CsiteNumber%3DCX_1003",
+        "https://don.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&expand=all&finder=ById%3BId%3D9327%2CsiteNumber%3DCX_1003",
+        "https://don.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs%3BsiteNumber%3DCX_1003%2Climit%3D25%2Coffset%3D50",
+        "https://don.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&expand=all&finder=ById%3BId%3D10264%2CsiteNumber%3DCX_1003",
+        "https://don.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs%3BsiteNumber%3DCX_1003%2Climit%3D25%2Coffset%3D75",
+        "https://don.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&expand=all&finder=ById%3BId%3D10675%2CsiteNumber%3DCX_1003"
+      ]
+    },
+    {
+      "company": "BMW Group",
+      "company_id": "data-bmw-group",
+      "adapter": "bmw_jobs",
+      "status": "partial",
+      "complete": false,
+      "discovered": 864,
+      "candidates": 4,
+      "matched_conditions": 0,
+      "elapsed_seconds": 15.44,
+      "elapsed_with_screen_seconds": 15.446198,
+      "messages": [
+        "BMW vacancy 199958 is missing its title"
+      ],
+      "source_urls": [
+        "https://www.bmwgroup.jobs/de/en/jobs.html",
+        "https://www.bmwgroup.jobs/de/en/jobs/_jcr_content/main/layoutcontainer_5337/jobfinder30.jobfinder_table.content.html?rowIndex=0&blockCount=100",
+        "https://www.bmwgroup.jobs/de/en/jobfinder/job-description-copy.197410.html",
+        "https://www.bmwgroup.jobs/de/en/jobs/_jcr_content/main/layoutcontainer_5337/jobfinder30.jobfinder_table.content.html?rowIndex=100&blockCount=100",
+        "https://www.bmwgroup.jobs/de/en/jobs/_jcr_content/main/layoutcontainer_5337/jobfinder30.jobfinder_table.content.html?rowIndex=200&blockCount=100",
+        "https://www.bmwgroup.jobs/de/en/jobfinder/job-description-copy.200519.html",
+        "https://www.bmwgroup.jobs/de/en/jobfinder/job-description-copy.200282.html",
+        "https://www.bmwgroup.jobs/de/en/jobs/_jcr_content/main/layoutcontainer_5337/jobfinder30.jobfinder_table.content.html?rowIndex=300&blockCount=100",
+        "https://www.bmwgroup.jobs/de/en/jobs/_jcr_content/main/layoutcontainer_5337/jobfinder30.jobfinder_table.content.html?rowIndex=400&blockCount=100",
+        "https://www.bmwgroup.jobs/de/en/jobs/_jcr_content/main/layoutcontainer_5337/jobfinder30.jobfinder_table.content.html?rowIndex=500&blockCount=100",
+        "https://www.bmwgroup.jobs/de/en/jobfinder/job-description-copy.200342.html",
+        "https://www.bmwgroup.jobs/de/en/jobs/_jcr_content/main/layoutcontainer_5337/jobfinder30.jobfinder_table.content.html?rowIndex=600&blockCount=100",
+        "https://www.bmwgroup.jobs/de/en/jobs/_jcr_content/main/layoutcontainer_5337/jobfinder30.jobfinder_table.content.html?rowIndex=700&blockCount=100",
+        "https://www.bmwgroup.jobs/de/en/jobs/_jcr_content/main/layoutcontainer_5337/jobfinder30.jobfinder_table.content.html?rowIndex=800&blockCount=100"
+      ]
+    },
+    {
+      "company": "Netlight",
+      "company_id": "data-netlight",
+      "adapter": "lever",
+      "status": "partial",
+      "complete": false,
+      "discovered": 42,
+      "candidates": 2,
+      "matched_conditions": 0,
+      "elapsed_seconds": 21.37,
+      "elapsed_with_screen_seconds": 21.371999,
+      "messages": [
+        "Some candidate details are unavailable; see per-job detail_error"
+      ],
+      "source_urls": [
+        "https://api.lever.co/v0/postings/netlight?mode=json&skip=0&limit=100",
+        "https://jobs.lever.co/netlight/349c9bae-5dc1-43c0-b5f9-fe82432fc213",
+        "https://jobs.lever.co/netlight/d198e2cf-c988-4c66-9a97-fa94f25d770f"
+      ]
+    },
+    {
+      "company": "Kingfisher",
+      "company_id": "data-kingfisher",
+      "adapter": "kingfisher_jobs",
+      "status": "ok",
+      "complete": true,
+      "discovered": 57,
+      "candidates": 16,
+      "matched_conditions": 0,
+      "elapsed_seconds": 23.53,
+      "elapsed_with_screen_seconds": 23.54148,
+      "messages": [],
+      "source_urls": [
+        "https://careers.kingfisher.com/api/KFJobLisitingAPI?sort=Newest&page=1",
+        "https://careers.kingfisher.com/job/southampton/digital-it/lead-cloud-engineer/2026-164465",
+        "https://careers.kingfisher.com/job/templemars/it/software-engineer-h-f/2026-164885",
+        "https://careers.kingfisher.com/api/KFJobLisitingAPI?sort=Newest&page=2",
+        "https://careers.kingfisher.com/job/london/it/cloud-directory-platform-engineer/2026-169502",
+        "https://careers.kingfisher.com/job/london/it/pam-platform-engineer/2026-169503",
+        "https://careers.kingfisher.com/api/KFJobLisitingAPI?sort=Newest&page=3",
+        "https://careers.kingfisher.com/job/london/it-services/identity-governance-platform-engineer/2026-160095",
+        "https://careers.kingfisher.com/job/cluj/digital-it/cloud-engineer/2026-148288",
+        "https://careers.kingfisher.com/api/KFJobLisitingAPI?sort=Newest&page=4",
+        "https://careers.kingfisher.com/job/krakow/digital-it/senior-data-engineer/2026-161410",
+        "https://careers.kingfisher.com/job/krakow/digital-it/software-engineer-java-kotlin/2026-164883",
+        "https://careers.kingfisher.com/job/krakow/digital-it/senior-software-engineer-java-kotlin/2026-164685",
+        "https://careers.kingfisher.com/job/krakow/digital-it/senior-software-engineer-ios/2026-162618",
+        "https://careers.kingfisher.com/api/KFJobLisitingAPI?sort=Newest&page=5",
+        "https://careers.kingfisher.com/job/krakow/it/senior-software-engineer-react/2026-135731",
+        "https://careers.kingfisher.com/job/krakow/digital-it/senior-software-engineer-react-native/2026-161415",
+        "https://careers.kingfisher.com/job/krakow/digital-it/data-engineer/2026-161409",
+        "https://careers.kingfisher.com/job/krakow/digital-it/solution-architect/2026-158669",
+        "https://careers.kingfisher.com/api/KFJobLisitingAPI?sort=Newest&page=6",
+        "https://careers.kingfisher.com/job/krakow/digital-it/lead-cloud-engineer-cloud-tooling/2026-150839",
+        "https://careers.kingfisher.com/job/cluj/it/data-engineer/2026-135464"
+      ]
+    },
+    {
+      "company": "SAP",
+      "company_id": "data-sap",
+      "adapter": "career_site",
+      "status": "partial",
+      "complete": false,
+      "discovered": 55,
+      "candidates": 3,
+      "matched_conditions": 0,
+      "elapsed_seconds": 51.48,
+      "elapsed_with_screen_seconds": 51.485824,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified",
+        "Some candidate descriptions could not be extracted"
+      ],
+      "source_urls": [
+        "https://jobs.sap.com/en/jobs/",
+        "https://jobs.sap.com/en/jobs",
+        "https://jobs.sap.com/sitemap.xml",
+        "https://jobs.sap.com/en/sitemap.xml",
+        "https://jobs.sap.com/fr/sitemap.xml",
+        "https://jobs.sap.com/de/sitemap.xml",
+        "https://jobs.sap.com/en/jobs/sitemap.xml",
+        "https://jobs.sap.com/en/jobs/744000168687069/ai-business-intelligence-data-engineer",
+        "https://jobs.sap.com/en/jobs/744000168499949/network-solution-architect-private-cloud",
+        "https://jobs.sap.com/en/jobs/744000168498819/associate-platform-engineer-skill-quality-engine",
+        "https://jobs.sap.com/en/jobs/744000168256476/infrastructure-engineer-hyperspace-infrastructure-as-a-service",
+        "https://jobs.sap.com/en/jobs/744000168252425/senior-infrastructure-engineer-hyperspace-infrastructure-as-a-service",
+        "https://jobs.sap.com/en/jobs/744000167927296/senior-infrastructure-engineer-hyperspace",
+        "https://jobs.sap.com/en/jobs/744000167919878/senior-infrastructure-engineer-artifact-management-hyperspace",
+        "https://jobs.sap.com/en/jobs/744000167840319/working-and-thesis-student-fmd-platform-engineer-ai-foundation",
+        "https://jobs.sap.com/en/jobs/744000167836029/associate-platform-engineer-ibd-ontology",
+        "https://jobs.sap.com/en/jobs/744000167834869/platform-engineer-data-loop",
+        "https://jobs.sap.com/en/jobs/744000167671457/network-solution-architect-private-cloud",
+        "https://jobs.sap.com/en/jobs/744000167599758/senior-data-engineer-fmd-for-applied-research",
+        "https://jobs.sap.com/en/jobs/744000167587939/associate-ai-driven-platform-engineer-for-sap-hana-cloud-sql-optimizer",
+        "https://jobs.sap.com/en/jobs/744000167587759/senior-ai-driven-platform-engineer-for-sap-hana-cloud-sql-optimizer",
+        "https://jobs.sap.com/en/jobs/744000167237343/platform-engineer-fmd-go-java",
+        "https://jobs.sap.com/en/jobs/744000167235413/senior-platform-engineer-fmd-go-java",
+        "https://jobs.sap.com/en/jobs/744000167020487/senior-platform-engineer-observability-networking",
+        "https://jobs.sap.com/en/jobs/744000166368549/senior-platform-engineer-with-nodejs-typescript-and-ai",
+        "https://jobs.sap.com/en/jobs/744000165993418/senior-platform-engineer-fmd-for-joule-studio-runtime",
+        "https://jobs.sap.com/en/jobs/744000165988875/senior-platform-engineer-fmd-for-joule-studio-runtime",
+        "https://jobs.sap.com/en/jobs/744000165968338/data-engineer",
+        "https://jobs.sap.com/en/jobs/744000165195263/platform-engineer-for-sap-business-ai-platform-cloud-foundry-landscape-team",
+        "https://jobs.sap.com/en/jobs/744000165140300/senior-ai-data-engineer",
+        "https://jobs.sap.com/en/jobs/744000165119850/senior-platform-engineer-security",
+        "https://jobs.sap.com/en/jobs/744000164647769/sovereign-cloud-architect-advisor-mf",
+        "https://jobs.sap.com/en/jobs/744000163895388/senior-cloud-engineer-advanced-financial-closing-team",
+        "https://jobs.sap.com/en/jobs/744000163859300/senior-data-and-applied-science-engineer-application-integration-and-cross-architecture",
+        "https://jobs.sap.com/en/jobs/744000163851027/senior-data-engineer-fmd-intelligent-operations",
+        "https://jobs.sap.com/en/jobs/744000163826238/cloud-architect-advisor-specialist-fmd",
+        "https://jobs.sap.com/en/jobs/744000163825029/cloud-architect-advisor-specialist-fmd",
+        "https://jobs.sap.com/en/jobs/744000163826038/cloud-architect-advisor-specialist-fmd",
+        "https://jobs.sap.com/en/jobs/744000163825928/cloud-architect-advisor-specialist-fmd",
+        "https://jobs.sap.com/en/jobs/744000163825848/cloud-architect-advisor-specialist-fmd",
+        "https://jobs.sap.com/en/jobs/744000163825698/cloud-architect-advisor-specialist-fmd",
+        "https://jobs.sap.com/en/jobs/744000163825583/cloud-architect-advisor-specialist-fmd",
+        "https://jobs.sap.com/en/jobs/744000163825528/cloud-architect-advisor-specialist-fmd",
+        "https://jobs.sap.com/en/jobs/744000163825184/cloud-architect-advisor-specialist-fmd",
+        "https://jobs.sap.com/en/jobs/744000162240459/ai-platform-engineer-expert-ml-engineering-development-platform",
+        "https://jobs.sap.com/en/jobs/744000162238985/ai-platform-engineer-ml-engineering-site-reliability",
+        "https://jobs.sap.com/en/jobs/744000162240229/senior-ai-platform-engineer-ml-engineering-development-platform",
+        "https://jobs.sap.com/en/jobs/744000162146179/sap-ns2-senior-systems-administrator-and-cloud-engineer",
+        "https://jobs.sap.com/en/jobs/744000162002460/senior-platform-engineer-associate-architect"
+      ]
+    },
+    {
+      "company": "Sonar",
+      "company_id": "data-sonar",
+      "adapter": "lever",
+      "status": "network_error",
+      "complete": false,
+      "discovered": 100,
+      "candidates": 5,
+      "matched_conditions": 0,
+      "elapsed_seconds": 33.16,
+      "elapsed_with_screen_seconds": 33.168482,
+      "messages": [
+        "Some candidate details are unavailable; see per-job detail_error",
+        "TimeoutError: The read operation timed out: https://api.lever.co/v0/postings/sonarsource?mode=json&skip=100&limit=100"
+      ],
+      "source_urls": [
+        "https://api.lever.co/v0/postings/sonarsource?mode=json&skip=0&limit=100",
+        "https://jobs.lever.co/sonarsource/2af7d7de-0c0d-4178-a538-8989e24f37c8",
+        "https://jobs.lever.co/sonarsource/cea00267-a79c-486b-8e6d-e67b89917101",
+        "https://jobs.lever.co/sonarsource/cd311055-d0eb-4137-80b6-9e5a91d40cde",
+        "https://jobs.lever.co/sonarsource/e503ad3d-13bc-4e9c-a141-228df320e010",
+        "https://jobs.lever.co/sonarsource/e2f1d595-8e2d-42a1-9727-80b5fb4f2149",
+        "https://api.lever.co/v0/postings/sonarsource?mode=json&skip=100&limit=100"
+      ]
+    },
+    {
+      "company": "Farfetch",
+      "company_id": "data-farfetch",
+      "adapter": "lever",
+      "status": "partial",
+      "complete": false,
+      "discovered": 49,
+      "candidates": 6,
+      "matched_conditions": 0,
+      "elapsed_seconds": 49.34,
+      "elapsed_with_screen_seconds": 49.342296,
+      "messages": [
+        "Some candidate details are unavailable; see per-job detail_error"
+      ],
+      "source_urls": [
+        "https://api.lever.co/v0/postings/farfetch?mode=json&skip=0&limit=100",
+        "https://jobs.lever.co/farfetch/d358101f-5db7-4fdf-b9ac-742c9ea51fef",
+        "https://jobs.lever.co/farfetch/7a76450e-ee7d-4179-acdf-064e1b336f68",
+        "https://jobs.lever.co/farfetch/e52cdfdd-79ea-4c09-a747-524d73b2a3a4",
+        "https://jobs.lever.co/farfetch/3cddc862-0290-4377-a0f1-f79007bd5edc",
+        "https://jobs.lever.co/farfetch/d27f5520-4f45-46eb-ab64-8245acddfd39",
+        "https://jobs.lever.co/farfetch/e61970fb-6377-4c5d-ae5d-b25eb0f3fa3c"
+      ]
+    },
+    {
+      "company": "Pigment",
+      "company_id": "data-pigment",
+      "adapter": "lever",
+      "status": "ok",
+      "complete": true,
+      "discovered": 117,
+      "candidates": 10,
+      "matched_conditions": 0,
+      "elapsed_seconds": 59.14,
+      "elapsed_with_screen_seconds": 59.14054,
+      "messages": [],
+      "source_urls": [
+        "https://api.lever.co/v0/postings/pigment?mode=json&skip=0&limit=100",
+        "https://jobs.lever.co/pigment/522026ac-61f3-46a6-9722-2e0eccf5c8c8",
+        "https://jobs.lever.co/pigment/bf7cacad-0f52-4db4-88d4-ad7b22bd852e",
+        "https://jobs.lever.co/pigment/068f30f5-4343-4a85-ba52-a35ca2e2581f",
+        "https://jobs.lever.co/pigment/d4f42533-dabb-49c5-9846-24abbb3f61d8",
+        "https://jobs.lever.co/pigment/0c94c748-1f6e-46f5-81bd-b9286a0706f3",
+        "https://jobs.lever.co/pigment/538dade3-4581-4280-96bd-6e9e1de4dd4b",
+        "https://jobs.lever.co/pigment/87fc3651-cbb0-4236-8bc2-b3e86f238261",
+        "https://jobs.lever.co/pigment/f490b624-ca3b-48f7-b92f-f2d73f4f1c12",
+        "https://jobs.lever.co/pigment/80165087-4ae7-40b9-bad3-433e0da379ae",
+        "https://api.lever.co/v0/postings/pigment?mode=json&skip=100&limit=100",
+        "https://jobs.lever.co/pigment/fb659c21-bd62-4b67-ade9-1b7f55e7f1cf"
+      ]
+    },
+    {
+      "company": "Infineon Technologies",
+      "company_id": "data-infineon-technologies",
+      "adapter": "eightfold_pcsx",
+      "status": "budget_exceeded",
+      "complete": false,
+      "discovered": 890,
+      "candidates": 12,
+      "matched_conditions": 3,
+      "elapsed_seconds": 90.37,
+      "elapsed_with_screen_seconds": 90.377673,
+      "messages": [
+        "Per-source time budget reached; remaining coverage unverified"
+      ],
+      "source_urls": [
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=0",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=10",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=20",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=30",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=40",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=50",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=60",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=70",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=80",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=90",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=100",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=110",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=120",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=130",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=140",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=150",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=160",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=170",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=180",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=190",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=200",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=210",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=220",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=230",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=240",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=250",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=260",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=270",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=280",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=290",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=300",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=310",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=320",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=330",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=340",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=350",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=360",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=370",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=380",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=390",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=400",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=410",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=420",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=430",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=440",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=450",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=460",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=470",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=480",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=490",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=500",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=510",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=520",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=530",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=540",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=550",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=560",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=570",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=580",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=590",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=600",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=610",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=620",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=630",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=640",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=650",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=660",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=670",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=680",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=690",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=700",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=710",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=720",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=730",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=740",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=750",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=760",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=770",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=780",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=790",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=800",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=810",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=820",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=830",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=840",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=850",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=860",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=870",
+        "https://jobs.infineon.com/api/pcsx/search?domain=infineon.com&query=&location=&start=880"
+      ]
+    }
+  ],
+  "fallback_benchmark": [
+    {
+      "company_id": "data-deus",
+      "company": "DEUS",
+      "adapter": "html",
+      "status": "schema_changed",
+      "discovered": 0,
+      "pages": 1,
+      "complete": false,
+      "messages": [
+        "No recognizable vacancies or explicit empty-board marker; dynamic page/schema may have changed"
+      ],
+      "source_urls": [
+        "https://www.deus.ai/careers/"
+      ],
+      "elapsed_seconds": 1.07,
+      "candidates": 0,
+      "elapsed_with_screen_seconds": 1.066375,
+      "matched_conditions": 0
+    },
+    {
+      "company_id": "data-swiss-post",
+      "company": "Swiss Post",
+      "adapter": "html",
+      "status": "ok",
+      "discovered": 3,
+      "pages": 1,
+      "complete": true,
+      "messages": [],
+      "source_urls": [
+        "https://swisspost.jobs.personio.com/?language=en"
+      ],
+      "elapsed_seconds": 1.26,
+      "candidates": 0,
+      "elapsed_with_screen_seconds": 1.259456,
+      "matched_conditions": 0
+    },
+    {
+      "company_id": "data-swisscom",
+      "company": "Swisscom",
+      "adapter": "html",
+      "status": "ok",
+      "discovered": 6,
+      "pages": 2,
+      "complete": true,
+      "messages": [],
+      "source_urls": [
+        "https://lisbon.swisscom.com/",
+        "https://lisbon.swisscom.com/o/ai-platform-engineer"
+      ],
+      "elapsed_seconds": 2.28,
+      "candidates": 1,
+      "elapsed_with_screen_seconds": 2.284355,
+      "matched_conditions": 0
+    },
+    {
+      "company_id": "data-we-are-meta",
+      "company": "We Are META",
+      "adapter": "wearemeta_jobs",
+      "status": "ok",
+      "discovered": 111,
+      "pages": 20,
+      "complete": true,
+      "messages": [],
+      "source_urls": [
+        "https://wearemeta.io/wp-admin/admin-ajax.php?action=load_jobs",
+        "https://wearemeta.io/careers/job/5929",
+        "https://wearemeta.io/careers/job/5918",
+        "https://wearemeta.io/careers/job/5904",
+        "https://wearemeta.io/careers/job/5882",
+        "https://wearemeta.io/careers/job/5868",
+        "https://wearemeta.io/careers/job/5846",
+        "https://wearemeta.io/careers/job/5828",
+        "https://wearemeta.io/careers/job/5826",
+        "https://wearemeta.io/careers/job/5804",
+        "https://wearemeta.io/careers/job/5793",
+        "https://wearemeta.io/careers/job/5792",
+        "https://wearemeta.io/careers/job/5539",
+        "https://wearemeta.io/careers/job/5724",
+        "https://wearemeta.io/careers/job/5682",
+        "https://wearemeta.io/careers/job/5663",
+        "https://wearemeta.io/careers/job/5636",
+        "https://wearemeta.io/careers/job/5605",
+        "https://wearemeta.io/careers/job/5443",
+        "https://wearemeta.io/careers/job/5328"
+      ],
+      "elapsed_seconds": 23.48,
+      "candidates": 19,
+      "elapsed_with_screen_seconds": 23.505401,
+      "matched_conditions": 2
+    },
+    {
+      "company_id": "data-aubay",
+      "company": "Aubay",
+      "adapter": "rendered_site",
+      "status": "partial",
+      "discovered": 0,
+      "pages": 1,
+      "complete": false,
+      "messages": [
+        "HTML discovery; full vacancy inventory unverified"
+      ],
+      "source_urls": [
+        "https://www.aubay.pt/sitemap.xml"
+      ],
+      "elapsed_seconds": 25.81,
+      "candidates": 0,
+      "elapsed_with_screen_seconds": 25.814182,
+      "matched_conditions": 0
+    }
+  ]
+}

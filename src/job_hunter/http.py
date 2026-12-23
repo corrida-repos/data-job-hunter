@@ -9,7 +9,7 @@ import urllib.request
 from protego import Protego
 from urllib.parse import urlsplit, urljoin, urlencode
 
-USER_AGENT = "PMCareerMonitor/1.0 (personal vacancy monitor; public employer job listings)"
+USER_AGENT = "DataJobHunter/1.0 (personal vacancy monitor; public employer job listings)"
 
 class FetchError(Exception):
     def __init__(self, message, kind="error"):
@@ -31,7 +31,7 @@ class HttpClient:
         parts = urlsplit(url)
         if parts.scheme not in {"https", "http"} or not parts.hostname:
             raise FetchError("Unsupported URL: " + url, "invalid_url")
-        host = parts.netloc
+        host = "myworkdayjobs.com" if parts.hostname.endswith(".myworkdayjobs.com") else parts.netloc
         if payload is not None and form is not None: raise ValueError("Use one request encoding")
         raw = urlencode(form, doseq=True).encode() if form is not None else json.dumps(payload).encode() if payload is not None else None
         hd = {"User-Agent": USER_AGENT, "Accept": "application/json, text/html;q=0.9, */*;q=0.5", "Accept-Encoding": "gzip"}
@@ -63,7 +63,7 @@ class HttpClient:
                         if delay > 30:
                             raise FetchError(f"HTTP {e.code}; retry deferred ({retry}s): {url}", "rate_limited")
                     else:
-                        kind = "blocked" if e.code in {401, 403, 429} else "not_found" if e.code in {404, 410} else "error"
+                        kind = "rate_limited" if e.code == 429 else "blocked" if e.code in {401,403} else "not_found" if e.code in {404, 410} else "error"
                         raise FetchError(f"HTTP {e.code}: {url}", kind) from e
                 except (urllib.error.URLError, TimeoutError, OSError) as e:
                     if attempt >= self.retries:

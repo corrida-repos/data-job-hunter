@@ -278,5 +278,44 @@
     "careers_url": "https://careers.basware.com/",
     "origin": "FI",
     "exclude_by_request": true
+  },
+  {
+    "rank": 66,
+    "name": "JetBrains",
+    "careers_url": "https://job-boards.eu.greenhouse.io/jetbrains",
+    "source": {
+      "adapter": "greenhouse",
+      "board": "jetbrains",
+      "budget_seconds": 90
+    },
+    "origin": "CZ",
+    "id": "data-jetbrains",
+    "original_rank": 66,
+    "coverage": "excluded_origin_pending_verification",
+    "coverage_next_action": "Benchmark configured employer source and verify publication evidence; map hiring authors.",
+    "cadence_minutes": 60,
+    "fit_evidence": [
+      {
+        "date": "2026-12-23",
+        "source": "Initial employer watchlist",
+        "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      }
+    ],
+    "people": [],
+    "exclusion_reason": "Verified origin outside eligible countries",
+    "exclusion_date": "2026-12-23",
+    "exclusion_evidence": "https://blog.jetbrains.com/blog/2022/03/11/jetbrains-statement-on-ukraine/"
+  },
+  {
+    "name": "Sword Health",
+    "exclusion_reason": "Recommendation 30% from 83 reviews, below threshold",
+    "exclusion_date": "2026-12-23",
+    "exclusion_evidence": "https://pt.teamlyzer.com/companies/sword-health"
+  },
+  {
+    "name": "Unbabel",
+    "exclusion_reason": "Bankruptcy and operating unit transferred to an American company; independent employer availability no longer established",
+    "exclusion_date": "2026-12-23",
+    "exclusion_evidence": "https://en.wikipedia.org/wiki/Unbabel"
   }
 ]

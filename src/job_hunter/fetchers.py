@@ -55,13 +55,6 @@ class Fetcher:
         except Exception as e:
             self.r.status, self.r.complete = 'error', False
             self.r.messages.append(f'{type(e).__name__}: {e}')
-        if not self.r.complete and self.s.get('wwr_fallback'):
-            try:
-                self.wwr_fallback()
-            except FetchError as e:
-                self.r.messages.append('Secondary WWR feed unavailable: '+str(e))
-            except (KeyError, TypeError, ValueError, IndexError) as e:
-                self.r.messages.append('Secondary WWR feed schema changed: '+type(e).__name__)
         self.r.jobs = list({j.key:j for j in self.r.jobs}.values())
         self.r.elapsed_seconds = round(time.monotonic()-started,2)
         self.r.source_urls = list(dict.fromkeys(self.r.source_urls))
@@ -108,53 +101,6 @@ class Fetcher:
     def wanted(self, title):
         return bool(self.screener.family(title))
 
-    def wwr_fallback(self):
-        # Public syndication is a supplementary discovery source, never proof
-        # of a full employer inventory or original publication time.
-        feed='https://weworkremotely.com/remote-jobs.rss'
-        config=self.s['wwr_fallback']
-        names={norm(name) for name in config['employer_names']}
-        hosts=set(config['employer_hosts'])
-        try:
-            root=etree.fromstring(self.read(feed).encode(),etree.XMLParser(resolve_entities=False,no_network=True))
-        except etree.XMLSyntaxError as e:
-            raise FetchError('Malformed WWR RSS XML','schema_changed') from e
-        if root.tag!='rss' or len(root.findall('channel'))!=1:
-            raise FetchError('Expected WWR RSS channel','schema_changed')
-        channel=root.find('channel')
-        if channel.findtext('link')!=feed:
-            raise FetchError('WWR RSS channel identity changed','schema_changed')
-        seen=set();unverified=0
-        for item in channel.findall('item'):
-            company,separator,title=(item.findtext('title') or '').partition(':')
-            if not separator or norm(company) not in names:continue
-            description=item.findtext('description') or ''
-            # Match the feed's explicit employer URL field, not an arbitrary
-            # mention/link in the vacancy text or a same-named company.
-            d=document(description)
-            employer_links=d.xpath('//strong[normalize-space(.)="URL:"]/following-sibling::a[1]/@href')
-            if len(employer_links)!=1 or urlsplit(employer_links[0]).scheme not in {'https','http'} or urlsplit(employer_links[0]).hostname not in hosts:
-                unverified+=1;continue
-            link=item.findtext('link') or ''
-            parts=urlsplit(link)
-            if parts.scheme!='https' or parts.hostname!='weworkremotely.com' or not re.fullmatch(r'/remote-jobs/[a-z0-9-]+',parts.path):
-                unverified+=1;continue
-            link=canonical_url(link)
-            if link in seen:continue
-            seen.add(link);self.r.discovered+=1
-            if not self.wanted(title):continue
-            j=self.new(title,link,'wwr:'+parts.path.rsplit('/',1)[-1],
-                       location=item.findtext('region') or '',description=plain(description),
-                       evidence=[feed,link,employer_links[0]])
-            j.detail_ok=len(j.description)>60
-            j.metadata.update({'secondary_source':'We Work Remotely RSS',
-                               'original_date_unproven':True,
-                               'syndicated_pub_date':item.findtext('pubDate'),
-                               'source_scope':'Recent public RSS items only; full employer inventory unverified'})
-            self.r.jobs.append(j)
-        self.partial(f'Secondary WWR RSS checked: {len(seen)} employer listings; recent syndicated subset only, full inventory and original dates unverified')
-        if unverified:self.r.messages.append(f'WWR items skipped because employer or job identity could not be verified: {unverified}')
-
     def detail(self, job, url=None, *, headers=None):
         if self.details >= self.max_details:
             self.partial(f'Detail cap ({self.max_details}) reached; remaining candidates need another run/configuration change')
@@ -183,6 +129,7 @@ class Fetcher:
         total = (data.get('meta') or {}).get('total')
         if total is not None and total != len(jobs): self.partial(f'Board returned {len(jobs)} of {total} jobs')
         for x in jobs:
+            if x.get('internal_job_id') is None and 'internal_job_id' in x: continue
             if not self.wanted(x['title']): continue
             date = x.get('first_published')
             posted, updated = parse_date(date), parse_date(x.get('updated_at'))
@@ -236,7 +183,7 @@ class Fetcher:
             j=self.new(x['title'],x.get('jobUrl') or x.get('url'),x['id'],location='; '.join(filter(None,locations)),countries=list(dict.fromkeys(filter(None,countries))),
                 workplace=x.get('workplaceType') or ('remote' if x.get('isRemote') else 'unknown'),description=x.get('descriptionPlain') or plain(x.get('descriptionHtml','')),
                 posted_at=x.get('publishedAt'),date_kind='last_published',date_evidence='Ashby.publishedAt (last publication, not original)',detail_ok=bool(x.get('descriptionPlain') or x.get('descriptionHtml')),
-                metadata={'compensation':x.get('compensation',{}),'original_date_unproven':True})
+                metadata={'compensation':x.get('compensation',{}),'original_date_unproven':True,'employment_type':x.get('employmentType'),'application_links':[x['applyUrl']] if x.get('applyUrl') else []})
             j.evidence=[j.url];self.r.jobs.append(j)
 
     def lever(self):
@@ -257,6 +204,8 @@ class Fetcher:
                 # createdAt can be requisition creation, not original public publication.
                 j=self.new(x['text'],x['hostedUrl'],x['id'],location=cat.get('location',''),workplace=x.get('workplaceType','unknown'),description=desc,detail_ok=len(desc)>60,
                     posted_at=str(x['createdAt']) if x.get('createdAt') else None,date_kind='created',date_evidence='Lever.createdAt (not verified original public publication)',evidence=[x['hostedUrl']])
+                j.metadata['employment_type']=cat.get('commitment')
+                j.metadata['application_links']=[x['applyUrl']] if x.get('applyUrl') else []
                 self.detail(j);self.r.jobs.append(j)
             if len(data)<100:return
         self.partial('Lever pagination limit reached')
@@ -376,6 +325,9 @@ class Fetcher:
                     j.description+='\n'+str(loc.get('hybridDescription',''))
                     j.evidence=[base+'/'+str(x['id'])]
                     j.metadata['original_date_unproven']=True
+                    j.metadata['requisition_id']=detail.get('refNumber')
+                    j.metadata['employment_type']=(detail.get('typeOfEmployment') or {}).get('label')
+                    j.metadata['application_links']=[detail['applyUrl']] if detail.get('applyUrl') else []
                 except FetchError as e:self.partial(str(e))
                 self.r.jobs.append(j)
             total=data.get('totalFound')
@@ -402,7 +354,7 @@ class Fetcher:
                     try:
                         detail=self.read(base+path,as_json=True);d=detail.get('jobPostingInfo')
                         if not isinstance(d,dict):raise FetchError('Missing Workday jobPostingInfo','schema_changed')
-                        j.source_id=str(d.get('jobReqId') or path);j.description=plain(d.get('jobDescription',''));j.detail_ok=len(j.description)>60
+                        j.source_id=str(d.get('jobReqId') or path);j.metadata['requisition_id']=d.get('jobReqId');j.metadata['employment_type']=d.get('timeType');j.description=plain(d.get('jobDescription',''));j.detail_ok=len(j.description)>60
                         j.location='; '.join(filter(None,[d.get('location',j.location)]+d.get('additionalLocations',[])))
                         country=d.get('country') or {};j.countries=[country.get('descriptor','')] if isinstance(country,dict) else [str(country)]
                         j.posted_at=d.get('startDate');j.date_kind='published';j.date_evidence='Workday.startDate; original publication not independently established'

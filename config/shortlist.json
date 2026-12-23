@@ -1,0 +1,124 @@
+[
+  {
+    "name": "CoW DAO",
+    "id": "data-cow-dao",
+    "careers_url": "https://jobs.ashbyhq.com/cow-dao",
+    "source": {
+      "adapter": "ashby",
+      "board": "cow-dao",
+      "budget_seconds": 90
+    },
+    "coverage": "untracked",
+    "coverage_next_action": "Verify public board coverage and source date evidence; identify current hiring authors.",
+    "cadence_minutes": 60,
+    "fit_evidence": [
+      {
+        "date": "2026-12-23",
+        "source": "https://jobs.ashbyhq.com/cow-dao/c4e8320d-9032-4777-84d5-95abc29f8ad8",
+        "supports": "Junior remote Portugal software/data role; verify employer origin, time zone and employment status."
+      }
+    ],
+    "people": [],
+    "fit_review_due": "2027-01-23",
+    "fit_priority": "medium"
+  },
+  {
+    "name": "Quantexa",
+    "id": "data-quantexa",
+    "careers_url": "https://www.quantexa.com/careers/",
+    "source": {
+      "adapter": "career_site",
+      "listing_url": "https://www.quantexa.com/careers/",
+      "max_pages": 8,
+      "budget_seconds": 90
+    },
+    "coverage": "untracked",
+    "coverage_next_action": "Verify public board coverage and source date evidence; identify current hiring authors.",
+    "cadence_minutes": 60,
+    "fit_evidence": [
+      {
+        "date": "2026-12-23",
+        "source": "https://www.quantexa.com/careers/",
+        "supports": "Data engineering organization; Portugal eligibility requires verification."
+      }
+    ],
+    "people": [],
+    "fit_review_due": "2027-01-23",
+    "fit_priority": "lower",
+    "origin": "GB"
+  },
+  {
+    "name": "Mambu",
+    "id": "data-mambu",
+    "careers_url": "https://mambu.com/en/careers",
+    "source": {
+      "adapter": "career_site",
+      "listing_url": "https://mambu.com/en/careers",
+      "max_pages": 8,
+      "budget_seconds": 90
+    },
+    "coverage": "untracked",
+    "coverage_next_action": "Verify public board coverage and source date evidence; identify current hiring authors.",
+    "cadence_minutes": 60,
+    "fit_evidence": [
+      {
+        "date": "2026-12-23",
+        "source": "https://mambu.com/en/careers",
+        "supports": "Cloud banking engineering and flexible hybrid culture; Portugal data role coverage needs verification."
+      }
+    ],
+    "people": [],
+    "fit_review_due": "2027-01-23",
+    "fit_priority": "lower",
+    "origin": "DE"
+  },
+  {
+    "name": "Paires",
+    "id": "data-paires",
+    "careers_url": "https://jobs.ashbyhq.com/paires",
+    "source": {
+      "adapter": "ashby",
+      "board": "paires",
+      "budget_seconds": 90
+    },
+    "coverage": "untracked",
+    "coverage_next_action": "Verify public board coverage and source date evidence; identify current hiring authors.",
+    "cadence_minutes": 60,
+    "fit_evidence": [
+      {
+        "date": "2026-12-23",
+        "source": "https://jobs.ashbyhq.com/paires/f83b65f5-f1a5-4a99-ac34-94155bd13932",
+        "supports": "Full-time Portugal remote data engineer with high regional compensation, but origin and salary type remain unresolved."
+      }
+    ],
+    "people": [],
+    "fit_review_due": "2027-01-23",
+    "fit_priority": "lower"
+  },
+  {
+    "name": "Babel Group",
+    "id": "data-babel-group",
+    "careers_url": "https://babelgroup.wd103.myworkdayjobs.com/en-US/REC_External_Career_Site",
+    "source": {
+      "adapter": "workday",
+      "base": "https://babelgroup.wd103.myworkdayjobs.com",
+      "tenant": "babelgroup",
+      "site": "REC_External_Career_Site",
+      "budget_seconds": 90
+    },
+    "coverage": "untracked",
+    "coverage_next_action": "Verify public board coverage and source date evidence; identify current hiring authors.",
+    "cadence_minutes": 60,
+    "fit_evidence": [
+      {
+        "date": "2026-12-23",
+        "source": "https://babelgroup.wd103.myworkdayjobs.com/en-US/REC_External_Career_Site/job/Senior-Data-Engineer_JR106830",
+        "supports": "Data engineer hiring and indefinite employment in Portugal; hybrid placement and uncertain salary make it lower priority."
+      }
+    ],
+    "people": [],
+    "fit_review_due": "2027-01-23",
+    "fit_priority": "lower",
+    "origin": "ES"
+  }
+]

@@ -71,7 +71,7 @@ def from_schema(c, j, url):
     return Job(c["id"], c["name"], html_std.unescape(str(j.get("title", ""))), urljoin(url, j.get("url") or url), str(sid or ""), location, countries,
                workplace, plain(j.get("description", "")), str(posted) if posted else None,
                "original_posted" if parse_date(posted) else "unknown", "JobPosting.datePosted" if posted else "", valid_through=j.get("validThrough"), detail_ok=bool(j.get("description")),
-               evidence=[url], salary=j.get("baseSalary") or {})
+               evidence=[url], salary=j.get("baseSalary") or {}, metadata={"employment_type":j.get("employmentType"),"requisition_id":str(sid) if sid else None})
 
 def enrich_job(job, body, url, body_xpath=None):
     schemas = jsonld_nodes(body)
@@ -87,6 +87,8 @@ def enrich_job(job, body, url, body_xpath=None):
             if parsed.workplace != "unknown": job.workplace = parsed.workplace
             if parsed.valid_through: job.valid_through = parsed.valid_through
             if parsed.salary: job.salary = parsed.salary
+            if parsed.metadata.get("employment_type"): job.metadata["employment_type"] = parsed.metadata["employment_type"]
+            if parsed.metadata.get("requisition_id"): job.metadata.setdefault("requisition_id",parsed.metadata["requisition_id"])
             if not job.source_id and parsed.source_id: job.source_id = parsed.source_id
             job.detail_ok = bool(job.description)
     d = document(body)

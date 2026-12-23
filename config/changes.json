@@ -1,0 +1,360 @@
+[
+  {
+    "date": "2026-12-23",
+    "action": "remove",
+    "company": "JetBrains",
+    "reason": "Verified origin outside eligible countries",
+    "source": "https://blog.jetbrains.com/blog/2022/03/11/jetbrains-statement-on-ukraine/"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "exclude_candidate",
+    "company": "Sword Health",
+    "reason": "Recommendation 30% from 83 reviews",
+    "source": "https://pt.teamlyzer.com/companies/sword-health"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Jimdo",
+    "rank": 21,
+    "reason": "high initial candidate fit evidence",
+    "source": "https://jobs.ashbyhq.com/jimdo.com/19955aa3-0b86-4a62-9062-57cdcaf3b6f4"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Pennylane",
+    "rank": 22,
+    "reason": "high initial candidate fit evidence",
+    "source": "https://jobs.ashbyhq.com/pennylane/88b4a6e4-85cd-4179-ad4e-5ca2445adc18"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Zego",
+    "rank": 23,
+    "reason": "high initial candidate fit evidence",
+    "source": "https://jobs.ashbyhq.com/zego/b720121b-f1be-4a5e-91c9-f9597544d93b"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Pleo",
+    "rank": 24,
+    "reason": "high initial candidate fit evidence",
+    "source": "https://jobs.ashbyhq.com/pleo/6896e33f-b8ee-420d-b321-67df9219b9a1"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Valtech",
+    "rank": 25,
+    "reason": "high initial candidate fit evidence",
+    "source": "https://job-boards.greenhouse.io/valtech/jobs/4989690101"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "DEUS",
+    "rank": 26,
+    "reason": "high initial candidate fit evidence",
+    "source": "https://www.deus.ai/careers/"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Feedzai",
+    "rank": 27,
+    "reason": "high initial candidate fit evidence",
+    "source": "https://careers.feedzai.com/"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "RoomPriceGenie",
+    "rank": 28,
+    "reason": "high initial candidate fit evidence",
+    "source": "https://jobs.ashbyhq.com/roompricegenie/90d5225d-821f-4005-839b-e68063cee3d0/"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "CameraMatics",
+    "rank": 29,
+    "reason": "high initial candidate fit evidence",
+    "source": "https://cameramatics-1639649453.teamtailor.com/jobs/8426617-senior-cloud-data-engineer-remote"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Ultra Tendency",
+    "rank": 30,
+    "reason": "high initial candidate fit evidence",
+    "source": "https://job-boards.greenhouse.io/ultratendency/jobs/4888606101"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Overstory",
+    "rank": 104,
+    "reason": "medium initial candidate fit evidence",
+    "source": "https://jobs.ashbyhq.com/overstory/968e336f-de7d-4262-8f77-34ce3d9f15b5"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Swiss Post",
+    "rank": 105,
+    "reason": "medium initial candidate fit evidence",
+    "source": "https://career-pt.swisspost.ch/en/who-we-are"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Swisscom",
+    "rank": 106,
+    "reason": "medium initial candidate fit evidence",
+    "source": "https://lisbon.swisscom.com/o/data-integration-architect"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "TUI Technology",
+    "rank": 107,
+    "reason": "medium initial candidate fit evidence",
+    "source": "https://careers.tuigroup.com/en/portugal"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Stratio Automotive",
+    "rank": 108,
+    "reason": "medium initial candidate fit evidence",
+    "source": "https://careers.stratioautomotive.com/"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "OutSystems",
+    "rank": 109,
+    "reason": "medium initial candidate fit evidence",
+    "source": "https://outsystems.wd503.myworkdayjobs.com/OutSystems/job/PT---Lisbon/Senior-OutSystems-Developer_R1650"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Kuehne+Nagel",
+    "rank": 110,
+    "reason": "medium initial candidate fit evidence",
+    "source": "https://jobs.kuehne-nagel.com/global/en/job/19237"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Farfetch",
+    "rank": 193,
+    "reason": "lower initial candidate fit evidence",
+    "source": "https://jobs.lever.co/farfetch/7a76450e-ee7d-4179-acdf-064e1b336f68"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Bosch",
+    "rank": 194,
+    "reason": "lower initial candidate fit evidence",
+    "source": "https://jobs.smartrecruiters.com/BoschGroup/744000096858993-data-engineer"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Pictet Tech",
+    "rank": 195,
+    "reason": "lower initial candidate fit evidence",
+    "source": "https://www.pictet.com/ch/en/corporate-news/pictet-technologies-opens-new-hub-lisbon"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "ISS Tech",
+    "rank": 196,
+    "reason": "lower initial candidate fit evidence",
+    "source": "https://jobs.issworld.com/job/Porto-Data-Operations-Engineer-4000-457/1379916857"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Apgar",
+    "rank": 197,
+    "reason": "lower initial candidate fit evidence",
+    "source": "https://apgar-group.com/about/our-locations-eng/apgar-porto/"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "Amplemarket",
+    "rank": 198,
+    "reason": "lower initial candidate fit evidence",
+    "source": "https://job-boards.greenhouse.io/amplemarket"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "JUPUS",
+    "rank": 199,
+    "reason": "lower initial candidate fit evidence",
+    "source": "https://jobs.ashbyhq.com/jupus/b57a2594-6815-487c-9ed1-2c606a3bcc02"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "add",
+    "company": "ComplyAdvantage",
+    "rank": 200,
+    "reason": "lower initial candidate fit evidence",
+    "source": "https://apply.workable.com/complyadvantage/?lng=en"
+  },
+  {
+    "date": "2026-12-23",
+    "action": "change_source",
+    "company": "Swiss Post",
+    "previous_source": {
+      "adapter": "personio_xml",
+      "base": "https://swisspost.jobs.personio.com",
+      "budget_seconds": 90
+    },
+    "source": {
+      "adapter": "html",
+      "job_pattern": "/job/\\d+",
+      "listing_url": "https://swisspost.jobs.personio.com/?language=en",
+      "empty_pattern": "no open positions",
+      "budget_seconds": 30
+    },
+    "reason": "Original feed failed; direct official jobs page returned recognizable openings in fallback benchmark."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "change_source",
+    "company": "Swisscom",
+    "previous_source": {
+      "adapter": "recruitee",
+      "base": "https://lisbon.swisscom.com",
+      "budget_seconds": 90
+    },
+    "source": {
+      "adapter": "html",
+      "job_pattern": "/o/[^/?#]+",
+      "listing_url": "https://lisbon.swisscom.com/",
+      "empty_pattern": "no open positions",
+      "budget_seconds": 30
+    },
+    "reason": "Original feed failed; direct official jobs page returned recognizable openings in fallback benchmark."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "team.blue",
+    "person": "Lydia Mouw",
+    "affiliation": "verified",
+    "source": "https://careers.team.blue/people/790653-lydia-mouw",
+    "reason": "Employer role or candidate professional profile discovered."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "team.blue",
+    "person": "Stijn Vandendriessche",
+    "affiliation": "verified",
+    "source": "https://careers.team.blue/jobs/8912982-packaging-pricing-specialist",
+    "reason": "Current employer job contact; professional profile names subsidiary Combell. Do not confuse same-name profile."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "Stratio Automotive",
+    "person": "Sara Almeida",
+    "affiliation": "verified",
+    "source": "https://careers.stratioautomotive.com/people/1099897-sara-almeida",
+    "reason": "Employer role or candidate professional profile discovered."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "Mindera",
+    "person": "Guilherme Lima",
+    "affiliation": "uncertain",
+    "source": "https://pt.linkedin.com/in/guilherme-lima-660916124",
+    "reason": "Indexed profile only; verify current affiliation."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "Devoteam",
+    "person": "Ana Lopes",
+    "affiliation": "uncertain",
+    "source": "https://pt.linkedin.com/in/anailopes",
+    "reason": "Profile includes technical hiring posts; recent-activity feed probe inaccessible."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "Devoteam",
+    "person": "Patrícia Pereira",
+    "affiliation": "uncertain",
+    "source": "https://pt.linkedin.com/in/patricia-pereira",
+    "reason": "Employer role or candidate professional profile discovered."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "Revolut",
+    "person": "Igor Barbosa",
+    "affiliation": "uncertain",
+    "source": "https://pt.linkedin.com/in/igorbarbosalisbon",
+    "reason": "Index crawled recently; postings mostly sales roles. Find technical recruiter."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "DEUS",
+    "person": "Míriam Casal",
+    "affiliation": "uncertain",
+    "source": "https://es.linkedin.com/in/miriamcasal",
+    "reason": "Profile identifies employer and recruiting role; direct current official employer confirmation pending."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "DEUS",
+    "person": "Sofia Vasconcelos",
+    "affiliation": "uncertain",
+    "source": "https://pt.linkedin.com/in/sofia-c-vasconcelos/en",
+    "reason": "Recent indexed reposts on Iberian data hiring. Verify precise role."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "Camunda",
+    "person": "Shawn Khan",
+    "affiliation": "uncertain",
+    "source": "https://ca.linkedin.com/in/shawnkhan",
+    "reason": "Employer role or candidate professional profile discovered."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "Coverflex",
+    "person": "Catarina Capela Pardal",
+    "affiliation": "uncertain",
+    "source": "https://pt.linkedin.com/in/catarina-capelapardal",
+    "reason": "Indexed profile notes parental leave; role and availability require review."
+  },
+  {
+    "date": "2026-12-23",
+    "action": "review_person",
+    "company": "Paddle",
+    "person": "Corinna Catalano",
+    "affiliation": "retired",
+    "source": "https://www.linkedin.com/in/corinna-catalano",
+    "reason": "Indexed current employer is eyeo while older activity refers to Paddle; exclude from Paddle watch."
+  }
+]

@@ -1,6 +1,6 @@
 # Data Job Hunter
 
-A public-employer vacancy monitor with immediate ntfy notifications, a rolling 48-hour publication window and a ranked employer watchlist. Runtime state and messaging credentials are encrypted or stored as repository secrets.
+A public-employer vacancy monitor with immediate ntfy notifications, a rolling 48-hour publication window and a ranked 200-employer watchlist. Runtime state and messaging credentials are encrypted or stored as repository secrets.
 
 ## Run locally
 
@@ -10,16 +10,24 @@ Python 3.11+.
 pip install -r requirements.txt
 PYTHONPATH=src python -m job_hunter --force --rank 3 --rank 4
 PYTHONPATH=src python -m unittest discover -s tests -v
+PYTHONPATH=src python -m job_hunter.coverage
 ```
 
-The `--send` flag enables delivery to `NTFY_TOPIC`. A run without this flag records observations without sending anything. All sources write their individual status, elapsed time and coverage evidence, including zero-vacancy successful checks. State lives in `state/hunter.sqlite3`.
+The `--send` flag enables delivery to `NTFY_TOPIC`. A run without this flag records observations without sending anything. All sources write their individual status, elapsed time and coverage evidence, including zero-vacancy successful checks. State lives in `state/hunter.sqlite3`. To enable the limited browser renderer, install Playwright and use a local Chrome/Chromium executable.
 
 ## Cloud runner
 
-GitHub Actions runs on standard public-repository Linux runners, scheduled every five minutes. Run durations and any scheduling delays are observed independently of source publication dates. The scheduler selects due employers by overdue duration, limiting each pass to 30. The current cadence targets vary by employer; the open coverage audit identifies gaps.
+GitHub Actions runs on standard public-repository Linux runners, requesting a five-minute schedule. Trigger on demand from the Actions page. An updated inbox file or recovery heartbeat also triggers execution. The scheduler selects due employers by overdue duration, limiting each pass to 40. Fast proven priority boards target five minutes, other priority boards 15 minutes, and remaining sources hourly. Actual intervals can differ and are published separately.
 
-The encrypted SQLite snapshot is uploaded to the `hunter-state` release after each run. Three generations are retained. The encryption key and ntfy topic are repository secrets. Do not commit credentials, private user settings or plaintext state.
+The encrypted SQLite snapshot is uploaded to the `hunter-state` release after each run. Three generations are retained. The encryption key, notification topic and personal location preferences are repository secrets. Do not commit credentials, private user settings or plaintext state.
 
-## Development status
+## Live status and maintenance
 
-The initial version reuses proven public board adapters from the existing scraper and replaces its high-salary screening exception and daily email batch. The active pool, source audit and recruiter watch remain under expansion. Review [the research and implementation plan](docs/research.md) for measured coverage and unresolved sources.
+- [Latest source coverage report](https://github.com/corrida-repos/data-job-hunter/releases/download/hunter-state/coverage.md)
+- [Workflow runs](https://github.com/corrida-repos/data-job-hunter/actions/workflows/hunter.yml)
+- [Pilot outcomes](docs/pilot-results.md)
+- [Research and implementation plan](docs/research.md)
+
+The watchlist is ranked independently from source coverage. `config/employers.json` holds active employers and review dates; `config/excluded.json` preserves exclusions, `config/shortlist.json` stores replacements, and `config/changes.json` logs decisions. The weekly research automation checks source health and author affiliation and conducts wider market ranking review monthly. An evidence-based maintenance decision can also be applied locally with `python -m job_hunter.maintenance --event path.json`.
+
+Verified hiring announcements can be entered via the [reviewed inbox](inbox/README.md) using the same assessment and durable outbox. Automated personal LinkedIn feed access remains unresolved. Source-specific failures and missing evidence are visible in the coverage report.
