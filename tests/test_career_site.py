@@ -1,9 +1,13 @@
+import json
 import unittest
+from pathlib import Path
 from unittest.mock import Mock
 
 from job_hunter.data_boards import DataFetcher
 from job_hunter.data_roles import DataRoles
+from job_hunter.htmlutil import enrich_job
 from job_hunter.http import FetchError
+from job_hunter.models import Job
 from job_hunter.posting_dates import publication_candidate
 
 
@@ -188,3 +192,22 @@ class CareerSite(unittest.TestCase):
         result = DataFetcher(client, DataRoles()).fetch(source)
         self.assertFalse(result.complete)
         self.assertEqual([job.source_id for job in result.jobs], ['123'])
+
+    def test_xpand_extracts_elementor_career_detail_without_inventing_date(self):
+        config = Path(__file__).resolve().parents[1] / 'config' / 'employers.json'
+        companies = json.loads(config.read_text(encoding='utf-8-sig'))
+        company = next(item for item in companies if item['id'] == 'data-xpand-it')
+        url = 'https://xpand-it.com/pt-pt/oportunidades-emprego/example/data-engineer/'
+        job = Job(company['id'], company['name'], 'Data Engineer', url)
+        body = '''
+            <div data-elementor-type="wp-post" data-elementor-post-type="career">
+                <h1>Data Engineer</h1>
+                <p>Build and maintain data pipelines for operational reporting in Portugal. Monitor data quality and work alongside reporting teams.</p>
+            </div>
+            <footer>Newsletter signup</footer>
+        '''
+        enrich_job(job, body, url, company['source']['body_xpath'])
+        self.assertTrue(job.detail_ok)
+        self.assertIn('data pipelines', job.description)
+        self.assertNotIn('Newsletter', job.description)
+        self.assertIsNone(job.posted_at)

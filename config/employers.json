@@ -2001,6 +2001,7 @@
     "id": "data-xpand-it",
     "source": {
       "adapter": "career_site",
+      "body_xpath": "//div[@data-elementor-type=\"wp-post\" and @data-elementor-post-type=\"career\"]",
       "max_pages": 10,
       "budget_seconds": 90
     },
