@@ -3,14 +3,17 @@ from datetime import timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import sqlite3
 from unittest.mock import patch
 from job_hunter.maintenance import apply_review
-from job_hunter.__main__ import run
+from job_hunter.__main__ import run, select_due_sources
+from datetime import datetime, timezone
 from job_hunter.data_roles import DataRoles
 from job_hunter.models import Job, utcnow
 from job_hunter.notify import send_test
 from job_hunter.social import ingest
 from job_hunter.store import Store
+from job_hunter.snapshot import validate_sqlite
 
 
 class Pilot(unittest.TestCase):
@@ -29,7 +32,7 @@ class Pilot(unittest.TestCase):
         return Job('pilot','Pilot','Data Engineer',self.url,description=kw.pop('description','Build data pipelines. Remote in Portugal.'),**kw)
 
     def test_social_first_and_official_duplicate(self):
-        post={'profile':self.company['people'][0]['profile'],'author':'Pilot Recruiter','url':'https://www.linkedin.com/posts/pilot_activity-123','text':'We are hiring a Data Engineer. Remote in Portugal.','role':'Data Engineer','publication_verified':True,'published_at':utcnow().isoformat(),'application_links':[self.url+'?utm_source=linkedin']}
+        post={'profile':self.company['people'][0]['profile'],'author':'Pilot Recruiter','url':'https://www.linkedin.com/posts/pilot_activity-123','text':'We are hiring a Data Engineer. Remote in Portugal.','role':'Data Engineer','publication_verified':True,'published_at':utcnow().isoformat(),'publication_evidence':'Reviewed LinkedIn post timestamp','application_links':[self.url+'?utm_source=linkedin']}
         identity=ingest(self.store,self.company,post)
         self.assertIsNotNone(identity)
         self.assertEqual(len(self.store.pending()),1)
@@ -38,6 +41,19 @@ class Pilot(unittest.TestCase):
         self.assertEqual(identity,self.store.observe(job,self.role.evaluate(job)))
         self.assertEqual(len(self.store.pending()),0)
         self.assertEqual(self.store.db.execute('select count(*) from observations').fetchone()[0],2)
+
+    def test_malformed_reviewed_import_shapes_are_isolated(self):
+        for post in ([],None,{}, {'role':'Data Engineer','url':'javascript:x'},
+                     {'role':'Data Engineer','url':'https://example.com/post','publication_verified':'false',
+                      'application_links':['https://example.com']}):
+            self.assertIsNone(ingest(self.store,self.company,post))
+        valid={'profile':self.company['people'][0]['profile'],'author':'Pilot Recruiter',
+               'url':'https://www.linkedin.com/posts/pilot_activity-456',
+               'text':'Estamos a recrutar para um Data Engineer em Portugal.',
+               'role':'Data Engineer','publication_verified':True,
+               'published_at':utcnow().isoformat(),'publication_evidence':'Reviewed timestamp',
+               'application_links':[self.url+'?job_id=456']}
+        self.assertIsNotNone(ingest(self.store,self.company,valid))
 
     def test_time_window(self):
         for date,kind in [(utcnow()-timedelta(hours=49),'published'),(utcnow()+timedelta(minutes=1),'published'),(utcnow(),'updated')]:
@@ -110,6 +126,66 @@ class Pilot(unittest.TestCase):
         kwargs=publish.call_args.kwargs
         self.assertEqual(args[0],'private-topic')
         self.assertEqual(kwargs.get('sequence_id'),'data-job-hunter-test')
+
+    def test_fair_bootstrap_reserves_new_sources(self):
+        companies=[
+            dict(self.company,id=f'c{i:03}',name=f'C{i}',rank=i,
+                 origin='PT',cadence_minutes=60,source={'adapter':'pilot'})
+            for i in range(1,203)
+        ]
+        now=datetime(2026,1,1,tzinfo=timezone.utc)
+        all_seen=set()
+        for _ in range(21):
+            selected=select_due_sources(companies,self.store,now,limit=40,
+                                        environment='local')
+            all_seen.update(c['id'] for c in selected)
+            for company in selected:
+                source_id=company['id']
+                self.store.checked(source_id,now,{'status':'ok','complete':True,'environment':'local'})
+            now=now+timedelta(minutes=50)
+        self.assertEqual(len(all_seen),202)
+        self.assertLessEqual(len(all_seen),202)
+
+    def test_snapshot_requires_application_tables(self):
+        with TemporaryDirectory() as directory:
+            db_path=Path(directory)/'empty.sqlite3'
+            with __import__('sqlite3').connect(db_path) as db:
+                db.execute('CREATE TABLE unrelated(id INTEGER)')
+            with self.assertRaisesRegex(RuntimeError,'missing application tables'):
+                validate_sqlite(db_path)
+
+    def test_screening_clauses_and_reason_code(self):
+        permanent=self.job(description='Portugal annual base salary €90k per year. Build data pipelines. Remote in Portugal. Permanent contract. No mandatory office attendance.')
+        self.assertIsNotNone(self.role.evaluate(permanent))
+        contractor=self.job(description='Portugal annual base salary €90k per year. Build data pipelines. Remote in Portugal. Independent contractor.')
+        result=self.role.evaluate_with_reasons(contractor)
+        self.assertIsNone(result['assessment'])
+        self.assertIn('employment-exclusion',result['reasons'])
+        for text in ('100% travel required','20% travel required'):
+            rejected=self.job(description='Portugal annual base salary €90k per year. Build data pipelines. Remote in Portugal. '+text)
+            self.assertIsNone(self.role.evaluate(rejected))
+        optional=self.job(description='Portugal annual base salary €90k per year. Build data pipelines. Remote in Portugal. Optional travel.')
+        self.assertIsNotNone(self.role.evaluate(optional))
+        inverse=self.job(description='Portugal annual base salary €90k per year. Build data pipelines. Remote in Portugal. No mandatory office attendance. Mandatory on-call rotation.')
+        self.assertIsNone(self.role.evaluate(inverse))
+
+    def test_outbox_missing_topic_and_expiry(self):
+        job=self.job(posted_at=(utcnow()-timedelta(hours=47)).isoformat(),date_kind='original_posted')
+        identity=self.store.observe(job,self.role.evaluate(job))
+        self.assertIsNotNone(identity)
+        with patch.dict('os.environ',{},clear=True):
+            with self.assertRaisesRegex(RuntimeError,'NTFY_TOPIC'):
+                from job_hunter.notify import deliver
+                deliver(self.store)
+        with self.store.db:
+            payload=json.loads(self.store.db.execute(
+                "SELECT payload FROM vacancies WHERE id=?",(identity,)).fetchone()[0])
+            payload['publication']['value']=(utcnow()-timedelta(hours=50)).isoformat()
+            payload['publication_precision']='timestamp'
+            self.store.db.execute(
+                "UPDATE vacancies SET payload=? WHERE id=?",
+                (json.dumps(payload),identity))
+        self.assertEqual(len(self.store.pending()),0)
 
 if __name__=='__main__':
     unittest.main()

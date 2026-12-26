@@ -2,6 +2,9 @@
 import json
 import os
 import urllib.request
+import urllib.error
+import time
+from datetime import timedelta
 from uuid import uuid4
 from .models import parse_date, utcnow
 
@@ -11,9 +14,12 @@ def notification(row):
     a = p['assessment']
     published = parse_date(p['publication']['value'])
     detected = parse_date(row['detected_at'])
+    precision=p.get('publication_precision','timestamp')
+    publication_label=published.date().isoformat()+' (calendar date, UTC boundary)' if precision=='day' else published.isoformat()
     lines = [p['title'] + ' — ' + p['company'], 'Source: ' + p['kind'],
-             'Published: ' + published.isoformat(), 'Detected: ' + detected.isoformat(),
-             f'Publication → detection: {(detected-published).total_seconds():.0f}s']
+             'Published: ' + publication_label, 'Detected: ' + detected.isoformat()]
+    if precision!='day':
+        lines.append(f'Publication → detection: {(detected-published).total_seconds():.0f}s')
     if p.get('author'):
         lines.append('Author: ' + p['author'])
     lines.extend(['Assessment: ' + a['status'], 'Location: ' + (p['location'] or 'unconfirmed'),
@@ -52,7 +58,7 @@ def send_test(topic=None):
 def deliver(store, topic=None):
     topic = topic or os.environ.get('NTFY_TOPIC')
     if not topic:
-        return []
+        raise RuntimeError('NTFY_TOPIC is not configured')
     deliveries=[]
     pending=store.pending()
     if not pending:
@@ -61,15 +67,28 @@ def deliver(store, topic=None):
         request=urllib.request.Request(f'https://ntfy.sh/{topic}/json?poll=1&since=12h&_={uuid4().hex}',headers={'Cache-Control':'no-cache'})
         with urllib.request.urlopen(request,timeout=10) as response:
             previous={event.get('sequence_id'): event.get('id') for line in response if line.strip() for event in [json.loads(line)] if event.get('sequence_id')}
-    except (OSError,ValueError):
-        previous={}
+    except (OSError,ValueError,urllib.error.HTTPError):
+        previous=None
     for row in pending:
         payload=json.loads(row['payload'])
         try:
-            message_id=previous.get(row['id']) or publish(topic,notification(row),'Data engineering vacancy',payload['link'],sequence_id=row['id'])
-        except (OSError,ValueError,KeyError) as error:
+            message_id=previous.get(row['id']) if previous is not None else None
+            if not message_id:
+                message_id=publish(topic,notification(row),'Data engineering vacancy',payload['link'],sequence_id=row['id'])
+        except urllib.error.HTTPError as error:
+            if error.code==429:
+                retry=int(error.headers.get('Retry-After','300'))
+                store.retry(row['id'],utcnow()+timedelta(seconds=min(max(retry,30),3600)),'rate_limited')
+            else:
+                store.retry(row['id'],utcnow()+timedelta(minutes=5),'transient_http')
+            continue
+        except (urllib.error.URLError,TimeoutError,OSError) as error:
+            store.retry(row['id'],utcnow()+timedelta(minutes=5),'ambiguous_timeout')
+            continue
+        except (ValueError,KeyError,TypeError) as error:
             print('Notification pending:',type(error).__name__,flush=True)
-            break
+            store.retry(row['id'],utcnow()+timedelta(minutes=5),'permanent_item')
+            continue
         store.delivered(row['id'],message_id)
         deliveries.append({'id':row['id'],'delivery_seconds':(utcnow()-parse_date(row['detected_at'])).total_seconds()})
     return deliveries

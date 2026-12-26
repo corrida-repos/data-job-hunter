@@ -36,7 +36,8 @@ def report(companies,store):
             times=[parse_date(row['finished_at']) for row in cloud_history]
             gaps=[round_minutes((b-a).total_seconds()) for a,b in zip(times,times[1:])]
             outcomes=[json.loads(row['summary']) for row in history]
-            successful=sum(x.get('complete',False) and x.get('status')=='ok' for x in outcomes)
+            successful=sum(x.get('complete',False) and x.get('status')=='ok'
+                           for x in [json.loads(row['summary']) for row in cloud_history])
             current=json.loads(latest['summary']) if latest else {}
             sources.append({'source_id':key,'adapter':adapter,'target_minutes':target,'last_check':latest['finished_at'] if latest else None,
                             'status':current.get('status','not_checked'),'complete':bool(current.get('complete')),'checks_last_7_days':len(history),

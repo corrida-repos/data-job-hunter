@@ -4,6 +4,7 @@ import json
 import re
 import threading
 import time
+from email.utils import parsedate_to_datetime
 import urllib.error
 import urllib.request
 from protego import Protego
@@ -19,7 +20,7 @@ class FetchError(Exception):
 class HttpClient:
     def __init__(self, timeout=25, delay=1.0, retries=1, max_bytes=40_000_000):
         self.timeout, self.delay, self.retries, self.max_bytes = timeout, delay, retries, max_bytes
-        self._locks, self._last, self._robots, self._memo = {}, {}, {}, {}
+        self._locks, self._last, self._robots, self._memo, self._next_safe = {}, {}, {}, {}, {}
         self._guard = threading.RLock()
         self.requests = 0
 
@@ -38,6 +39,11 @@ class HttpClient:
         if raw is not None:
             hd["Content-Type"] = "application/x-www-form-urlencoded" if form is not None else "application/json"
         hd.update(headers or {})
+        now=time.monotonic()
+        if self._next_safe.get(host,0)>now:
+            raise FetchError(
+                f"Host cooldown active until a later request ({host})",
+                "rate_limited")
         for attempt in range(self.retries + 1):
             with self._lock(host):
                 pause = self.delay - (time.monotonic() - self._last.get(host, 0))
@@ -59,10 +65,23 @@ class HttpClient:
                 except urllib.error.HTTPError as e:
                     if e.code in {429, 500, 502, 503, 504} and attempt < self.retries:
                         retry = e.headers.get("Retry-After", "2")
-                        delay = float(retry) if retry.isdigit() else 2.0
+                        delay = float(retry) if retry and retry.isdigit() else 2.0
                         if delay > 30:
+                            self._next_safe[host]=time.monotonic()+min(delay,3600)
                             raise FetchError(f"HTTP {e.code}; retry deferred ({retry}s): {url}", "rate_limited")
+                        if e.code==429:
+                            delay=min(delay,300)
+                            self._next_safe[host]=time.monotonic()+delay
+                            raise FetchError(f"HTTP 429; host cooldown ({delay}s): {url}", "rate_limited")
                     else:
+                        if e.code==429:
+                            retry=e.headers.get("Retry-After","300")
+                            try:
+                                delay=int(retry)
+                            except (TypeError,ValueError):
+                                delay=300
+                            delay=min(max(delay,30),3600)
+                            self._next_safe[host]=time.monotonic()+delay
                         kind = "rate_limited" if e.code == 429 else "blocked" if e.code in {401,403} else "not_found" if e.code in {404, 410} else "error"
                         raise FetchError(f"HTTP {e.code}: {url}", kind) from e
                 except (urllib.error.URLError, TimeoutError, OSError) as e:

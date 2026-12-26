@@ -2,6 +2,7 @@
 import json
 import re
 import sqlite3
+from urllib.parse import urlsplit, parse_qs
 from datetime import timedelta
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
@@ -33,13 +34,49 @@ class Store:
             CREATE TABLE IF NOT EXISTS source_checks (
                 id INTEGER PRIMARY KEY, source_id TEXT NOT NULL, started_at TEXT NOT NULL,
                 finished_at TEXT NOT NULL, summary TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS source_state (
+                source_id TEXT NOT NULL, environment TEXT NOT NULL,
+                first_due_at TEXT NOT NULL, next_safe_at TEXT,
+                first_attempted_at TEXT, attempted_count INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY(source_id,environment));
+            CREATE TABLE IF NOT EXISTS undated_lookup_state (
+                source_id TEXT NOT NULL, environment TEXT NOT NULL,
+                cursor INTEGER NOT NULL DEFAULT 0,
+                resolved INTEGER NOT NULL DEFAULT 0,
+                attempted INTEGER NOT NULL DEFAULT 0,
+                failed INTEGER NOT NULL DEFAULT 0,
+                deferred INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY(source_id,environment));
         ''')
+        # Add additive columns for deployments with older schemas.
+        for statement in (
+            "ALTER TABLE vacancies ADD COLUMN validity_end TEXT",
+            "ALTER TABLE vacancies ADD COLUMN superseded_by TEXT",
+            "ALTER TABLE vacancies ADD COLUMN terminal_reason TEXT",
+            "ALTER TABLE vacancies ADD COLUMN uncertain_send TEXT",
+            "ALTER TABLE vacancies ADD COLUMN publication_kind TEXT",
+            "ALTER TABLE vacancies ADD COLUMN publication_precision TEXT",
+            "ALTER TABLE vacancies ADD COLUMN next_retry_at TEXT",
+            "ALTER TABLE vacancies ADD COLUMN failure_kind TEXT",
+            "ALTER TABLE vacancies ADD COLUMN acknowledged_at TEXT",
+        ):
+            try:
+                self.db.execute(statement)
+            except sqlite3.OperationalError:
+                pass
 
     def observe(self, job, assessment, *, kind='official', author=None):
         now = utcnow()
         aliases = {f'{job.company_id}:url:{canonical_url(job.url)}'}
         for url in job.metadata.get('application_links', []):
-            aliases.add(f'{job.company_id}:url:{canonical_url(url)}')
+            if not isinstance(url,str):
+                continue
+            p=urlsplit(url)
+            query=parse_qs(p.query)
+            vacancy_path=bool(re.search(r'(?:/jobs?/|/job/|/careers/job/|/position/|/vacanc(?:y|ies)/|/vagas/)',p.path,re.I))
+            requisition_query=bool(query.keys() & {'gh_jid','ashby_jid','jobid','job_id','requisition_id','req_id','id'})
+            if p.scheme=='https' and (vacancy_path or requisition_query):
+                aliases.add(f'{job.company_id}:url:{canonical_url(url)}')
         requisition = job.metadata.get('requisition_id')
         if requisition:
             aliases.add(f'{job.company_id}:req:{requisition}')
@@ -48,6 +85,10 @@ class Store:
         candidate = publication_candidate(job, accept_employer_dates=True)
         publication = parse_date(candidate['value']) if candidate else None
         fresh = publication is not None and now-timedelta(hours=48) <= publication <= now
+        closed=bool(job.metadata.get('closed') or job.metadata.get('superseded'))
+        if job.valid_through:
+            valid=parse_date(job.valid_through)
+            closed=closed or bool(valid and valid<=now)
         payload = {'company': job.company, 'title': job.title, 'link': job.url,
                    'kind': kind, 'author': author, 'publication': candidate,
                    'freshness': 'confirmed' if fresh else 'unverified' if publication is None or publication > now else 'expired',
@@ -56,6 +97,19 @@ class Store:
         with self.db:
             ids = {row[0] for alias in aliases for row in self.db.execute('SELECT vacancy_id FROM aliases WHERE alias=?', (alias,))}
             if ids:
+                existing_requisitions=set()
+                for row in self.db.execute(
+                        "SELECT alias FROM aliases WHERE vacancy_id IN (%s)" % ','.join('?'*len(ids)),
+                        tuple(ids)):
+                    alias=row[0]
+                    if ':req:' in alias:
+                        existing_requisitions.add(alias)
+                if requisition and existing_requisitions:
+                    current=f'{job.company_id}:req:{requisition}'
+                    if current not in existing_requisitions:
+                        # Authoritative conflicting requisitions require review;
+                        # do not merge the vacancies.
+                        ids=set()
                 rows = [self.db.execute('SELECT * FROM vacancies WHERE id=?', (item,)).fetchone() for item in ids]
                 rows.sort(key=lambda row: (row['delivered_at'] is None, row['detected_at'] is None, row['first_seen']))
                 identity = rows[0]['id']
@@ -71,12 +125,67 @@ class Store:
                 self.db.execute('INSERT INTO vacancies(id,company,first_seen,payload) VALUES(?,?,?,?)', (identity,job.company_id,now.isoformat(),json.dumps(payload)))
             self.db.executemany('INSERT OR IGNORE INTO aliases VALUES(?,?)', [(alias,identity) for alias in aliases])
             self.db.execute('INSERT OR REPLACE INTO observations VALUES(?,?,?,?,?,?)', (identity,canonical_url(job.url),kind,now.isoformat(),publication.isoformat() if publication else None,json.dumps(payload)))
-            if fresh and assessment:
+            if closed:
+                self.db.execute(
+                    'UPDATE vacancies SET terminal_reason=? WHERE id=?',
+                    ('closed_or_superseded',identity))
+            if fresh and assessment and not closed:
                 self.db.execute('UPDATE vacancies SET detected_at=?, payload=? WHERE id=? AND detected_at IS NULL', (now.isoformat(),json.dumps(payload),identity))
         return identity
 
     def pending(self):
-        return self.db.execute('SELECT * FROM vacancies WHERE detected_at IS NOT NULL AND delivered_at IS NULL ORDER BY detected_at').fetchall()
+        now=utcnow()
+        rows=self.db.execute(
+            'SELECT * FROM vacancies WHERE detected_at IS NOT NULL '
+            'AND delivered_at IS NULL AND terminal_reason IS NULL '
+            'AND (next_retry_at IS NULL OR next_retry_at<=?) ORDER BY detected_at',
+            (now.isoformat(),)).fetchall()
+        valid=[]
+        for row in rows:
+            payload=json.loads(row['payload'])
+            candidate=payload.get('publication')
+            publication=parse_date(candidate.get('value')) if candidate else None
+            if publication is None:
+                continue
+            if publication > now:
+                continue
+            if publication < now-timedelta(hours=48):
+                self.terminal(row['id'],'expired')
+                continue
+            valid.append(row)
+        return valid
+
+    def terminal(self, identity, reason):
+        with self.db:
+            self.db.execute(
+                'UPDATE vacancies SET terminal_reason=? WHERE id=?',
+                (reason,identity))
+
+    def retry(self, identity, at, kind):
+        with self.db:
+            self.db.execute(
+                'UPDATE vacancies SET next_retry_at=?, failure_kind=? WHERE id=?',
+                (at.isoformat(),kind,identity))
+
+    def lookup_cursor(self, source_id, environment='local'):
+        row=self.db.execute(
+            'SELECT * FROM undated_lookup_state WHERE source_id=? AND environment=?',
+            (source_id,environment)).fetchone()
+        return dict(row) if row else {
+            'source_id':source_id,'environment':environment,'cursor':0,
+            'resolved':0,'attempted':0,'failed':0,'deferred':0}
+
+    def record_lookup(self, source_id, environment, *, resolved=False,
+                      attempted=False, failed=False, deferred=False):
+        with self.db:
+            self.db.execute(
+                'INSERT INTO undated_lookup_state(source_id,environment,cursor,resolved,attempted,failed,deferred)'
+                ' VALUES(?,?,?,?,?,?,?) ON CONFLICT(source_id,environment) DO UPDATE SET'
+                ' cursor=cursor+1,resolved=resolved+excluded.resolved,'
+                ' attempted=attempted+excluded.attempted,failed=failed+excluded.failed,'
+                ' deferred=deferred+excluded.deferred',
+                (source_id,environment,int(deferred)+int(attempted)+int(resolved),
+                 int(resolved),int(attempted),int(failed),int(deferred)))
 
     def delivered(self, identity, message_id):
         with self.db:
@@ -90,6 +199,13 @@ class Store:
             if current!=old:
                 self.db.execute('INSERT INTO coverage_events VALUES(?,?,?,?,?)',(source_id,utcnow().isoformat(),old,current,json.dumps(summary)))
             self.db.execute('INSERT INTO source_checks(source_id,started_at,finished_at,summary) VALUES(?,?,?,?)', (source_id,started.isoformat(),utcnow().isoformat(),json.dumps(summary)))
+            environment=summary.get('environment','local')
+            self.db.execute(
+                'INSERT INTO source_state(source_id,environment,first_due_at,first_attempted_at,attempted_count) '
+                'VALUES(?,?,?,?,1) ON CONFLICT(source_id,environment) DO UPDATE SET '
+                'first_attempted_at=COALESCE(source_state.first_attempted_at,excluded.first_attempted_at), '
+                'attempted_count=source_state.attempted_count+1',
+                (source_id,environment,started.isoformat(),started.isoformat()))
 
     def last_check(self, source_id, environment=None):
         row = self.last_status(source_id,environment)
@@ -99,6 +215,18 @@ class Store:
         if environment:
             return self.db.execute("SELECT * FROM source_checks WHERE source_id=? AND json_extract(summary,'$.environment')=? ORDER BY finished_at DESC,id DESC LIMIT 1",(source_id,environment)).fetchone()
         return self.db.execute('SELECT * FROM source_checks WHERE source_id=? ORDER BY finished_at DESC,id DESC LIMIT 1',(source_id,)).fetchone()
+
+    def ensure_source_state(self, source_id, environment, now=None):
+        now=now or utcnow()
+        with self.db:
+            self.db.execute(
+                'INSERT OR IGNORE INTO source_state(source_id,environment,first_due_at) VALUES(?,?,?)',
+                (source_id,environment,now.isoformat()))
+
+    def source_state(self, source_id, environment):
+        return self.db.execute(
+            'SELECT * FROM source_state WHERE source_id=? AND environment=?',
+            (source_id,environment)).fetchone()
 
     def run_started(self,run_id,event):
         with self.db:
