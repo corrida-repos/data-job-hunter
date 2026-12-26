@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+from collections import Counter
 from hashlib import sha256
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import timedelta
@@ -27,7 +28,6 @@ def scan(company, client):
     potential=0
     confirmed=0
     parse_errors=0
-    newly_detected=0
     for job in result.jobs:
         try:
             job.metadata.update(origin=company.get('origin'),adapter=result.adapter)
@@ -52,6 +52,20 @@ def scan(company, client):
     summary=result.summary()
     summary['elapsed_with_screen_seconds']=(utcnow()-started).total_seconds()
     summary['matched_conditions']=len(rows)
+    checked_at=utcnow()
+    dates=Counter()
+    for job,_ in rows:
+        candidate=publication_candidate(job,accept_employer_dates=True)
+        publication=parse_date(candidate['value']) if candidate else None
+        if publication is None:
+            dates['unverified'] += 1
+        elif publication > checked_at:
+            dates['future'] += 1
+        elif publication < checked_at-timedelta(hours=48):
+            dates['outside_window'] += 1
+        else:
+            dates['within_window'] += 1
+    summary['publication_evidence']=dict(dates)
     summary['rejected_by_reason']=rejected
     summary['potential']=potential
     summary['confirmed']=confirmed

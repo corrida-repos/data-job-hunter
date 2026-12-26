@@ -6,10 +6,10 @@ import unittest
 import sqlite3
 from unittest.mock import patch
 from job_hunter.maintenance import apply_review
-from job_hunter.__main__ import run, select_due_sources
+from job_hunter.__main__ import run, scan, select_due_sources
 from datetime import datetime, timezone
 from job_hunter.data_roles import DataRoles
-from job_hunter.models import Job, utcnow
+from job_hunter.models import FetchResult, Job, utcnow
 from job_hunter.notify import send_test
 from job_hunter.posting_dates import add_evidence, enrich_dates, publication_candidate
 from job_hunter.social import ingest
@@ -61,6 +61,27 @@ class Pilot(unittest.TestCase):
             job=self.job(posted_at=date.isoformat(),date_kind=kind)
             self.store.observe(job,self.role.evaluate(job))
         self.assertEqual(len(self.store.pending()),0)
+
+    def test_scan_reports_publication_evidence_for_screened_vacancies(self):
+        now=datetime(2026,1,1,tzinfo=timezone.utc)
+        jobs=[
+            self.job(posted_at=(now+elapsed).isoformat(),date_kind=kind)
+            for elapsed,kind in [
+                (-timedelta(hours=48),'original_posted'),
+                (-timedelta(hours=49),'original_posted'),
+                (timedelta(minutes=1),'original_posted'),
+                (-timedelta(minutes=5),'updated'),
+            ]
+        ]
+        company=dict(self.company,source={'adapter':'pilot'})
+        result=FetchResult('pilot','Pilot','pilot',jobs=jobs)
+        with patch('job_hunter.__main__.utcnow',return_value=now), \
+                patch('job_hunter.data_boards.DataFetcher.fetch',return_value=result), \
+                patch('job_hunter.data_boards.DataFetcher.lookup_date'):
+            _,summary,rows=scan(company,None)
+        self.assertEqual(len(rows),4)
+        self.assertEqual(summary['publication_evidence'],{
+            'within_window':1,'outside_window':1,'future':1,'unverified':1})
 
     def test_publication_requires_job_specific_evidence(self):
         job=self.job(source_id='123')
