@@ -17,8 +17,8 @@ from .posting_dates import enrich_dates
 # On unknown sites only follow vacancy navigation and plausible job details.
 # Each hop starts at the configured official listing or a link from that page.
 BOARD = re.compile(r'^(?:see |view |browse |explore |search |find |show )?(?:all |our )?(?:jobs|job openings|open (?:positions|roles)|vacancies|opportunities|vagas|ofertas de emprego)$', re.I)
-DETAIL = re.compile(r'/job_posting/|/projetos/[^/?#]+|/job[s]?/[^/?#]+|/position[s]?/[^/?#]+|/vacanc(?:ies|y)/[^/?#]+|[?&](?:job|jobid|gh_jid|ashby_jid|job_id)=', re.I)
-NEXT = re.compile(r'^(?:next(?: page)?|seguinte|próxim[oa]|suivant|weiter|›|»)$', re.I)
+DETAIL = re.compile(r'/jobdetail/\d+(?=[/?#]|$)|/job_posting/|/projetos/[^/?#]+|/job[s]?/[^/?#]+|/position[s]?/[^/?#]+|/vacanc(?:ies|y)/[^/?#]+|[?&](?:job|jobid|gh_jid|ashby_jid|job_id)=', re.I)
+NEXT = re.compile(r'^(?:next(?: page)?(?:\s*>{1,2})?|seguinte|próxim[oa]|suivant|weiter|›|»)$', re.I)
 
 
 class DataFetcher(Fetcher):

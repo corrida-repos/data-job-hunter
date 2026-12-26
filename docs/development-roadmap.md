@@ -14,7 +14,11 @@ Last updated 2026-12-26 UTC. The completion gate is a newly retrieved genuine va
 
 ## P1 · Coverage and reliability
 
-- [ ] Review Copilot's separate source-adapter work and integrate verified repairs for incomplete or failing official boards. Require official evidence and offline regressions for pagination, details and publication timestamps.
+- [x] Recheck the careers URLs that failed DNS in Copilot's environment. All four responded with HTTP 200 from the Codex workspace.
+- [x] Repair Siemens discovery of numeric `JobDetail` links and `Next >>` pagination. The official next page returned different requisitions and the offline regression checks navigation, deduplication and missing dates. The robots-aware observation run followed eight pagination links and discovered 58 vacancy URLs, compared with four in the earlier Actions scan. The bounded crawl remains partial. [Official board](https://jobs.siemens.com/en_US/externaljobs/SearchJobs)
+- [ ] Xpand IT is the next adapter candidate. Its linked second page returned eight distinct vacancy links absent on the first page. Verify the grid's last-page signal, vacancy-link scope and detail extraction before changing completeness reporting. [Official board](https://xpand-it.com/pt-pt/carreiras/oportunidades-emprego/)
+- [ ] Verify SAP's authorized vacancy inventory and pagination. The public SmartRecruiters `SAP` company slug returned zero postings and did not verify a usable mapping. [Official board](https://jobs.sap.com/en/jobs/)
+- [ ] Aubay embeds a listing inventory in its careers page. Its public robots policy disallows the separate detail API path. Keep detail coverage incomplete unless a permitted source is verified, and treat listing `startDate` as unverified publication evidence. [Official careers page](https://www.aubay.pt/carreira) · [Robots policy](https://www.aubay.pt/robots.txt)
 - [ ] Measure successful source-to-source intervals across consecutive live runs. The pre-update release report showed a median scheduled interval of 359.9 minutes over 14 scheduled runs. The independent hourly recovery automation is enabled and has triggered successful scans. Measure both triggers and keep the automation silent. [Last successful recovery before validation](https://github.com/corrida-repos/data-job-hunter/actions/runs/52010639642)
 - [ ] Prioritize transient failures, provider cooldowns and sources that repeatedly exhaust detail budgets. Preserve robots rules and source-specific intervals. Extend authoritative date extraction without accepting index, update or discovery times.
 
