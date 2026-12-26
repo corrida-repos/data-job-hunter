@@ -1,4 +1,4 @@
 {
-  "last_requested_at": "2026-12-26T13:22:19Z",
-  "reason": "Recovery scan requested: no active hunter run and the latest successful recovery completed more than 45 minutes ago; scheduled execution remains intermittent."
+  "last_requested_at": "2026-12-26T15:22:19Z",
+  "reason": "Recovery scan requested: no active hunter run and the latest successful scan completed more than 45 minutes ago; scheduled execution remains intermittent."
 }
