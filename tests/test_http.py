@@ -272,3 +272,51 @@ class HttpCooldown(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class HttpTransientRetries(unittest.TestCase):
+    def test_one_retry_recovers_transient_get_errors(self):
+        url = 'https://careers.example/robots.txt'
+        for error in (urllib.error.HTTPError(url, 503, 'Unavailable', Message(), None),
+                      TimeoutError('first request timed out')):
+            with self.subTest(error=error), patch(
+                    'job_hunter.http.urllib.request.urlopen',
+                    side_effect=[error, Response(url)]) as request, patch(
+                    'job_hunter.http.time.sleep') as wait:
+                result = HttpClient(delay=0, retries=1)._request(url)
+                self.assertEqual(result[0], 'ok')
+                self.assertEqual(request.call_count, 2)
+                wait.assert_called_once_with(2.0)
+
+    def test_rate_limit_with_retries_enabled_defers_without_retry(self):
+        url = 'https://careers.example/jobs'
+        for status, header, minimum in [(429, None, 300), (503, '120', 120)]:
+            headers = Message()
+            if header:
+                headers['Retry-After'] = header
+            error = urllib.error.HTTPError(url, status, 'Deferred', headers, None)
+            client = HttpClient(delay=0, retries=1)
+            with self.subTest(status=status), patch(
+                    'job_hunter.http.urllib.request.urlopen',
+                    side_effect=error) as request, patch(
+                    'job_hunter.http.time.monotonic', return_value=100), patch(
+                    'job_hunter.http.time.sleep') as wait:
+                with self.assertRaises(FetchError) as raised:
+                    client._request(url)
+                self.assertEqual(raised.exception.kind, 'rate_limited')
+                self.assertEqual(client._next_safe['careers.example'], 100+minimum)
+                request.assert_called_once()
+                wait.assert_not_called()
+
+    def test_nontransient_get_and_post_fail_without_retry(self):
+        url = 'https://careers.example/jobs'
+        for status, payload in [(403, None), (404, None), (502, {'query': ''})]:
+            error = urllib.error.HTTPError(url, status, 'Unavailable', Message(), None)
+            with self.subTest(status=status), patch(
+                    'job_hunter.http.urllib.request.urlopen',
+                    side_effect=error) as request, patch(
+                    'job_hunter.http.time.sleep') as wait:
+                with self.assertRaises(FetchError):
+                    HttpClient(delay=0, retries=1)._request(url, payload=payload)
+                request.assert_called_once()
+                wait.assert_not_called()

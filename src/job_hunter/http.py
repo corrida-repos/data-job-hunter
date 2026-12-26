@@ -100,7 +100,8 @@ class HttpClient:
             raise FetchError(
                 f"Host cooldown active until a later request ({host})",
                 "rate_limited")
-        for attempt in range(self.retries + 1):
+        retry_limit = self.retries if raw is None else 0
+        for attempt in range(retry_limit + 1):
             with self._lock(host):
                 now = time.monotonic()
                 if self._next_safe.get(host, 0) > now:
@@ -124,26 +125,21 @@ class HttpClient:
                                 raise FetchError("Decompressed response exceeds limit", "truncated")
                         return data.decode(response.headers.get_content_charset() or "utf-8", "replace"), response.url, dict(response.headers)
                 except urllib.error.HTTPError as e:
-                    if e.code in {429, 500, 502, 503, 504} and attempt < self.retries:
-                        retry = e.headers.get("Retry-After", "2")
-                        delay = retry_after_seconds(retry, 2.0)
-                        if delay > 30:
-                            self._set_host_cooldown(host, min(delay,3600))
-                            raise FetchError(f"HTTP {e.code}; retry deferred ({retry}s): {url}", "rate_limited")
-                        if e.code==429:
-                            delay=min(delay,300)
-                            self._set_host_cooldown(host, delay)
-                            raise FetchError(f"HTTP 429; host cooldown ({delay}s): {url}", "rate_limited")
-                    else:
-                        if e.code==429:
-                            retry=e.headers.get("Retry-After","300")
-                            delay=retry_after_seconds(retry, 300.0)
-                            delay=min(max(delay,30),3600)
-                            self._set_host_cooldown(host, delay)
-                        kind = "rate_limited" if e.code == 429 else "blocked" if e.code in {401,403} else "not_found" if e.code in {404, 410} else "error"
+                    retry_after = e.headers.get("Retry-After") if e.headers else None
+                    if e.code == 429:
+                        delay = retry_after_seconds(retry_after, 300.0)
+                        self._set_host_cooldown(host, min(max(delay, 30), 3600))
+                        raise FetchError(f"HTTP 429: {url}", "rate_limited") from e
+                    transient = e.code in {500, 502, 503, 504}
+                    delay = retry_after_seconds(retry_after, 2.0)
+                    if transient and delay > 5:
+                        self._set_host_cooldown(host, min(delay, 3600))
+                        raise FetchError(f"HTTP {e.code}; retry deferred: {url}", "rate_limited") from e
+                    if not transient or attempt >= retry_limit:
+                        kind = "blocked" if e.code in {401,403} else "not_found" if e.code in {404,410} else "error"
                         raise FetchError(f"HTTP {e.code}: {url}", kind) from e
                 except (urllib.error.URLError, TimeoutError, OSError) as e:
-                    if attempt >= self.retries:
+                    if attempt >= retry_limit:
                         raise FetchError(f"{type(e).__name__}: {e}: {url}", "network_error") from e
                     delay = 2.0
             time.sleep(delay)

@@ -162,7 +162,7 @@ def run(companies, store, *, force=False, workers=12, send=False, limit=None):
     if run_id:store.run_started(run_id,os.environ.get('GITHUB_EVENT_NAME','unknown'))
     due=select_due_sources(companies,store,now,force=force,limit=limit,environment=environment)
     client=HttpClient(
-        timeout=8,retries=0,max_bytes=12_000_000,
+        timeout=8,retries=1,max_bytes=12_000_000,
         cooldown_callback=lambda host, deadline: store.save_host_cooldown(
             environment, host, deadline))
     client.restore_host_cooldowns(store.load_host_cooldowns(environment))
