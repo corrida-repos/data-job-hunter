@@ -98,7 +98,7 @@ jobs:
           gh release upload hunter-state "state/$name"
           listing=$(mktemp)
           gh release view hunter-state --json assets --jq '.assets[].name' > "$listing"
-          grep -Fx "\"$name\"" "$listing"
+          grep -Fx "$name" "$listing"
           rm -f "$listing"
           old_listing=$(mktemp)
           gh release view hunter-state --json assets --jq '[.assets[] | select(.name | startswith("state-"))] | sort_by(.createdAt) | reverse | .[3:][] | .name' > "$old_listing"
