@@ -1,7 +1,7 @@
 name: Job hunter
 on:
   schedule:
-    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
+    - cron: '*/50 * * * *'
   push:
     paths:
       - 'inbox/*.json'
@@ -14,6 +14,10 @@ on:
         description: Deliver notifications
         type: boolean
         default: true
+      bootstrap:
+        description: Explicitly permit a first-run empty state (owner-approved only)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,10 +45,31 @@ jobs:
           set -euo pipefail
           test -n "$HUNTER_STATE_KEY"
           mkdir -p state
-          mapfile -t assets < <(gh release view hunter-state --json assets --jq '[.assets[] | select(.name | startswith("state-"))] | sort_by(.createdAt) | reverse | .[].name')
+          listing=$(mktemp)
+          if ! gh release view hunter-state --json assets --jq '[.assets[] | select(.name | startswith("state-"))] | sort_by(.createdAt) | reverse | .[].name' > "$listing"; then
+            echo 'Failed to list durable state releases.'
+            exit 1
+          fi
+          mapfile -t assets < "$listing"
+          rm -f "$listing"
+          if [ "${#assets[@]}" -eq 0 ]; then
+            if [ "${{ inputs.bootstrap }}" = "true" ]; then
+              echo 'Explicit owner-approved first-run bootstrap.'
+              PYTHONPATH=src python - <<'PY'
+          from job_hunter.store import Store
+          Store('state/hunter.sqlite3').db.close()
+          PY
+              test -f state/hunter.sqlite3
+              touch state/.restore-validated
+            else
+              echo 'No known-good state release found; automatic first-run bootstrap is disabled.'
+              exit 1
+            fi
+          fi
           for name in "${assets[@]}"; do
             if gh release download hunter-state --pattern "$name" --dir state && PYTHONPATH=src python -m job_hunter.snapshot decrypt "state/$name" state/restored.sqlite3; then
-              mv state/restored.sqlite3 state/hunter.sqlite3
+              mv -f state/restored.sqlite3 state/hunter.sqlite3
+              touch state/.restore-validated
               echo "Restored durable snapshot $name"
               break
             fi
@@ -55,6 +80,7 @@ jobs:
             exit 1
           fi
       - name: Check due sources
+        if: hashFiles('state/.restore-validated') != ''
         env:
           SEND: ${{ github.event_name != 'workflow_dispatch' || inputs.send }}
         run: |
@@ -63,16 +89,23 @@ jobs:
           if [ "$SEND" = "true" ]; then args+=(--send); fi
           PYTHONPATH=src python -m job_hunter --workers 32 --limit 40 --inbox inbox "${args[@]}"
       - name: Persist encrypted state
-        if: always()
+        if: always() && hashFiles('state/.restore-validated') != ''
         run: |
           set -euo pipefail
           if [ ! -f state/hunter.sqlite3 ]; then exit 0; fi
           name="state-$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_RUN_ID}.fernet"
           PYTHONPATH=src python -m job_hunter.snapshot encrypt state/hunter.sqlite3 "state/$name"
           gh release upload hunter-state "state/$name"
-          gh release view hunter-state --json assets --jq '[.assets[] | select(.name | startswith("state-"))] | sort_by(.createdAt) | reverse | .[3:][] | .name' | while read -r old; do
+          listing=$(mktemp)
+          gh release view hunter-state --json assets --jq '.assets[].name' > "$listing"
+          grep -Fx "\"$name\"" "$listing"
+          rm -f "$listing"
+          old_listing=$(mktemp)
+          gh release view hunter-state --json assets --jq '[.assets[] | select(.name | startswith("state-"))] | sort_by(.createdAt) | reverse | .[3:][] | .name' > "$old_listing"
+          while read -r old; do
             if [ -n "$old" ]; then gh release delete-asset hunter-state "$old" --yes; fi
-          done
+          done < "$old_listing"
+          rm -f "$old_listing"
       - name: Publish coverage and measured intervals
         if: always()
         run: |

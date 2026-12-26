@@ -23,18 +23,44 @@ def scan(company, client):
     result=fetcher.fetch(company)
     fetcher.date_lookups=0
     rows=[]
+    rejected={}
+    potential=0
+    confirmed=0
+    parse_errors=0
+    newly_detected=0
     for job in result.jobs:
-        job.metadata.update(origin=company.get('origin'),adapter=result.adapter)
-        if company.get('recommend_to_friend_pct') is not None:
-            job.metadata['known_recommendation']=company['recommend_to_friend_pct']
-        assessment=roles.evaluate(job)
-        if assessment:
-            if not publication_candidate(job,accept_employer_dates=True):
-                fetcher.lookup_date(job)
-            rows.append((job,assessment))
+        try:
+            job.metadata.update(origin=company.get('origin'),adapter=result.adapter)
+            if company.get('recommend_to_friend_pct') is not None:
+                job.metadata['known_recommendation']=company['recommend_to_friend_pct']
+            assessment=roles.evaluate(job)
+            if assessment:
+                for reason in roles.evaluate_with_reasons(job).get('reasons',[]) :
+                    rejected[reason]=rejected.get(reason,0)+1
+                potential += assessment['status']=='potential'
+                confirmed += assessment['status']=='confirmed'
+                if not publication_candidate(job,accept_employer_dates=True):
+                    fetcher.lookup_date(job)
+                rows.append((job,assessment))
+            else:
+                for reason in getattr(roles,'last_reasons',[]):
+                    rejected[reason]=rejected.get(reason,0)+1
+        except Exception as error:
+            parse_errors+=1
+            rejected['parse-error']=rejected.get('parse-error',0)+1
+            job.metadata['screen_error']=type(error).__name__
     summary=result.summary()
     summary['elapsed_with_screen_seconds']=(utcnow()-started).total_seconds()
     summary['matched_conditions']=len(rows)
+    summary['rejected_by_reason']=rejected
+    summary['potential']=potential
+    summary['confirmed']=confirmed
+    summary['parse_errors']=parse_errors
+    if parse_errors:
+        summary['complete']=False
+        summary.setdefault('messages',[]).append('Some vacancies could not be screened safely')
+        if summary['status']=='ok':
+            summary['status']='partial'
     return started,summary,rows
 
 
@@ -46,27 +72,71 @@ def source_targets(companies,store):
                    'source_key':company['id']+'#'+extra['id'],'source_channel':extra.get('channel','official')}
 
 
-def run(companies, store, *, force=False, workers=12, send=False, limit=None):
-    now=utcnow()
-    environment='cloud' if os.environ.get('GITHUB_ACTIONS')=='true' else 'local'
-    run_id=os.environ.get('GITHUB_RUN_ID')
-    if run_id:store.run_started(run_id,os.environ.get('GITHUB_EVENT_NAME','unknown'))
+def select_due_sources(companies, store, now=None, *, force=False, limit=None,
+                       environment='local', bootstrap_slots=10):
+    """Choose due sources fairly without mutating source or application state."""
+    now=now or utcnow()
+    never_attempted=[]
     due=[]
-    for company in source_targets(companies,store):
+    for company in source_targets(companies, store):
         if company.get('origin') and company['origin'] not in ORIGINS:
             continue
         source_id=company.get('source_key',company['id'])
         previous=store.last_status(source_id,environment)
         last=store.last_check(source_id,environment)
         cadence=company.get('cadence_minutes',60)
-        if previous and json.loads(previous['summary']).get('status') in {'blocked','rate_limited','robots_denied','robots_unavailable'}:
-            cadence=max(cadence,60)
-        if force or last is None or now-last >= timedelta(minutes=cadence):
-            # Prioritize the longest overdue checks while distributing first-run sources.
-            overdue=(now-last).total_seconds()-cadence*60 if last else 3600-company['rank']
-            due.append((overdue,company))
-    due.sort(key=lambda item:(-item[0],item[1]['rank']))
-    due=[company for _,company in due[:limit]]
+        if previous:
+            try:
+                old_status=json.loads(previous['summary']).get('status')
+            except (TypeError,ValueError,json.JSONDecodeError):
+                old_status=None
+            if old_status in {'blocked','rate_limited','robots_denied','robots_unavailable'}:
+                cadence=max(cadence,60)
+        state=store.source_state(source_id,environment) if hasattr(store,'source_state') else None
+        first_due=parse_due=getattr(state,'get',lambda _:_)( 'first_due_at') if state else None
+        if hasattr(store,'source_state') and not force:
+            store.ensure_source_state(source_id,environment,now)
+        if force:
+            eligible=True
+        elif last is None:
+            eligible=True
+        else:
+            eligible=now-last >= timedelta(minutes=cadence)
+        if eligible:
+            if last is None:
+                never_attempted.append(company)
+            else:
+                overdue=(now-last).total_seconds()-cadence*60
+                due.append((overdue,company['rank'],source_id,company))
+    never_attempted.sort(key=lambda c:(c['rank'],c.get('source_key',c['id']),c['name']))
+    due.sort(key=lambda item:(-item[0],item[1],item[2]))
+    selected=never_attempted[:bootstrap_slots] if not force else never_attempted
+    selected_ids={c.get('source_key',c['id']) for c in selected}
+    for _,_,source_id,company in due:
+        if len(selected) >= (limit or 10**9):
+            break
+        if source_id not in selected_ids:
+            selected.append(company)
+    # The bounded bootstrap reservation is only for a real bootstrap. Once the
+    # bootstrap has consumed its slots, overdue sources fill any spare slots.
+    if len(never_attempted)>len(selected) or len(selected)==0:
+        for company in never_attempted:
+            if len(selected) >= (limit or 10**9):
+                break
+            source_id=company.get('source_key',company['id'])
+            if source_id not in selected_ids:
+                selected.append(company)
+    if limit is not None:
+        selected=selected[:limit]
+    return selected
+
+
+def run(companies, store, *, force=False, workers=12, send=False, limit=None):
+    now=utcnow()
+    environment='cloud' if os.environ.get('GITHUB_ACTIONS')=='true' else 'local'
+    run_id=os.environ.get('GITHUB_RUN_ID')
+    if run_id:store.run_started(run_id,os.environ.get('GITHUB_EVENT_NAME','unknown'))
+    due=select_due_sources(companies,store,now,force=force,limit=limit,environment=environment)
     client=HttpClient(timeout=8,retries=0,max_bytes=12_000_000)
     if send:
         deliver(store)
@@ -121,11 +191,15 @@ def main():
             if store.imported(digest):continue
             try:
                 post=json.loads(content)
+                if not isinstance(post,dict):
+                    store.record_import(digest,'invalid')
+                    print(f'Announcement {path.name}: invalid JSON shape',flush=True)
+                    continue
                 company=employers.get(post.get('company_id'))
                 identity=ingest(store,company,post) if company else None
                 store.record_import(digest,'accepted' if identity else 'rejected')
                 if identity and args.send:deliver(store)
-            except (ValueError,TypeError,KeyError) as error:
+            except (ValueError,TypeError,KeyError,AttributeError) as error:
                 store.record_import(digest,'invalid')
                 print(f'Announcement {path.name}: {type(error).__name__}',flush=True)
     if args.inbox_only:
@@ -133,6 +207,8 @@ def main():
         return
     if args.ingest:
         post=json.loads(args.ingest.read_text(encoding='utf-8-sig'))
+        if not isinstance(post,dict):
+            parser.error('Announcement JSON must be an object')
         company=next((x for x in companies if x['id']==post.get('company_id')),None)
         if company is None:
             parser.error('Announcement employer is outside the watchlist')

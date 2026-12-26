@@ -186,7 +186,12 @@ def publication_candidate(job, accept_employer_dates=False):
     candidates = [e for e in entries if e['kind'] in allowed and parse_date(e['value'])]
     if not candidates:
         return None
-    return (max if accept_employer_dates else min)(candidates, key=lambda e:parse_date(e['value']))
+    originals=[e for e in candidates if e['kind']=='original_posted']
+    if originals:
+        # Original evidence is stronger than republication/update evidence for
+        # the same requisition and should remain the freshness anchor.
+        return min(originals,key=lambda e:parse_date(e['value']))
+    return min(candidates,key=lambda e:parse_date(e['value']))
 
 
 def report_date(job, freshness=None):

@@ -5,7 +5,7 @@ from .data_roles import DataRoles
 from .htmlutil import norm
 from .models import Job, parse_date, canonical_url
 
-HIRING = re.compile(r"\b(?:hiring|join our team|open role|open position|job opening|looking to hire|we are looking for|we're looking for|recruiting for|estamos a contratar|procuramos|vaga|vagas|referral|refer candidates)\b")
+HIRING = re.compile(r"\b(?:hiring|join our team|open role|open position|job opening|looking to hire|we are looking for|we're looking for|recruiting for|estamos a contratar|estamos a recrutar|procuramos|vaga|vagas|referral|refer candidates)\b")
 SEEKING = re.compile(r"\b(?:open to work|looking for (?:a |my next )?(?:job|opportunity)|seeking (?:a )?(?:job|opportunity))\b")
 
 
@@ -20,6 +20,28 @@ def profile_key(url):
 
 
 def ingest(store,company,post):
+    if not isinstance(post,dict):
+        return None
+    if not isinstance(post.get('role'),str) or not post['role'].strip():
+        return None
+    if post.get('application_links') is not None:
+        if not isinstance(post['application_links'],list):
+            return None
+        for link in post['application_links']:
+            if not isinstance(link,str) or urlsplit(link).scheme!='https' or not urlsplit(link).hostname:
+                return None
+    if post.get('publication_verified') is not True:
+        post=dict(post)
+        post['published_at']=None
+        post['publication_evidence']=None
+    published_at=post.get('published_at')
+    publication_evidence=post.get('publication_evidence')
+    published=parse_date(published_at) if published_at is not None else None
+    timezone_evidence=bool(published_at and re.search(r'(?:Z|[+-]\d{2}:?\d{2})$',str(published_at).strip()))
+    if not timezone_evidence or not isinstance(publication_evidence,str) or not publication_evidence.strip():
+        published=None
+    if published is not None and post.get('publication_verified') is not True:
+        published=None
     roles=DataRoles()
     kind=post.get('kind','social')
     author=post.get('author')
@@ -47,10 +69,10 @@ def ingest(store,company,post):
         return None
     if not roles.family(post['role']):
         return None
-    published=post.get('published_at') if post.get('publication_verified') and parse_date(post.get('published_at')) else None
+    published=published if post.get('publication_verified') is True else None
     job=Job(company['id'],company['name'],post['role'],url,description=post.get('text',''),location=post.get('location',''),
-            workplace=post.get('workplace','unknown'),posted_at=published,date_kind='published' if published else 'unknown',
-            date_evidence=post.get('publication_evidence','Verified publication timestamp') if published else '',metadata={
+            workplace=post.get('workplace','unknown'),posted_at=published.isoformat() if published else None,date_kind='published' if published else 'unknown',
+            date_evidence=publication_evidence if published else '',metadata={
                 'origin':company.get('origin'),'application_links':post.get('application_links',[]),'requisition_id':post.get('requisition_id'),
                 'employment_type':post.get('employment_type'),'known_recommendation':company.get('recommend_to_friend_pct')})
     assessment=roles.evaluate(job)

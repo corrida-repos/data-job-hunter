@@ -78,58 +78,74 @@ def experience_requirement(description):
 
 
 class DataRoles:
+    def _reject(self, code):
+        self.last_reasons=[code]
+        return None
+
+    def evaluate_with_reasons(self, job):
+        assessment=self.evaluate(job)
+        return {'assessment':assessment,'reasons':getattr(self,'last_reasons',[])}
+
     def family(self,title):
         title=norm(title)
         return not EXCLUDED_TITLE.search(title) and bool(ROLE.search(title) or GENERIC.search(title))
 
     def evaluate(self,job):
+        self.last_reasons=[]
         title,text,loc=map(norm,(job.title,job.description,job.location))
         questions=job.metadata.get('application_questions',[])
         required_questions='\n'.join(q.get('label','')+' '+(q.get('description') or '') for q in questions if q.get('required'))
         text += ' '+norm(required_questions)
         origin=job.metadata.get('origin')
-        if origin and origin not in ORIGINS or not self.family(title):
-            return None
+        if origin and origin not in ORIGINS:
+            return self._reject('out-of-origin')
+        if not self.family(title):
+            return self._reject('role-not-family')
         if job.metadata.get('known_recommendation') is not None and job.metadata['known_recommendation']<=40:
-            return None
+            return self._reject('recommendation-low')
         needs_scope=not ROLE.search(title) or bool(re.search(r'analytics engineer|solutions? architect|cloud architect|aws architect',title))
         substantive=bool(DELIVERY.search(text))
         if needs_scope and not substantive and (job.detail_ok or GENERIC.search(title)):
-            return None
+            return self._reject('role-scope')
         if re.search(r'\b(?:main focus|primary responsibility)\b.{0,50}(?:dashboards|reporting)',text):
-            return None
+            return self._reject('role-scope')
         employment=norm(str(job.metadata.get('employment_type') or ''))
-        if re.search(r'(?:not remote|no remote work|cannot work remotely|requires? relocation|must relocate|fixed.term(?: contract| role| employment)|temporary project|independent contractor|contrato de prestacao de servicos|contrato a termo certo|freelance only|b2b only)',text) or re.search(r'\bcontract\b|contractor|freelance|temporary|fixed.term|part.?time|internship|^intern$',employment):
-            return None
+        employment_excluded=re.search(r'\b(?:contractor|freelance|temporary|fixed.term|part.?time|internship)\b|^intern$',employment)
+        if re.search(r'(?:not remote|no remote work|cannot work remotely|requires? relocation|must relocate|fixed.term(?: contract| role| employment)|temporary project|independent contractor|contrato de prestacao de servicos|contrato a termo certo|freelance only|b2b only)',text) or employment_excluded:
+            return self._reject('employment-exclusion')
         if re.search(r'\b(?:on.?site only|fully on.?site|part.time only|part.time position|part.time employment|tempo parcial)\b',text+' '+loc) or norm(job.workplace) in ('onsite','on-site'):
-            return None
+            return self._reject('workplace-exclusion')
         expiry=parse_date(job.valid_through)
         if expiry and expiry<=utcnow():
-            return None
+            return self._reject('expired')
         countries={norm(c) for c in job.countries if c}
         eligible_codes={'pt','prt','portugal'}
         portugal=bool(countries&eligible_codes or loc in eligible_codes or re.search(PT,loc) or re.search(r'remote (?:from|within|in) portugal|based in portugal|resid\w* in portugal',text))
         broad={'eu','eea','europe','european union','european economic area','worldwide','global','emea'}
         if countries and not countries & (eligible_codes|broad) or not portugal and foreign_posting_location(loc):
-            return None
+            return self._reject('portugal-location-exclusion')
         allowed=['Portugal',*filter(None,os.environ.get('HUNTER_ALLOWED_RESIDENCE','').split(','))]
         if incompatible_residence(job.description+'\n'+required_questions,allowed) or re.search(r'excluding portugal|except portugal|cannot hire in portugal|not eligible.*portugal',text):
-            return None
+            return self._reject('residence-exclusion')
         for q in questions:
             if q.get('required') and re.search(r'\b(?:do you (?:live|reside)|are you (?:based|located|resident|living)) (?:in|near|local to) (?:lisbon|lisboa)\b',norm(q.get('label',''))) and not any(norm(place) in {'lisbon','lisboa'} for place in allowed):
-                return None
+                return self._reject('residence-exclusion')
         minimum=experience_requirement(job.description+'\n'+required_questions)
         if minimum is not None and minimum>4:
-            return None
+            return self._reject('experience-over-maximum')
         if re.search(r'(?:(?:fluent|proficient|native|fluency|proficiency) (?:in )?(?:german|french|dutch)|(?:german|french|dutch) (?:language )?(?:is )?(?:mandatory|required)|(?:alemao|frances|neerlandes) (?:obrigatorio|obrigatoria))',text):
-            return None
-        if re.search(r'(?:office|on.site).{0,30}(?:every week|weekly|[1-5] days? (?:a|per) week)|(?:[1-5] days? (?:a|per) week).{0,30}(?:office|on.site)|(?:mandatory|required) on.call rotation|participat\w* in (?:an? )?on.call rotation',text) and not re.search(r'no (?:mandatory |required )?office attendance|no on.call rotation',text):
-            return None
-        if re.search(r'\b(?:[5-9]|[1-9]\d) weeks (?:of )?(?:business )?travel per year|\b(?:[2-9]\d|1[0-9])% travel required',text):
-            return None
+            return self._reject('language-exclusion')
+        office_clause=bool(re.search(r'(?:office|on.site).{0,30}(?:every week|weekly|[1-5] days? (?:a|per) week)|(?:[1-5] days? (?:a|per) week).{0,30}(?:office|on.site)',text))
+        office_negated=bool(re.search(r'no (?:mandatory |required )?office (?:attendance|visits?|days?)',text))
+        oncall_clause=bool(re.search(r'(?:mandatory|required) on.call rotation|participat\w* in (?:an? )?on.call rotation',text))
+        oncall_negated=bool(re.search(r'no (?:routine |mandatory |required )?on.call(?: rotation)?|on.call (?:is )?not required',text))
+        if (office_clause and not office_negated) or (oncall_clause and not oncall_negated):
+            return self._reject('attendance-or-oncall-exclusion')
+        if re.search(r'\b(?:[5-9]|[1-9]\d) weeks (?:of )?(?:business )?travel per year|\b(?:[1-9]\d?|100)% travel required',text):
+            return self._reject('travel-exclusion')
         salary=local_salary(job)
         if salary and salary[1]<55000:
-            return None
+            return self._reject('salary-below-base')
         remote=bool(norm(job.workplace)=='remote' or re.search(r'\b(?:fully remote|remote)\b',loc) or re.search(r'fully remote|remote (?:from|within|in) portugal',text))
         permanent=bool(re.search(r'permanent\s*[-–]?\s*(?:employment|contract|role|position|full.time)|indefinite (?:employment|contract)|contrato sem termo|contrato indeterminado',text) or 'permanent' in employment or 'indefinite' in employment)
         full_time=bool(re.search(r'full.?time|tempo inteiro',text+' '+employment))

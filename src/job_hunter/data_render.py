@@ -19,7 +19,7 @@ def rendered_listing(url, client):
         candidate = Path(os.environ.get('ProgramFiles', 'C:/Program Files')) / 'Google/Chrome/Application/chrome.exe'
         if candidate.exists(): executable = str(candidate)
     if not executable:
-        raise RuntimeError('Chrome unavailable')
+        raise FetchError('Rendered source unavailable: Chrome executable not installed', 'browser_unavailable')
     # Load script dependencies referenced by the official listing. Do not let
     # page JavaScript turn the renderer into a general-purpose network client.
     doc = document(client.text(url))
