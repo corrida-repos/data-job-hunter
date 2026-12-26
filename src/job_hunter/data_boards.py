@@ -616,6 +616,41 @@ class DataFetcher(Fetcher):
         start = self.s.get('listing_url', self.c['careers_url'])
         self.career_site(rendered_listing(start, self.http))
 
+    def dellent_jobs(self):
+        endpoint = self.s['jobs_url']
+        inventory = require_list(self.read(endpoint, as_json=True), 'careers')
+        seen = set()
+        for row in inventory:
+            if row['status'] != 'Open & Visible':
+                continue
+            identity = str(row['id'])
+            title = row['title'].strip()
+            slug = row['slug']
+            if (not identity.isdecimal() or not title
+                    or not re.fullmatch(identity + r'/[a-z0-9-]+', slug)):
+                self.partial('Some Dellent vacancies have an invalid listing identity')
+                continue
+            if identity in seen:
+                self.partial('Dellent returned duplicate vacancy identities')
+                continue
+            seen.add(identity)
+            self.r.discovered += 1
+            if not self.wanted(title):
+                continue
+            locations = '; '.join(item['title'] for item in require_list(row, 'locations'))
+            types = {item['name'] for item in require_list(row, 'types')}
+            workplace = ('remote' if types == {'Remote'} else
+                         'onsite' if types == {'Onsite job'} else 'unknown')
+            description = plain(row.get('description') or '')
+            if len(description) < 60:
+                self.partial('Some Dellent vacancy descriptions could not be extracted')
+                continue
+            url = urljoin(endpoint, '/projetos/' + slug)
+            # The board displays an unlabeled date. Require separate publication evidence.
+            job = self.new(title, url, identity, location=locations, workplace=workplace,
+                           description=description, detail_ok=True)
+            self.r.jobs.append(job)
+
     def sap_jobs(self):
         endpoint = self.s['sitemap_url']
         body = self.read(endpoint)

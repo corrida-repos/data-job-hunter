@@ -240,3 +240,34 @@ class CareerSite(unittest.TestCase):
         self.assertEqual(result.source_urls, [listing, old, sitemap, new])
         self.assertEqual([(job.url, job.detail_ok) for job in result.jobs],
                          [(old, False), (new, True)])
+
+    def test_dellent_filters_visibility_and_requires_publication_evidence(self):
+        endpoint = 'https://dellentconsulting.com/api/database'
+        visible = {
+            'status': 'Open & Visible', 'id': 42, 'slug': '42/data-engineer',
+            'title': 'Data Engineer', 'date': '2026-12-26',
+            'locations': [{'title': 'Lisboa'}], 'types': [{'name': 'Remote'}],
+            'description': '<p>Build and maintain data pipelines across the company and monitor data quality.</p>',
+        }
+        client = Mock()
+        client.json.return_value = {'careers': [
+            visible, {**visible, 'id': 43, 'slug': '43/data-engineer', 'status': 'Open'},
+        ]}
+        company = {'id': 'dellent', 'name': 'Dellent', 'careers_url': endpoint,
+                   'source': {'adapter': 'dellent_jobs', 'jobs_url': endpoint}}
+
+        result = DataFetcher(client, DataRoles()).fetch(company)
+
+        self.assertTrue(result.complete)
+        self.assertEqual(result.discovered, 1)
+        self.assertEqual(len(result.jobs), 1)
+        job = result.jobs[0]
+        self.assertEqual(job.url, 'https://dellentconsulting.com/projetos/42/data-engineer')
+        self.assertEqual(job.workplace, 'remote')
+        self.assertEqual(job.location, 'Lisboa')
+        self.assertIsNone(publication_candidate(job, accept_employer_dates=True))
+
+        client.json.return_value['careers'].append({**visible, 'slug': '999/other'})
+        result = DataFetcher(client, DataRoles()).fetch(company)
+        self.assertFalse(result.complete)
+        self.assertEqual(result.discovered, 1)
