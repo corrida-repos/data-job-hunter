@@ -32,16 +32,26 @@ def report(companies,store):
         for key,adapter,target in configured:
             history=checks.get(key,[])
             latest=history[-1] if history else store.last_status(key)
-            cloud_history=[row for row in history if json.loads(row['summary']).get('environment')=='cloud']
-            times=[parse_date(row['finished_at']) for row in cloud_history]
-            gaps=[round_minutes((b-a).total_seconds()) for a,b in zip(times,times[1:])]
-            outcomes=[json.loads(row['summary']) for row in history]
-            successful=sum(x.get('complete',False) and x.get('status')=='ok'
-                           for x in [json.loads(row['summary']) for row in cloud_history])
+            cloud_attempts=[]
+            cloud_successes=[]
+            for row in history:
+                summary=json.loads(row['summary'])
+                if summary.get('environment')!='cloud':
+                    continue
+                finished=parse_date(row['finished_at'])
+                cloud_attempts.append(finished)
+                if summary.get('complete') and summary.get('status')=='ok':
+                    cloud_successes.append(finished)
+            gaps=[round_minutes((b-a).total_seconds()) for a,b in zip(cloud_attempts,cloud_attempts[1:])]
+            success_gaps=[(b-a).total_seconds() for a,b in zip(cloud_successes,cloud_successes[1:])]
             current=json.loads(latest['summary']) if latest else {}
             sources.append({'source_id':key,'adapter':adapter,'target_minutes':target,'last_check':latest['finished_at'] if latest else None,
                             'status':current.get('status','not_checked'),'complete':bool(current.get('complete')),'checks_last_7_days':len(history),
-                            'successful_checks_last_7_days':successful,'cloud_checks_last_7_days':len(cloud_history),'median_interval_minutes':median(gaps) if gaps else None,'max_interval_minutes':max(gaps) if gaps else None,
+                            'successful_checks_last_7_days':len(cloud_successes),'cloud_checks_last_7_days':len(cloud_attempts),'median_interval_minutes':median(gaps) if gaps else None,'max_interval_minutes':max(gaps) if gaps else None,
+                            'last_cloud_success':cloud_successes[-1].isoformat() if cloud_successes else None,
+                            'max_success_interval_minutes':round_minutes(max(success_gaps)) if success_gaps else None,
+                            'success_intervals':len(success_gaps),
+                            'success_intervals_within_hour':sum(gap<=3600 for gap in success_gaps),
                             'last_source_seconds':current.get('elapsed_seconds'),'last_inventory':current.get('discovered'),
                             'gaps':current.get('messages',[])[:3]})
         successful=any(s['successful_checks_last_7_days']>=2 for s in sources)
@@ -53,6 +63,16 @@ def report(companies,store):
                          'people_count':len(c.get('people',[])),'verified_people':sum(p.get('affiliation')=='verified' for p in c.get('people',[])),
                          'follow_up':c.get('coverage_next_action'),'fit_review_due':c.get('fit_review_due')})
     counts=Counter(c['coverage'] for c in coverage)
+    priority=[c['sources'][0] for c in coverage if c['rank']<=40]
+    hour_ago=(now-timedelta(hours=1)).isoformat()
+    priority_cadence={
+        'sources':len(priority),
+        'attempted_in_window':sum(s['cloud_checks_last_7_days']>0 for s in priority),
+        'completed_in_window':sum(s['successful_checks_last_7_days']>0 for s in priority),
+        'completed_in_last_hour':sum((s['last_cloud_success'] or '')>=hour_ago for s in priority),
+        'success_intervals':sum(s['success_intervals'] for s in priority),
+        'success_intervals_within_hour':sum(s['success_intervals_within_hour'] for s in priority),
+    }
     # Publication-to-detection and detection-to-delivery use separate timestamps.
     detections=[]
     deliveries=[]
@@ -67,23 +87,30 @@ def report(companies,store):
     runs=[dict(row) for row in store.db.execute('SELECT * FROM runner_runs ORDER BY started_at DESC LIMIT 100')]
     scheduled=[parse_date(row['started_at']) for row in reversed(runs) if row['event']=='schedule']
     scheduler_gaps=[round_minutes((b-a).total_seconds()) for a,b in zip(scheduled,scheduled[1:])]
-    return {'runner':{'recent_runs':len(runs),'scheduled_runs':len(scheduled),'median_scheduled_interval_minutes':median(scheduler_gaps) if scheduler_gaps else None,'max_scheduled_interval_minutes':max(scheduler_gaps) if scheduler_gaps else None},'as_of':now.isoformat(),'pool_size':len(companies),'coverage_counts':{k:counts[k] for k in (STATUS_COVERED,STATUS_UNTRACKED,STATUS_NONE)},
+    return {'priority_cadence':priority_cadence,'runner':{'recent_runs':len(runs),'scheduled_runs':len(scheduled),'median_scheduled_interval_minutes':median(scheduler_gaps) if scheduler_gaps else None,'max_scheduled_interval_minutes':max(scheduler_gaps) if scheduler_gaps else None},'as_of':now.isoformat(),'pool_size':len(companies),'coverage_counts':{k:counts[k] for k in (STATUS_COVERED,STATUS_UNTRACKED,STATUS_NONE)},
             'unfilled_slots':max(0,200-len(companies)),'publication_to_detection_seconds':{'samples':len(detections),'median':median(detections) if detections else None},
             'detection_to_delivery_seconds':{'samples':len(deliveries),'median':median(deliveries) if deliveries else None},'employers':coverage}
 
 
 def markdown(result):
+    priority=result['priority_cadence']
     lines=['# Data Job Hunter coverage','',f'Updated {result["as_of"]}. Recent measurements cover seven days.','',
            f'Active pool **{result["pool_size"]} / 200**. Unfilled slots: {result["unfilled_slots"]}.','',
            *[f'- {key}: {value}' for key,value in result['coverage_counts'].items()],'',
            'Covered means at least two successful recent checks of one configured source. LinkedIn personal timelines are a distinct unresolved automated channel.','',
-           '## Cloud scheduler','',f'Observed runs: {result["runner"]["recent_runs"]}; scheduled runs: {result["runner"]["scheduled_runs"]}; median scheduled interval: {result["runner"]["median_scheduled_interval_minutes"] or "unmeasured"} minutes.','', 'Source interval columns measure cloud checks only.','', '## Delivery metrics','',
+           '## Cloud scheduler','',f'Observed runs: {result["runner"]["recent_runs"]}; scheduled runs: {result["runner"]["scheduled_runs"]}; median scheduled interval: {result["runner"]["median_scheduled_interval_minutes"] or "unmeasured"} minutes.','', 'Intervals use cloud completions from the last seven days. Complete scans require an OK result and a complete inventory.','',
+           f'Priority primary sources (ranks 1–40): {priority["attempted_in_window"]}/{priority["sources"]} attempted in seven days, '
+           f'{priority["completed_in_window"]}/{priority["sources"]} completed in seven days, '
+           f'{priority["completed_in_last_hour"]}/{priority["sources"]} completed in the last hour. '
+           f'{priority["success_intervals_within_hour"]}/{priority["success_intervals"]} observed gaps between complete scans were at most 60 minutes.','',
+           '## Delivery metrics','',
            *[f'- {key.replace("_"," ")}: {value["median"] if value["median"] is not None else "unmeasured"} seconds ({value["samples"]} samples)' for key,value in result.items() if key.endswith('_seconds')],'',
-           '## Employer sources','','| Rank | Employer | Coverage | Source | Status | Target (min) | Actual median/max (min) | Last check UTC |','|---:|---|---|---|---|---:|---|---|']
+           '## Employer sources','','| Rank | Employer | Coverage | Source | Status | Target (min) | Attempt median/max (min) | Complete max gap (min) | Last complete cloud scan UTC | Last check UTC |','|---:|---|---|---|---|---:|---|---|---|---|']
     for row in result['employers']:
         for source in row['sources']:
             actual='/'.join(str(source[key]) if source[key] is not None else '—' for key in ('median_interval_minutes','max_interval_minutes'))
-            lines.append(f'| {row["rank"]} | {row["company"]} | {row["coverage"]} | {source["adapter"]} | {source["status"]} | {source["target_minutes"]} | {actual} | {source["last_check"] or "—"} |')
+            maximum=source['max_success_interval_minutes']
+            lines.append(f'| {row["rank"]} | {row["company"]} | {row["coverage"]} | {source["adapter"]} | {source["status"]} | {source["target_minutes"]} | {actual} | {maximum if maximum is not None else "—"} | {source["last_cloud_success"] or "—"} | {source["last_check"] or "—"} |')
     lines.extend(['','## Coverage backlog',''])
     for row in result['employers']:
         if row['coverage']!=STATUS_COVERED or any(s['status']!='ok' for s in row['sources']):
