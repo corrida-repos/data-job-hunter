@@ -47,6 +47,10 @@ class Store:
                 failed INTEGER NOT NULL DEFAULT 0,
                 deferred INTEGER NOT NULL DEFAULT 0,
                 PRIMARY KEY(source_id,environment));
+            CREATE TABLE IF NOT EXISTS host_cooldowns (
+                host TEXT NOT NULL, environment TEXT NOT NULL,
+                next_safe_at_utc REAL NOT NULL,
+                PRIMARY KEY(host,environment));
         ''')
         # Add additive columns for deployments with older schemas.
         for statement in (
@@ -64,6 +68,35 @@ class Store:
                 self.db.execute(statement)
             except sqlite3.OperationalError:
                 pass
+
+    def load_host_cooldowns(self, environment, *, now=None):
+        now=(now or utcnow()).timestamp()
+        with self.db:
+            self.db.execute(
+                'DELETE FROM host_cooldowns WHERE next_safe_at_utc<=?', (now,))
+            rows=self.db.execute(
+                'SELECT host,next_safe_at_utc FROM host_cooldowns '
+                'WHERE environment=? AND next_safe_at_utc>? ',
+                (environment,now)).fetchall()
+        return {row['host']:row['next_safe_at_utc'] for row in rows}
+
+    def save_host_cooldowns(self, environment, cooldowns, *, now=None):
+        now=(now or utcnow()).timestamp()
+        with self.db:
+            for host, deadline in cooldowns.items():
+                if not isinstance(host,str) or not host:
+                    raise ValueError('Cooldown host must be a non-empty string')
+                deadline=float(deadline)
+                if deadline<=now:
+                    continue
+                self.db.execute(
+                    'INSERT INTO host_cooldowns(host,environment,next_safe_at_utc) '
+                    'VALUES(?,?,?) ON CONFLICT(host,environment) DO UPDATE SET '
+                    'next_safe_at_utc=MAX(host_cooldowns.next_safe_at_utc,'
+                    'excluded.next_safe_at_utc)',
+                    (host,environment,deadline))
+            self.db.execute(
+                'DELETE FROM host_cooldowns WHERE next_safe_at_utc<=?', (now,))
 
     def observe(self, job, assessment, *, kind='official', author=None):
         now = utcnow()

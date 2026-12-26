@@ -45,11 +45,42 @@ class HttpClient:
         with self._guard:
             return self._locks.setdefault(host, threading.RLock())
 
+    @staticmethod
+    def host_group(url):
+        parts = urlsplit(url)
+        return "myworkdayjobs.com" if (parts.hostname or "").endswith(
+            ".myworkdayjobs.com") else parts.netloc
+
+    def restore_host_cooldowns(self, deadlines):
+        wall_now = time.time()
+        monotonic_now = time.monotonic()
+        for host, deadline in deadlines.items():
+            remaining = float(deadline) - wall_now
+            if remaining <= 0:
+                continue
+            with self._lock(host):
+                self._next_safe[host] = max(
+                    self._next_safe.get(host, 0), monotonic_now + remaining)
+
+    def active_host_cooldowns(self):
+        with self._guard:
+            hosts = list(self._next_safe)
+        active = {}
+        for host in hosts:
+            with self._lock(host):
+                monotonic_now = time.monotonic()
+                deadline = self._next_safe.get(host, 0)
+                if deadline <= monotonic_now:
+                    self._next_safe.pop(host, None)
+                    continue
+                active[host] = time.time() + deadline - monotonic_now
+        return active
+
     def _request(self, url, payload=None, headers=None, form=None):
         parts = urlsplit(url)
         if parts.scheme not in {"https", "http"} or not parts.hostname:
             raise FetchError("Unsupported URL: " + url, "invalid_url")
-        host = "myworkdayjobs.com" if parts.hostname.endswith(".myworkdayjobs.com") else parts.netloc
+        host = self.host_group(url)
         if payload is not None and form is not None: raise ValueError("Use one request encoding")
         raw = urlencode(form, doseq=True).encode() if form is not None else json.dumps(payload).encode() if payload is not None else None
         hd = {"User-Agent": USER_AGENT, "Accept": "application/json, text/html;q=0.9, */*;q=0.5", "Accept-Encoding": "gzip"}

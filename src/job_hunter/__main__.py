@@ -143,26 +143,30 @@ def run(companies, store, *, force=False, workers=12, send=False, limit=None):
     if run_id:store.run_started(run_id,os.environ.get('GITHUB_EVENT_NAME','unknown'))
     due=select_due_sources(companies,store,now,force=force,limit=limit,environment=environment)
     client=HttpClient(timeout=8,retries=0,max_bytes=12_000_000)
-    if send:
-        deliver(store)
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures={pool.submit(scan,c,client):(c,utcnow()) for c in due}
-        for future in as_completed(futures):
-            company,started=futures[future]
-            source_id=company.get('source_key',company['id'])
-            try:
-                started,summary,rows=future.result()
-                for job,assessment in rows:
-                    store.observe(job,assessment,kind=company.get('source_channel','official'))
-                    if send:
-                        deliver(store)
-            except Exception as error:
-                summary={'status':'error','complete':False,'messages':[f'{type(error).__name__}: {error}']}
-            summary['environment']=environment
-            store.checked(source_id,started,summary)
-            print(json.dumps({'company':company['name'],'source_id':source_id,**summary}),flush=True)
-    store.prune_checks()
-    if run_id:store.run_finished(run_id,len(due))
+    client.restore_host_cooldowns(store.load_host_cooldowns(environment))
+    try:
+        if send:
+            deliver(store)
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures={pool.submit(scan,c,client):(c,utcnow()) for c in due}
+            for future in as_completed(futures):
+                company,started=futures[future]
+                source_id=company.get('source_key',company['id'])
+                try:
+                    started,summary,rows=future.result()
+                    for job,assessment in rows:
+                        store.observe(job,assessment,kind=company.get('source_channel','official'))
+                        if send:
+                            deliver(store)
+                except Exception as error:
+                    summary={'status':'error','complete':False,'messages':[f'{type(error).__name__}: {error}']}
+                summary['environment']=environment
+                store.checked(source_id,started,summary)
+                print(json.dumps({'company':company['name'],'source_id':source_id,**summary}),flush=True)
+        store.prune_checks()
+        if run_id:store.run_finished(run_id,len(due))
+    finally:
+        store.save_host_cooldowns(environment,client.active_host_cooldowns())
 
 
 def main():
