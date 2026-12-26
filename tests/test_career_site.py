@@ -211,3 +211,32 @@ class CareerSite(unittest.TestCase):
         self.assertIn('data pipelines', job.description)
         self.assertNotIn('Newsletter', job.description)
         self.assertIsNone(job.posted_at)
+
+    def test_sitemap_fallback_runs_when_retained_listings_have_no_details(self):
+        listing = 'https://careers.example.com/jobs'
+        old = listing + '/data-engineer-old'
+        new = listing + '/data-engineer-new'
+        sitemap = 'https://careers.example.com/sitemap.xml'
+        pages = {
+            listing: f'<a href="{old}">Data Engineer</a>',
+            old: '<html>Unavailable</html>',
+            sitemap: f'<urlset><url><loc>{old}/</loc></url><url><loc>{new}</loc></url></urlset>',
+            new: '''
+                <script type="application/ld+json">
+                {"@type":"JobPosting","title":"Data Engineer New",
+                 "description":"Build and maintain data pipelines across the company."}
+                </script>
+            ''',
+        }
+        client = Mock()
+        client.text.side_effect = lambda url, **kwargs: pages[url]
+        source = {'id': 'fixture', 'name': 'Fixture', 'careers_url': listing,
+                  'source': {'adapter': 'career_site'}}
+
+        result = DataFetcher(client, DataRoles()).fetch(source)
+
+        self.assertEqual(result.status, 'partial')
+        self.assertEqual(result.discovered, 2)
+        self.assertEqual(result.source_urls, [listing, old, sitemap, new])
+        self.assertEqual([(job.url, job.detail_ok) for job in result.jobs],
+                         [(old, False), (new, True)])

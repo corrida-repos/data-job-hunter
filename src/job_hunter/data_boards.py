@@ -721,7 +721,7 @@ class DataFetcher(Fetcher):
                             self.r.jobs.append(job)
         # A crawl of HTML cannot in general prove pagination is exhausted.
         self.partial('HTML discovery; full vacancy inventory unverified')
-        if not self.r.jobs and self.details < self.max_details:
+        if not any(job.detail_ok for job in self.r.jobs) and self.details < self.max_details:
             self.sitemap_candidates(start, seen)
 
     def sitemap_candidates(self, start, seen):
@@ -751,10 +751,10 @@ class DataFetcher(Fetcher):
                 if index:
                     if re.search(r'job|career|vacanc|position', loc, re.I):
                         pending.append(loc)
-                elif re.search(r'job|career|vacanc|position|recruit|projetos', loc, re.I) and loc not in seen and self.wanted(slug) and self.details < self.max_details:
-                    seen.add(loc)
+                elif re.search(r'job|career|vacanc|position|recruit|projetos', loc, re.I) and canonical_url(loc) not in seen and self.wanted(slug) and self.details < self.max_details:
+                    seen.add(canonical_url(loc))
                     self.r.discovered += 1
                     title = slug.strip('/').rsplit('/', 1)[-1]
-                    job = self.detail(self.new(title, loc))
+                    job = self.detail(self.new(title, loc), url=loc)
                     if job.detail_ok and self.wanted(job.title):
                         self.r.jobs.append(job)
