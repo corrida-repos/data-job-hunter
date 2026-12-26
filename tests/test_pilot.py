@@ -184,6 +184,24 @@ class Pilot(unittest.TestCase):
         selected=select_due_sources(companies,self.store,now,environment='cloud')
         self.assertEqual(len(selected),40)
 
+    def test_cloud_hourly_cadence_uses_successful_scan_start(self):
+        started=datetime(2026,1,1,tzinfo=timezone.utc)
+        finished=started+timedelta(seconds=75)
+        companies=[
+            dict(self.company,id=key,rank=rank,cadence_minutes=60,source={'adapter':'pilot'})
+            for rank,key in enumerate(('ok','partial','rate_limited'),1)
+        ]
+        for company in companies:
+            status=company['id']
+            with patch('job_hunter.store.utcnow',return_value=finished):
+                self.store.checked(status,started,{'status':status,'complete':status=='ok',
+                                                   'environment':'cloud'})
+        now=started+timedelta(minutes=50)
+        self.assertEqual(select_due_sources(companies,self.store,now,environment='cloud'),
+                         [companies[0]])
+        self.assertEqual(select_due_sources(companies,self.store,now-timedelta(seconds=1),
+                                            environment='cloud'),[])
+
     def test_snapshot_requires_application_tables(self):
         with TemporaryDirectory() as directory:
             db_path=Path(directory)/'empty.sqlite3'

@@ -9,7 +9,7 @@ from pathlib import Path
 from .data_boards import DataFetcher
 from .data_roles import DataRoles, ORIGINS
 from .http import HttpClient
-from .models import utcnow
+from .models import parse_date, utcnow
 from .notify import deliver, send_test
 from .posting_dates import publication_candidate
 from .store import Store
@@ -83,18 +83,23 @@ def select_due_sources(companies, store, now=None, *, force=False, limit=None,
             continue
         source_id=company.get('source_key',company['id'])
         previous=store.last_status(source_id,environment)
-        last=store.last_check(source_id,environment)
+        last=parse_date(previous['finished_at']) if previous else None
         cadence=company.get('cadence_minutes',60)
+        hourly_cloud=environment=='cloud' and cadence==60
         # Leave one scheduler tick of headroom for hourly sources. Actual
         # scan completion times and delayed workflow starts otherwise push
         # nominal 60-minute checks beyond an hour.
-        if environment=='cloud' and cadence==60:
+        if hourly_cloud:
             cadence=50
         if previous:
             try:
-                old_status=json.loads(previous['summary']).get('status')
-            except (TypeError,ValueError,json.JSONDecodeError):
-                old_status=None
+                summary=json.loads(previous['summary'])
+            except (TypeError,ValueError):
+                summary={}
+            old_status=summary.get('status')
+            if hourly_cloud and old_status=='ok' and summary.get('complete'):
+                # Measure cadence between starts so scan duration cannot delay the next tick.
+                last=parse_date(previous['started_at']) or last
             if old_status in {'blocked','rate_limited','robots_denied','robots_unavailable'}:
                 cadence=max(cadence,60)
         state=store.source_state(source_id,environment) if hasattr(store,'source_state') else None
