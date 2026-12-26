@@ -3,8 +3,8 @@ import json
 import os
 import urllib.request
 import urllib.error
-import time
 from datetime import timedelta
+from email.utils import parsedate_to_datetime
 from uuid import uuid4
 from .models import parse_date, utcnow
 
@@ -55,6 +55,18 @@ def send_test(topic=None):
     return message_id
 
 
+def retry_after_seconds(value):
+    if value is not None:
+        try:
+            return int(value)
+        except ValueError:
+            try:
+                return (parsedate_to_datetime(value)-utcnow()).total_seconds()
+            except (TypeError, ValueError):
+                pass
+    return 300
+
+
 def deliver(store, topic=None):
     topic = topic or os.environ.get('NTFY_TOPIC')
     if not topic:
@@ -64,20 +76,32 @@ def deliver(store, topic=None):
     if not pending:
         return deliveries
     try:
-        request=urllib.request.Request(f'https://ntfy.sh/{topic}/json?poll=1&since=12h&_={uuid4().hex}',headers={'Cache-Control':'no-cache'})
+        request=urllib.request.Request(
+            f'https://ntfy.sh/{topic}/json?poll=1&since=all&_={uuid4().hex}',
+            headers={'Cache-Control':'no-cache'})
+        previous={}
         with urllib.request.urlopen(request,timeout=10) as response:
-            previous={event.get('sequence_id'): event.get('id') for line in response if line.strip() for event in [json.loads(line)] if event.get('sequence_id')}
-    except (OSError,ValueError,urllib.error.HTTPError):
-        previous=None
+            for line in response:
+                if not line.strip():
+                    continue
+                event=json.loads(line)
+                if event.get('event') == 'message' and event.get('sequence_id'):
+                    previous[event['sequence_id']]=event['id']
+    except (OSError,ValueError,KeyError,AttributeError) as error:
+        retry_at=utcnow()+timedelta(minutes=5)
+        for row in pending:
+            store.retry(row['id'],retry_at,'history_unavailable')
+        print('Notification history unavailable:',type(error).__name__,flush=True)
+        return deliveries
     for row in pending:
         payload=json.loads(row['payload'])
         try:
-            message_id=previous.get(row['id']) if previous is not None else None
+            message_id=previous.get(row['id'])
             if not message_id:
                 message_id=publish(topic,notification(row),'Data engineering vacancy',payload['link'],sequence_id=row['id'])
         except urllib.error.HTTPError as error:
             if error.code==429:
-                retry=int(error.headers.get('Retry-After','300'))
+                retry=retry_after_seconds(error.headers.get('Retry-After') if error.headers else None)
                 store.retry(row['id'],utcnow()+timedelta(seconds=min(max(retry,30),3600)),'rate_limited')
             else:
                 store.retry(row['id'],utcnow()+timedelta(minutes=5),'transient_http')
@@ -91,4 +115,6 @@ def deliver(store, topic=None):
             continue
         store.delivered(row['id'],message_id)
         deliveries.append({'id':row['id'],'delivery_seconds':(utcnow()-parse_date(row['detected_at'])).total_seconds()})
+    if deliveries:
+        print(json.dumps({'vacancy_acknowledgements':len(deliveries)}),flush=True)
     return deliveries
