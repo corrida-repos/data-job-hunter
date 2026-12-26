@@ -4,6 +4,7 @@ import json
 import re
 import threading
 import time
+from datetime import timezone
 from email.utils import parsedate_to_datetime
 import urllib.error
 import urllib.request
@@ -16,6 +17,22 @@ class FetchError(Exception):
     def __init__(self, message, kind="error"):
         super().__init__(message)
         self.kind = kind
+
+
+def retry_after_seconds(value, fallback):
+    if value is None:
+        return fallback
+    value = str(value).strip()
+    if value.isdigit():
+        return float(value)
+    try:
+        retry_at = parsedate_to_datetime(value)
+        if retry_at.tzinfo is None:
+            retry_at = retry_at.replace(tzinfo=timezone.utc)
+        return max(0.0, retry_at.timestamp() - time.time())
+    except (TypeError, ValueError, OverflowError):
+        return fallback
+
 
 class HttpClient:
     def __init__(self, timeout=25, delay=1.0, retries=1, max_bytes=40_000_000):
@@ -46,6 +63,11 @@ class HttpClient:
                 "rate_limited")
         for attempt in range(self.retries + 1):
             with self._lock(host):
+                now = time.monotonic()
+                if self._next_safe.get(host, 0) > now:
+                    raise FetchError(
+                        f"Host cooldown active until a later request ({host})",
+                        "rate_limited")
                 pause = self.delay - (time.monotonic() - self._last.get(host, 0))
                 if pause > 0:
                     time.sleep(pause)
@@ -65,7 +87,7 @@ class HttpClient:
                 except urllib.error.HTTPError as e:
                     if e.code in {429, 500, 502, 503, 504} and attempt < self.retries:
                         retry = e.headers.get("Retry-After", "2")
-                        delay = float(retry) if retry and retry.isdigit() else 2.0
+                        delay = retry_after_seconds(retry, 2.0)
                         if delay > 30:
                             self._next_safe[host]=time.monotonic()+min(delay,3600)
                             raise FetchError(f"HTTP {e.code}; retry deferred ({retry}s): {url}", "rate_limited")
@@ -76,10 +98,7 @@ class HttpClient:
                     else:
                         if e.code==429:
                             retry=e.headers.get("Retry-After","300")
-                            try:
-                                delay=int(retry)
-                            except (TypeError,ValueError):
-                                delay=300
+                            delay=retry_after_seconds(retry, 300.0)
                             delay=min(max(delay,30),3600)
                             self._next_safe[host]=time.monotonic()+delay
                         kind = "rate_limited" if e.code == 429 else "blocked" if e.code in {401,403} else "not_found" if e.code in {404, 410} else "error"
