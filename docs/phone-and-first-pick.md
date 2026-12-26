@@ -15,7 +15,7 @@ The ntfy topic is already configured in the GitHub Actions runner as a repositor
 The safest end-to-end cloud test is a workflow dispatch:
 
 ```powershell
-gh workflow run hunter.yml --repo corrida-repos/data-job-hunter -f send=true
+gh workflow run hunter.yml --repo corrida-repos/data-job-hunter -f test_notification=true
 ```
 
 Wait for the run to finish:
@@ -24,7 +24,7 @@ Wait for the run to finish:
 gh run list --repo corrida-repos/data-job-hunter --workflow hunter.yml --limit 1
 ```
 
-A test run may find no vacancy and therefore may send no alert. To test phone delivery directly, configure `NTFY_TOPIC` locally and run:
+This dedicated test sends one labeled alert without scanning or changing vacancy state. To test phone delivery locally, configure `NTFY_TOPIC` locally and run:
 
 ```powershell
 $env:NTFY_TOPIC='your-private-topic'
@@ -59,7 +59,7 @@ python -m job_hunter --force --rank 1 --rank 2 --rank 3 --rank 4 --rank 5 --rank
 
 This is a local observation run and does not send unless `--send` is added. First run without `--send` to verify source behavior.
 
-The GitHub workflow already runs every five minutes and selects due sources, so normal cloud delivery uses `--send` automatically for scheduled and dispatched runs.
+The GitHub workflow requests a ten-minute schedule and scans every due source. Normal cloud delivery uses `--send` automatically for scheduled and ordinary dispatched runs. Actual intervals depend on GitHub runner availability.
 
 ## 5. Approve a real or synthetic LinkedIn hiring post
 
@@ -81,7 +81,7 @@ A first alert is usable only when all of these are visible:
 
 - the role and employer;
 - direct official or application source link;
-- publication time or an explicit unconfirmed date;
+- verified publication evidence within the 48-hour window (official date-only evidence is labeled);
 - confirmed and unconfirmed role conditions;
 - author identity for a timeline post;
 - source kind;

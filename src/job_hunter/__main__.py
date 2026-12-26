@@ -85,6 +85,11 @@ def select_due_sources(companies, store, now=None, *, force=False, limit=None,
         previous=store.last_status(source_id,environment)
         last=store.last_check(source_id,environment)
         cadence=company.get('cadence_minutes',60)
+        # Leave one scheduler tick of headroom for hourly sources. Actual
+        # scan completion times and delayed workflow starts otherwise push
+        # nominal 60-minute checks beyond an hour.
+        if environment=='cloud' and cadence==60:
+            cadence=50
         if previous:
             try:
                 old_status=json.loads(previous['summary']).get('status')
@@ -119,13 +124,13 @@ def select_due_sources(companies, store, now=None, *, force=False, limit=None,
             selected.append(company)
     # The bounded bootstrap reservation is only for a real bootstrap. Once the
     # bootstrap has consumed its slots, overdue sources fill any spare slots.
-    if len(never_attempted)>len(selected) or len(selected)==0:
-        for company in never_attempted:
-            if len(selected) >= (limit or 10**9):
-                break
-            source_id=company.get('source_key',company['id'])
-            if source_id not in selected_ids:
-                selected.append(company)
+    for company in never_attempted:
+        if limit is not None and len(selected)>=limit:
+            break
+        source_id=company.get('source_key',company['id'])
+        if source_id not in selected_ids:
+            selected.append(company)
+            selected_ids.add(source_id)
     if limit is not None:
         selected=selected[:limit]
     return selected

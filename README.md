@@ -15,6 +15,10 @@ PYTHONPATH=src python -m job_hunter.coverage
 
 The `--send` flag enables delivery to `NTFY_TOPIC`. A run without this flag records observations without sending anything. All sources write their individual status, elapsed time and coverage evidence, including zero-vacancy successful checks. State lives in `state/hunter.sqlite3`. To enable the limited browser renderer, install Playwright and use a local Chrome/Chromium executable.
 
+### Test notification in GitHub Actions
+
+Open the Job hunter workflow and choose Run workflow with `test_notification=true`, or run `gh workflow run hunter.yml -f test_notification=true`. The dedicated job uses the configured secret, sends one labeled test notification and skips scanning and state changes. A successful result confirms ntfy accepted the message. Confirm receipt on the subscribed phone separately.
+
 ### Test notification locally
 
 Set `NTFY_TOPIC` in the local terminal, then publish one test alert:
@@ -29,7 +33,7 @@ The command prints a JSON status and message ID. It does not create or modify a 
 
 ## Cloud runner
 
-GitHub Actions runs on standard public-repository Linux runners, requesting a five-minute schedule. Trigger on demand from the Actions page. An updated inbox file or recovery heartbeat also triggers execution. The scheduler selects due employers by overdue duration, limiting each pass to 40. Fast proven priority boards target five minutes, other priority boards 15 minutes, and remaining sources hourly. Actual intervals can differ and are published separately.
+GitHub Actions runs on standard public-repository Linux runners, requesting a ten-minute schedule. Trigger on demand from the Actions page. An updated inbox file or recovery heartbeat also triggers execution. The scheduler scans every due source with 32 workers. Fast priority boards have a five-minute configured target, other priority boards 15 minutes, and remaining primary sources hourly. Cloud hourly sources become due after 50 minutes to allow scheduler headroom. Blocked sources retain at least a 60-minute backoff. GitHub may delay scheduled runs, and actual intervals are measured separately.
 
 The encrypted SQLite snapshot is uploaded to the `hunter-state` release after each run. Three generations are retained. The encryption key, notification topic and personal location preferences are repository secrets. Do not commit credentials, private user settings or plaintext state.
 

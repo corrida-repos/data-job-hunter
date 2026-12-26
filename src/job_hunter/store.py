@@ -97,19 +97,19 @@ class Store:
         with self.db:
             ids = {row[0] for alias in aliases for row in self.db.execute('SELECT vacancy_id FROM aliases WHERE alias=?', (alias,))}
             if ids:
-                existing_requisitions=set()
-                for row in self.db.execute(
-                        "SELECT alias FROM aliases WHERE vacancy_id IN (%s)" % ','.join('?'*len(ids)),
-                        tuple(ids)):
-                    alias=row[0]
-                    if ':req:' in alias:
-                        existing_requisitions.add(alias)
-                if requisition and existing_requisitions:
+                # Resolve each identity separately. Employers can reuse the
+                # same listing URL for two different requisitions.
+                known={item: {r[0] for r in self.db.execute(
+                    'SELECT alias FROM aliases WHERE vacancy_id=?', (item,))
+                    if r[0].startswith(f'{job.company_id}:req:')} for item in ids}
+                if requisition:
                     current=f'{job.company_id}:req:{requisition}'
-                    if current not in existing_requisitions:
-                        # Authoritative conflicting requisitions require review;
-                        # do not merge the vacancies.
-                        ids=set()
+                    ids={item for item in ids if not known[item] or known[item]=={current}}
+                elif len(set().union(*known.values()))>1:
+                    # Ambiguous evidence without a requisition must not merge
+                    # or alert on either of two distinct vacancies.
+                    return None
+            if ids:
                 rows = [self.db.execute('SELECT * FROM vacancies WHERE id=?', (item,)).fetchone() for item in ids]
                 rows.sort(key=lambda row: (row['delivered_at'] is None, row['detected_at'] is None, row['first_seen']))
                 identity = rows[0]['id']
@@ -121,7 +121,9 @@ class Store:
                     self.db.execute('DELETE FROM vacancies WHERE id=?', (other,))
             else:
                 identity_url = sorted(job.metadata.get('application_links') or [job.url])[0]
-                identity = str(uuid5(NAMESPACE_URL, job.company_id + ':' + canonical_url(identity_url)))
+                identity_key = (f'{job.company_id}:req:{requisition}' if requisition
+                                else job.company_id + ':' + canonical_url(identity_url))
+                identity = str(uuid5(NAMESPACE_URL, identity_key))
                 self.db.execute('INSERT INTO vacancies(id,company,first_seen,payload) VALUES(?,?,?,?)', (identity,job.company_id,now.isoformat(),json.dumps(payload)))
             self.db.executemany('INSERT OR IGNORE INTO aliases VALUES(?,?)', [(alias,identity) for alias in aliases])
             self.db.execute('INSERT OR REPLACE INTO observations VALUES(?,?,?,?,?,?)', (identity,canonical_url(job.url),kind,now.isoformat(),publication.isoformat() if publication else None,json.dumps(payload)))

@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from job_hunter.data_roles import DataRoles
 from job_hunter.models import Job, utcnow
 from job_hunter.notify import send_test
+from job_hunter.posting_dates import add_evidence, enrich_dates, publication_candidate
 from job_hunter.social import ingest
 from job_hunter.store import Store
 from job_hunter.snapshot import validate_sqlite
@@ -60,6 +61,34 @@ class Pilot(unittest.TestCase):
             job=self.job(posted_at=date.isoformat(),date_kind=kind)
             self.store.observe(job,self.role.evaluate(job))
         self.assertEqual(len(self.store.pending()),0)
+
+    def test_publication_requires_job_specific_evidence(self):
+        job=self.job(source_id='123')
+        body='''<html><h1>Data Engineer</h1><script type="application/ld+json">
+        {"@type":"JobPosting","title":"Data Engineer","url":"https://careers.example.com/jobs/999",
+        "datePosted":"2026-12-26T10:00:00Z"}</script></html>'''
+        enrich_dates(job,body,self.url)
+        self.assertIsNone(publication_candidate(job,accept_employer_dates=True))
+        add_evidence(job,'2026-12-26T10:00:00Z','updated','Modified date',self.url)
+        self.assertIsNone(publication_candidate(job,accept_employer_dates=True))
+        body=body.replace('/999','/123')
+        enrich_dates(job,body,self.url)
+        add_evidence(job,'2026-12-26T12:00:00Z','last_published','Refreshed listing',self.url)
+        self.assertEqual(publication_candidate(job,accept_employer_dates=True)['value'],
+                         '2026-12-26T10:00:00Z')
+
+    def test_reused_url_with_distinct_requisitions(self):
+        def observe(req):
+            job=self.job(posted_at=utcnow().isoformat(),date_kind='original_posted',
+                         metadata={'requisition_id':req})
+            return self.store.observe(job,self.role.evaluate(job))
+        first=observe('REQ-1')
+        self.store.delivered(first,'mock-message')
+        second=observe('REQ-2')
+        self.assertNotEqual(first,second)
+        self.assertEqual(observe('REQ-2'),second)
+        self.assertEqual(observe('REQ-1'),first)
+        self.assertEqual([r['id'] for r in self.store.pending()],[second])
 
     def test_high_salary_does_not_override_conditions(self):
         for condition in ['Mandatory weekly office attendance. Office every week.','Mandatory on-call rotation.','At least 5 years of experience.','German is mandatory.','Fixed-term contract.']:
@@ -145,6 +174,15 @@ class Pilot(unittest.TestCase):
             now=now+timedelta(minutes=50)
         self.assertEqual(len(all_seen),202)
         self.assertLessEqual(len(all_seen),202)
+
+    def test_unlimited_selection_includes_every_due_and_new_source(self):
+        companies=[dict(self.company,id=f'c{i}',name=f'C{i}',rank=i,
+                        cadence_minutes=60,source={'adapter':'pilot'}) for i in range(1,41)]
+        for company in companies[:20]:
+            self.store.checked(company['id'],utcnow(),{'status':'ok','environment':'cloud'})
+        now=utcnow()+timedelta(minutes=55)
+        selected=select_due_sources(companies,self.store,now,environment='cloud')
+        self.assertEqual(len(selected),40)
 
     def test_snapshot_requires_application_tables(self):
         with TemporaryDirectory() as directory:
