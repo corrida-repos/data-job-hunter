@@ -145,3 +145,46 @@ class CareerSite(unittest.TestCase):
         self.assertEqual(result.source_urls, [listing, next_url, detail])
         self.assertEqual([job.url for job in result.jobs], [detail])
         self.assertIsNone(result.jobs[0].posted_at)
+
+    def test_sap_sitemap_counts_unique_vacancies_and_ignores_lastmod(self):
+        host = 'https://jobs.sap.com'
+        listing = host + '/en/jobs/'
+        sitemap = listing + 'sitemap.xml'
+        detail = listing + '123/data-engineer/'
+        second = listing + '456/data-engineer/'
+        pages = {
+            sitemap: f'''
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                    <url><loc>{detail}</loc><lastmod>2026-12-26</lastmod></url>
+                    <url><loc>{detail}</loc></url>
+                    <url><loc>{second}</loc></url>
+                    <url><loc>{listing}789/account-executive/</loc></url>
+                </urlset>
+            ''',
+            detail: f'''
+                <script type="application/ld+json">
+                {{"@type":"JobPosting","title":"Data Engineer","url":"{detail}",
+                 "identifier":{{"value":"REF-123"}},
+                 "description":"Build data pipelines for operational reporting. Work remotely in Portugal."}}
+                </script>
+            ''',
+        }
+        pages[second] = (pages[detail].replace(detail, second).replace("REF-123", "REF-456")
+                         .replace('"title":', '"datePosted":"2026-12-24","title":'))
+        client = Mock()
+        client.text.side_effect = lambda url, **kwargs: pages[url]
+        source = {'id': 'sap-fixture', 'name': 'SAP', 'careers_url': listing,
+                  'source': {'adapter': 'sap_jobs', 'sitemap_url': sitemap}}
+        result = DataFetcher(client, DataRoles()).fetch(source)
+        self.assertTrue(result.complete)
+        self.assertEqual(result.discovered, 3)
+        self.assertEqual(result.source_urls, [sitemap, detail, second])
+        self.assertEqual([job.source_id for job in result.jobs], ['123', '456'])
+        self.assertEqual([job.posted_at for job in result.jobs], [None, '2026-12-24'])
+        self.assertEqual([job.metadata['requisition_id'] for job in result.jobs],
+                         ['REF-123', 'REF-456'])
+
+        pages[second] = pages[second].replace(second, detail)
+        result = DataFetcher(client, DataRoles()).fetch(source)
+        self.assertFalse(result.complete)
+        self.assertEqual([job.source_id for job in result.jobs], ['123'])

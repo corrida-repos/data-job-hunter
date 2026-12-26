@@ -616,6 +616,62 @@ class DataFetcher(Fetcher):
         start = self.s.get('listing_url', self.c['careers_url'])
         self.career_site(rendered_listing(start, self.http))
 
+    def sap_jobs(self):
+        endpoint = self.s['sitemap_url']
+        body = self.read(endpoint)
+        try:
+            root = etree.fromstring(body.encode(), etree.XMLParser(resolve_entities=False, no_network=True))
+        except etree.XMLSyntaxError as error:
+            raise FetchError('SAP jobs sitemap is not valid XML', 'schema_changed') from error
+        namespace = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+        entries = root.findall(f'{namespace}url')
+        if root.tag != f'{namespace}urlset' or not entries:
+            raise FetchError('SAP jobs sitemap vacancy inventory missing', 'schema_changed')
+        seen = set()
+        for entry in entries:
+            location = (entry.findtext(f'{namespace}loc') or '').strip()
+            parts = urlsplit(location)
+            match = re.fullmatch(r'/en/jobs/(\d+)/([^/]+)/?', parts.path)
+            if parts.scheme != 'https' or parts.netloc != urlsplit(endpoint).netloc or not match:
+                self.partial('Unexpected URL in SAP jobs sitemap')
+                continue
+            identity, slug = match.groups()
+            if identity in seen:
+                continue
+            seen.add(identity)
+            self.r.discovered += 1
+            title = unquote(slug).replace('-', ' ')
+            if not self.wanted(title):
+                continue
+            if self.details >= self.max_details:
+                self.partial('SAP vacancy detail cap reached')
+                continue
+            self.details += 1
+            try:
+                nodes = jsonld_nodes(self.read(location))
+            except FetchError as error:
+                if error.kind in {'budget_exceeded', 'rate_limited', 'blocked',
+                                  'robots_denied', 'robots_unavailable'}:
+                    raise
+                self.partial('Some SAP vacancy details are unavailable')
+                continue
+            expected = canonical_url(location)
+            matching = [node for node in nodes if isinstance(node.get('url'), str)
+                        and canonical_url(urljoin(location, node['url'])) == expected]
+            if len(matching) != 1:
+                self.partial('Some SAP vacancy pages lack a matching JobPosting')
+                continue
+            job = from_schema(self.c, matching[0], location)
+            job.url = expected
+            job.source_id = identity
+            job.metadata['date_page_checked'] = True
+            if len(job.description) < 60 or not job.title:
+                self.partial('Some SAP vacancy descriptions could not be extracted')
+                continue
+            self.r.jobs.append(job)
+        if not seen:
+            raise FetchError('SAP jobs sitemap contained no recognized vacancies', 'schema_changed')
+
     def career_site(self, rendered=None):
         start = self.s.get('listing_url', self.c['careers_url'])
         queue = deque([start])

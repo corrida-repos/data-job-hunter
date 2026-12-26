@@ -3483,8 +3483,8 @@
     "origin": "DE",
     "id": "data-sap",
     "source": {
-      "adapter": "career_site",
-      "max_pages": 10,
+      "adapter": "sap_jobs",
+      "sitemap_url": "https://jobs.sap.com/en/jobs/sitemap.xml",
       "budget_seconds": 90
     },
     "original_rank": 74,
