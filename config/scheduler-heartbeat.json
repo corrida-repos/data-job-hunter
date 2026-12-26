@@ -1,4 +1,4 @@
 {
-  "last_requested_at": "2026-12-26T08:22:20Z",
-  "reason": "Recovery scan requested: no active hunter run and the latest successful scheduled scan completed more than 45 minutes ago; cron delivery stopped again."
+  "last_requested_at": "2026-12-26T09:22:20Z",
+  "reason": "Recovery scan requested: no active hunter run and the latest successful recovery completed more than 45 minutes ago; scheduled execution is still intermittent."
 }
