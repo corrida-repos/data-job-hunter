@@ -9,7 +9,7 @@ from cryptography.fernet import Fernet
 
 REQUIRED_TABLES = {
     'vacancies','aliases','observations','runner_runs','imported_announcements',
-    'coverage_events','source_checks','source_state',
+    'coverage_events','source_checks',
 }
 
 

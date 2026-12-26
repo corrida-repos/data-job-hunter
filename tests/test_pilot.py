@@ -154,6 +154,21 @@ class Pilot(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'missing application tables'):
                 validate_sqlite(db_path)
 
+    def test_snapshot_accepts_pre_migration_core_schema(self):
+        with TemporaryDirectory() as directory:
+            db_path=Path(directory)/'pre-migration.sqlite3'
+            with sqlite3.connect(db_path) as db:
+                db.executescript("""
+                    CREATE TABLE vacancies(id TEXT PRIMARY KEY, company TEXT NOT NULL, first_seen TEXT NOT NULL, payload TEXT NOT NULL, detected_at TEXT, delivered_at TEXT, message_id TEXT);
+                    CREATE TABLE aliases(alias TEXT PRIMARY KEY, vacancy_id TEXT NOT NULL);
+                    CREATE TABLE observations(vacancy_id TEXT NOT NULL, source_url TEXT NOT NULL, kind TEXT NOT NULL, observed_at TEXT NOT NULL, publication TEXT, payload TEXT NOT NULL);
+                    CREATE TABLE runner_runs(run_id TEXT PRIMARY KEY, event TEXT NOT NULL, started_at TEXT NOT NULL, finished_at TEXT, checked_sources INTEGER);
+                    CREATE TABLE imported_announcements(digest TEXT PRIMARY KEY, imported_at TEXT NOT NULL, disposition TEXT NOT NULL);
+                    CREATE TABLE coverage_events(source_id TEXT NOT NULL, recorded_at TEXT NOT NULL, previous TEXT, current TEXT NOT NULL, evidence TEXT NOT NULL);
+                    CREATE TABLE source_checks(id INTEGER PRIMARY KEY, source_id TEXT NOT NULL, started_at TEXT NOT NULL, finished_at TEXT NOT NULL, summary TEXT NOT NULL);
+                """)
+            validate_sqlite(db_path)
+
     def test_screening_clauses_and_reason_code(self):
         permanent=self.job(description='Portugal annual base salary €90k per year. Build data pipelines. Remote in Portugal. Permanent contract. No mandatory office attendance.')
         self.assertIsNotNone(self.role.evaluate(permanent))
