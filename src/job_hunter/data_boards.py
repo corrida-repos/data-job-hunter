@@ -661,7 +661,7 @@ class DataFetcher(Fetcher):
                     if self.wanted(title) and target not in candidates:
                         candidates.add(target)
                         job = self.detail(self.new(title, target))
-                        if job.detail_ok:
+                        if self.wanted(job.title):
                             self.r.jobs.append(job)
         # A crawl of HTML cannot in general prove pagination is exhausted.
         self.partial('HTML discovery; full vacancy inventory unverified')

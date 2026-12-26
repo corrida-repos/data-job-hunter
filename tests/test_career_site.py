@@ -3,9 +3,115 @@ from unittest.mock import Mock
 
 from job_hunter.data_boards import DataFetcher
 from job_hunter.data_roles import DataRoles
+from job_hunter.http import FetchError
+from job_hunter.posting_dates import publication_candidate
 
 
 class CareerSite(unittest.TestCase):
+    def test_xpand_distinct_pages_keep_listings_when_details_or_dates_are_missing(self):
+        listing = 'https://xpand-it.com/pt-pt/carreiras/oportunidades-emprego/'
+        second_page = listing.rstrip('/') + '?_page=2'
+        page_one_job = 'https://xpand-it.com/pt-pt/oportunidades-emprego/data-engineering/data-engineer'
+        page_two_jobs = [
+            f'https://xpand-it.com/pt-pt/oportunidades-emprego/data-engineering/data-engineer-{index}'
+            for index in range(8)
+        ]
+        detail_with_update_only = f'''<html><script type="application/ld+json">
+        {{"@type":"JobPosting","title":"Data Engineer","url":"{page_one_job}",
+         "description":"Build and maintain data pipelines across the company.",
+         "dateModified":"2026-12-26T10:00:00Z"}}</script></html>'''
+        pages = {
+            listing: f'''
+                <a href="{page_one_job}">Data Engineer</a>
+                <a href="{second_page}">Next</a>
+            ''',
+            second_page: ''.join(
+                f'<a href="{url}">Data Engineer {index}</a>'
+                for index, url in enumerate(page_two_jobs)
+            ),
+            page_one_job: detail_with_update_only,
+        }
+        client = Mock()
+        client.text.side_effect = lambda url, **kwargs: pages.get(url, '<html>Unavailable</html>')
+        source = {
+            'id': 'data-xpand-it',
+            'name': 'Xpand IT',
+            'careers_url': listing,
+            'source': {'adapter': 'career_site', 'max_pages': 10},
+        }
+
+        result = DataFetcher(client, DataRoles()).fetch(source)
+
+        self.assertEqual(result.status, 'partial')
+        self.assertFalse(result.complete)
+        self.assertEqual(result.discovered, 9)
+        self.assertEqual({job.url for job in result.jobs}, {page_one_job, *page_two_jobs})
+        first_job = next(job for job in result.jobs if job.url == page_one_job)
+        self.assertIsNone(first_job.posted_at)
+        self.assertEqual(first_job.date_kind, 'unknown')
+        self.assertEqual(first_job.date_evidence, '')
+        self.assertIsNone(publication_candidate(first_job, accept_employer_dates=True))
+        self.assertEqual(sum(not job.detail_ok for job in result.jobs), 8)
+        self.assertEqual(result.source_urls[0], listing)
+        self.assertIn(second_page, result.source_urls)
+
+    def test_career_site_repeated_job_on_second_page_stays_incomplete(self):
+        listing = 'https://xpand-it.com/pt-pt/carreiras/oportunidades-emprego/'
+        second_page = listing.rstrip('/') + '?_page=2'
+        job_url = 'https://xpand-it.com/pt-pt/oportunidades-emprego/data-engineering/data-engineer'
+        pages = {
+            listing: f'''
+                <a href="{job_url}">Data Engineer</a>
+                <a href="{second_page}">Next</a>
+            ''',
+            second_page: f'<a href="{job_url}">Data Engineer</a>',
+            'https://xpand-it.com/sitemap.xml': '<urlset/>',
+            job_url: '''
+                <script type="application/ld+json">
+                {"@type":"JobPosting","title":"Data Engineer",
+                 "description":"Build and maintain data pipelines across the company."}
+                </script>
+            ''',
+        }
+        client = Mock()
+        client.text.side_effect = lambda url, **kwargs: pages[url]
+        source = {
+            'id': 'data-xpand-it',
+            'name': 'Xpand IT',
+            'careers_url': listing,
+            'source': {'adapter': 'career_site', 'max_pages': 10},
+        }
+
+        result = DataFetcher(client, DataRoles()).fetch(source)
+
+        self.assertEqual(result.status, 'partial')
+        self.assertFalse(result.complete)
+        self.assertEqual(result.discovered, 1)
+        self.assertEqual([job.url for job in result.jobs], [job_url])
+        self.assertIn(second_page, result.source_urls)
+
+    def test_career_site_missing_page_is_not_successful_empty_inventory(self):
+        listing = 'https://xpand-it.com/pt-pt/carreiras/oportunidades-emprego/'
+        second_page = listing.rstrip('/') + '?_page=2'
+        client = Mock()
+        def read(url, **kwargs):
+            if url == listing:
+                return '<a href="' + second_page + '">Next</a>'
+            raise FetchError('missing page', 'not_found')
+        client.text.side_effect = read
+        source = {
+            'id': 'data-xpand-it',
+            'name': 'Xpand IT',
+            'careers_url': listing,
+            'source': {'adapter': 'career_site', 'max_pages': 10},
+        }
+
+        result = DataFetcher(client, DataRoles()).fetch(source)
+
+        self.assertEqual(result.status, 'not_found')
+        self.assertFalse(result.complete)
+        self.assertEqual(result.source_urls, [listing, second_page])
+
     def test_siemens_counts_job_detail_links_and_follows_next_control(self):
         host = 'https://jobs.siemens.com'
         listing = host + '/en_US/externaljobs/SearchJobs'
