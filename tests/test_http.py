@@ -168,12 +168,17 @@ class HttpCooldown(unittest.TestCase):
                     monotonic=clock.monotonic, time=clock.time, sleep=lambda _seconds: None)), \
                     patch('job_hunter.http.urllib.request.urlopen', side_effect=urlopen):
                 store = Store(path)
-                client = HttpClient(delay=0, retries=0)
+                client = HttpClient(
+                    delay=0, retries=0,
+                    cooldown_callback=lambda host, deadline: store.save_host_cooldown(
+                        'cloud', host, deadline))
                 with self.assertRaises(FetchError) as response:
                     client._request('https://careers.example/limited')
                 self.assertEqual(response.exception.kind, 'rate_limited')
-                store.save_host_cooldowns('cloud', client.active_host_cooldowns(),
-                                          now=clock.utc_datetime())
+                self.assertEqual(store.load_host_cooldowns(
+                    'cloud', now=clock.utc_datetime()), {
+                        'careers.example': clock.wall_time + 120,
+                    })
                 store.db.close()
 
                 clock.advance(119)

@@ -35,8 +35,10 @@ def retry_after_seconds(value, fallback):
 
 
 class HttpClient:
-    def __init__(self, timeout=25, delay=1.0, retries=1, max_bytes=40_000_000):
+    def __init__(self, timeout=25, delay=1.0, retries=1, max_bytes=40_000_000,
+                 cooldown_callback=None):
         self.timeout, self.delay, self.retries, self.max_bytes = timeout, delay, retries, max_bytes
+        self.cooldown_callback = cooldown_callback
         self._locks, self._last, self._robots, self._memo, self._next_safe = {}, {}, {}, {}, {}
         self._guard = threading.RLock()
         self.requests = 0
@@ -75,6 +77,12 @@ class HttpClient:
                     continue
                 active[host] = time.time() + deadline - monotonic_now
         return active
+
+    def _set_host_cooldown(self, host, delay):
+        delay = max(0.0, delay)
+        self._next_safe[host] = time.monotonic() + delay
+        if self.cooldown_callback is not None:
+            self.cooldown_callback(host, time.time() + delay)
 
     def _request(self, url, payload=None, headers=None, form=None):
         parts = urlsplit(url)
@@ -120,18 +128,18 @@ class HttpClient:
                         retry = e.headers.get("Retry-After", "2")
                         delay = retry_after_seconds(retry, 2.0)
                         if delay > 30:
-                            self._next_safe[host]=time.monotonic()+min(delay,3600)
+                            self._set_host_cooldown(host, min(delay,3600))
                             raise FetchError(f"HTTP {e.code}; retry deferred ({retry}s): {url}", "rate_limited")
                         if e.code==429:
                             delay=min(delay,300)
-                            self._next_safe[host]=time.monotonic()+delay
+                            self._set_host_cooldown(host, delay)
                             raise FetchError(f"HTTP 429; host cooldown ({delay}s): {url}", "rate_limited")
                     else:
                         if e.code==429:
                             retry=e.headers.get("Retry-After","300")
                             delay=retry_after_seconds(retry, 300.0)
                             delay=min(max(delay,30),3600)
-                            self._next_safe[host]=time.monotonic()+delay
+                            self._set_host_cooldown(host, delay)
                         kind = "rate_limited" if e.code == 429 else "blocked" if e.code in {401,403} else "not_found" if e.code in {404, 410} else "error"
                         raise FetchError(f"HTTP {e.code}: {url}", kind) from e
                 except (urllib.error.URLError, TimeoutError, OSError) as e:

@@ -12,6 +12,7 @@ from .posting_dates import publication_candidate
 
 class Store:
     def __init__(self, path):
+        self.path = str(path)
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
@@ -97,6 +98,18 @@ class Store:
                     (host,environment,deadline))
             self.db.execute(
                 'DELETE FROM host_cooldowns WHERE next_safe_at_utc<=?', (now,))
+
+    def save_host_cooldown(self, environment, host, deadline):
+        if not isinstance(host,str) or not host:
+            raise ValueError('Cooldown host must be a non-empty string')
+        deadline=float(deadline)
+        with sqlite3.connect(self.path, timeout=30) as db:
+            db.execute(
+                'INSERT INTO host_cooldowns(host,environment,next_safe_at_utc) '
+                'VALUES(?,?,?) ON CONFLICT(host,environment) DO UPDATE SET '
+                'next_safe_at_utc=MAX(host_cooldowns.next_safe_at_utc,'
+                'excluded.next_safe_at_utc)',
+                (host,environment,deadline))
 
     def observe(self, job, assessment, *, kind='official', author=None):
         now = utcnow()
