@@ -54,6 +54,7 @@ Last updated 2026-12-26 UTC. The completion gate is a newly retrieved genuine va
 
 - [ ] Review publicly verifiable in-house recruiting authors and employer-mapped LinkedIn Jobs sources. Use permitted public search and reviewed ingestion.
 - [x] Apply the existing four-year experience ceiling to explicit small numbers written in English and Portuguese. Fixtures cover mandatory minimums, ranges using the lower endpoint, and preferred experience that does not count as mandatory.
+- [x] Verify optional six-year experience wording in English and Portuguese. Offline regressions cover “up to,” explicitly preferred or preferential wording, and a separate mandatory requirement after an optional clause. The lower endpoint remains the required range value, and explicit mandatory minimums above four years remain rejected.
 - [ ] Audit screening accuracy with controlled cases against the existing eligibility rules.
 - [ ] Review employer fit and effective coverage before changing the watchlist.
 

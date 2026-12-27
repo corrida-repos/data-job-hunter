@@ -72,15 +72,11 @@ EXPERIENCE_AMOUNT = r'(?:\d{1,2}|' + '|'.join(EXPERIENCE_NUMBERS) + ')'
 def experience_requirement(description):
     """Extract clearly expressed minimums, avoiding explicit optional experience."""
     values=[]
-    optional=False
     for original in re.split(r'[\n;.!?]+',description):
         line=norm(original)
-        if re.search(r'^(?:nice to have|preferred qualifications|desirable|optional|a plus|requisitos preferenciais)\b',line):
-            optional=True
-        elif re.search(r'^(?:required|requirements|minimum qualifications|must have|essential|requisitos)\b',line):
-            optional=False
-        if optional or re.search(r'\b(?:preferred|desirable|nice to have|a plus|ideally|preferencial|valorizad[oa])\b',line):
-            continue
+        if re.search(r'\b(?:up to|at most|maximum(?: of)?|no more than|prefer(?:red)?|preferably|preference|desired?|desirable|nice to have|a plus|ideally|optional|preferencial(?:mente)?|valorizad[oa]|desej[a]?vel|opcional|de preferencia|ate|no maximo|maximo(?: de)?|quando muito)\b',line):
+            if not re.search(r'\b(?:required|requirements|minimum(?: qualifications)?|must have|essential|requisitos|minimo|pelo menos|obrigatori[oa]|necessari[oa])\b',line):
+                continue
         amount=EXPERIENCE_AMOUNT
         range_end=rf'\s*(?:[-–—]|to|a)\s*{amount}\s*(?:years?|anos?)\b'
         matches=re.findall(rf'\b({amount}){range_end}',line)

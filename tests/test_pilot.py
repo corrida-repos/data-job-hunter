@@ -181,6 +181,24 @@ class Pilot(unittest.TestCase):
         self.assertEqual(experience_requirement(
             'Requisitos preferenciais: cinco anos. Requisitos: três anos de experiência.'),3)
 
+    def test_optional_six_year_experience_clauses_are_not_minimums(self):
+        for clause in (
+            'Up to six years of experience.',
+            'We prefer six years of experience.',
+            'Six years of experience is preferred.',
+            'Até seis anos de experiência.',
+            'Preferencialmente seis anos de experiência.',
+        ):
+            with self.subTest(clause=clause):
+                self.assertIsNone(experience_requirement(clause))
+                job=self.job(description='Build data pipelines. Remote in Portugal. '+clause)
+                self.assertIsNotNone(self.role.evaluate(job))
+
+        self.assertEqual(experience_requirement(
+            'Up to six years of experience. Minimum: three years of experience.'),3)
+        self.assertEqual(experience_requirement(
+            'Até seis anos de experiência. Requisitos: pelo menos três anos de experiência.'),3)
+
     def test_salary_threshold_overlap_is_unknown(self):
         job=self.job(description='Portugal annual base salary €50k to €70k per year. Remote in Portugal.')
         self.assertIn('Portugal base salary',self.role.evaluate(job)['unknown'])
