@@ -1,6 +1,6 @@
 # Data Job Hunter
 
-A public-employer vacancy monitor with immediate ntfy notifications, a rolling 48-hour publication window and a ranked 200-employer watchlist. Runtime state and messaging credentials are encrypted or stored as repository secrets.
+A public-employer vacancy monitor that reports newly discovered qualifying roles once through ntfy and uses a ranked 200-employer watchlist. Runtime state and messaging credentials are encrypted or stored as repository secrets.
 
 ## Run locally
 
@@ -12,6 +12,8 @@ PYTHONPATH=src python -m job_hunter --force --rank 3 --rank 4
 PYTHONPATH=src python -m unittest discover -s tests -v
 PYTHONPATH=src python -m job_hunter.coverage
 ```
+
+A qualifying vacancy can be picked when its identity is first discovered, including when its publication date is unverified. Known closed vacancies and vacancies verifiably published more than 48 hours ago are excluded. Alerts label first discovery separately from publication. Existing vacancy history is the baseline, so the policy does not backfill previously observed records. The scanner reconciles the current run's observations before sending its picks.
 
 The `--send` flag enables delivery to `NTFY_TOPIC`. A run without this flag records observations without sending anything. All sources write their individual status, elapsed time and coverage evidence, including zero-vacancy successful checks. State lives in `state/hunter.sqlite3`. To enable the limited browser renderer, install Playwright and use a local Chrome/Chromium executable.
 

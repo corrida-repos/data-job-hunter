@@ -12,7 +12,7 @@ from .data_roles import DataRoles, ORIGINS
 from .http import HttpClient
 from .models import parse_date, utcnow
 from .notify import deliver, send_test
-from .posting_dates import publication_candidate
+from .posting_dates import publication_candidate, publication_window
 from .store import Store
 from .social import ingest
 
@@ -75,15 +75,9 @@ def scan(company, client, *, date_cursor=0):
     dates=Counter()
     for job,_ in rows:
         candidate=publication_candidate(job,accept_employer_dates=True)
-        publication=parse_date(candidate['value']) if candidate else None
-        if publication is None:
-            dates['unverified'] += 1
-        elif publication > checked_at:
-            dates['future'] += 1
-        elif publication < checked_at-timedelta(hours=48):
-            dates['outside_window'] += 1
-        else:
-            dates['within_window'] += 1
+        status=publication_window(candidate,checked_at)
+        names={'confirmed':'within_window','expired':'outside_window'}
+        dates[names.get(status,status)] += 1
     summary['publication_evidence']=dict(dates)
     if lookup_counts:
         summary['publication_lookups']=dict(lookup_counts)
@@ -188,8 +182,6 @@ def run(companies, store, *, force=False, workers=12, send=False, limit=None):
             environment, host, deadline))
     client.restore_host_cooldowns(store.load_host_cooldowns(environment))
     try:
-        if send:
-            deliver(store)
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futures={}
             for company in due:
@@ -204,13 +196,13 @@ def run(companies, store, *, force=False, workers=12, send=False, limit=None):
                     started,summary,rows=future.result()
                     for job,assessment in rows:
                         store.observe(job,assessment,kind=company.get('source_channel','official'))
-                        if send:
-                            deliver(store)
                 except Exception as error:
                     summary={'status':'error','complete':False,'messages':[f'{type(error).__name__}: {error}']}
                 summary['environment']=environment
                 store.checked(source_id,started,summary)
                 print(json.dumps({'company':company['name'],'source_id':source_id,**summary}),flush=True)
+        if send:
+            deliver(store)
         store.prune_checks()
         if run_id:store.run_finished(run_id,len(due))
     finally:
@@ -255,7 +247,6 @@ def main():
                 company=employers.get(post.get('company_id'))
                 identity=ingest(store,company,post) if company else None
                 store.record_import(digest,'accepted' if identity else 'rejected')
-                if identity and args.send:deliver(store)
             except (ValueError,TypeError,KeyError,AttributeError) as error:
                 store.record_import(digest,'invalid')
                 print(f'Announcement {path.name}: {type(error).__name__}',flush=True)

@@ -89,7 +89,7 @@ def report(companies,store):
         detected=parse_date(row['detected_at'])
         data=json.loads(row['payload'])
         publication=parse_date((data.get('publication') or {}).get('value'))
-        if publication and data.get("publication_precision","timestamp")=="timestamp":
+        if publication and publication<=detected and data.get("publication_precision","timestamp")=="timestamp":
             detections.append(round((detected-publication).total_seconds(),2))
         if row['delivered_at']:
             deliveries.append(round((parse_date(row['delivered_at'])-detected).total_seconds(),2))

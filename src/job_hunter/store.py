@@ -7,7 +7,7 @@ from datetime import timedelta
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 from .models import canonical_url, parse_date, utcnow
-from .posting_dates import publication_candidate
+from .posting_dates import publication_candidate, publication_window
 
 
 class Store:
@@ -130,14 +130,14 @@ class Store:
             aliases.add(f'{job.company_id}:source:{job.metadata.get("adapter", "")}:id:{job.source_id}')
         candidate = publication_candidate(job, accept_employer_dates=True)
         publication = parse_date(candidate['value']) if candidate else None
-        fresh = publication is not None and now-timedelta(hours=48) <= publication <= now
+        freshness = publication_window(candidate, now)
         closed=bool(job.metadata.get('closed') or job.metadata.get('superseded'))
         if job.valid_through:
             valid=parse_date(job.valid_through)
             closed=closed or bool(valid and valid<=now)
         payload = {'company': job.company, 'title': job.title, 'link': job.url,
                    'kind': kind, 'author': author, 'publication': candidate,
-                   'freshness': 'confirmed' if fresh else 'unverified' if publication is None or publication > now else 'expired',
+                   'freshness': freshness,
                    'assessment': assessment, 'location': job.location,
                    'publication_precision':'day' if candidate and re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(candidate['value'])) else 'timestamp'}
         with self.db:
@@ -172,6 +172,7 @@ class Store:
                 identity_key = (f'{job.company_id}:req:{requisition}' if requisition
                                 else job.company_id + ':' + canonical_url(identity_url))
                 identity = str(uuid5(NAMESPACE_URL, identity_key))
+                payload['selection'] = 'first_discovery'
                 self.db.execute('INSERT INTO vacancies(id,company,first_seen,payload) VALUES(?,?,?,?)', (identity,job.company_id,now.isoformat(),json.dumps(payload)))
             self.db.executemany('INSERT OR IGNORE INTO aliases VALUES(?,?)', [(alias,identity) for alias in aliases])
             self.db.execute('INSERT OR REPLACE INTO observations VALUES(?,?,?,?,?,?)', (identity,canonical_url(job.url),kind,now.isoformat(),publication.isoformat() if publication else None,json.dumps(payload)))
@@ -199,16 +200,8 @@ class Store:
                                 and payload['freshness'] == 'expired' else None)
                     self.db.execute('UPDATE vacancies SET payload=?, terminal_reason=? WHERE id=?',
                                     (json.dumps(pending_payload), terminal, identity))
-            if fresh and assessment and not closed and existing and not existing['detected_at']:
-                previous = json.loads(existing['payload']).get('publication') or {}
-                previous_date = parse_date(previous.get('value'))
-                if (previous.get('kind') == 'original_posted' and previous_date
-                        and previous_date < now-timedelta(hours=48)):
-                    # A refreshed listing for the same requisition cannot supersede
-                    # an already-observed original outside the publication window.
-                    fresh = False
-            if fresh and assessment and not closed:
-                self.db.execute('UPDATE vacancies SET detected_at=?, payload=? WHERE id=? AND detected_at IS NULL', (now.isoformat(),json.dumps(payload),identity))
+            if existing is None and assessment and not closed and freshness not in {'expired','future'}:
+                self.db.execute('UPDATE vacancies SET detected_at=? WHERE id=?', (now.isoformat(),identity))
         return identity
 
     def pending(self):
@@ -222,14 +215,22 @@ class Store:
         for row in rows:
             payload=json.loads(row['payload'])
             candidate=payload.get('publication')
-            publication=parse_date(candidate.get('value')) if candidate else None
-            if publication is None:
-                continue
-            if publication > now:
-                continue
-            if publication < now-timedelta(hours=48):
-                self.terminal(row['id'],'expired')
-                continue
+            if payload.get('selection') == 'first_discovery':
+                freshness=publication_window(candidate,now)
+                first_seen=parse_date(row['first_seen'])
+                if freshness=='expired' or first_seen and first_seen < now-timedelta(hours=48):
+                    self.terminal(row['id'],'expired')
+                    continue
+                if freshness=='future':
+                    continue
+            else:
+                # The rollout leaves the old outbox's publication policy intact.
+                publication=parse_date(candidate.get('value')) if candidate else None
+                if publication is None or publication > now:
+                    continue
+                if publication < now-timedelta(hours=48):
+                    self.terminal(row['id'],'expired')
+                    continue
             valid.append(row)
         return valid
 

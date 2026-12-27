@@ -71,7 +71,7 @@ Add one JSON file under `inbox/` using the format documented in `inbox/README.md
 - a direct public post URL;
 - the verified watched author and LinkedIn profile;
 - the exact role;
-- verified publication evidence.
+- verified publication evidence when available.
 
 The inbox run reconciles the post against official listing identity, such as a requisition ID or canonical application link, and deduplicates confirmed vacancies.
 
@@ -81,7 +81,7 @@ A first alert is usable only when all of these are visible:
 
 - the role and employer;
 - direct official or application source link;
-- verified publication evidence within the 48-hour window (official date-only evidence is labeled);
+- first discovery time, plus publication date when known or an explicit unverified label;
 - confirmed and unconfirmed role conditions;
 - author identity for a timeline post;
 - source kind;

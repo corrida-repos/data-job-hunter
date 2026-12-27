@@ -207,6 +207,23 @@ def publication_candidate(job, accept_employer_dates=False):
     return min(candidates,key=lambda e:parse_date(e['value']))
 
 
+def publication_window(candidate, now):
+    """Distinguish known stale publication from evidence that cannot prove age."""
+    value = candidate.get('value') if candidate else None
+    published = parse_date(value)
+    if published is None:
+        return 'unverified'
+    if published > now:
+        return 'future'
+    cutoff = now - timedelta(hours=48)
+    if published >= cutoff:
+        return 'confirmed'
+    calendar_date = re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(value))
+    if calendar_date and published + timedelta(days=1) > cutoff:
+        return 'unverified'
+    return 'expired'
+
+
 def report_date(job, freshness=None):
     if freshness and freshness.get('date'):
         parts = ['Employer posting/repost date: ' + str(freshness['date'])]

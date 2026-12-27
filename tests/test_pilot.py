@@ -64,6 +64,39 @@ class Pilot(unittest.TestCase):
             self.store.observe(job,self.role.evaluate(job))
         self.assertEqual(len(self.store.pending()),0)
 
+    def test_discovery_queues_undated_and_boundary_dates_but_keeps_known_old_out(self):
+        now=datetime(2026,1,3,12,tzinfo=timezone.utc)
+        with patch('job_hunter.store.utcnow',return_value=now):
+            baseline=self.job()
+            prior=self.store.observe(baseline,None)
+            self.assertEqual(self.store.observe(baseline,self.role.evaluate(baseline)),prior)
+            cases=[
+                ('?job_id=2', None, 'unknown', True),
+                ('?job_id=3', '2026-01-01', 'original_posted', True),
+                ('?job_id=4', '2026-01-01T11:59:59Z', 'original_posted', False),
+                ('?job_id=5', '2025-12-31', 'original_posted', False),
+            ]
+            expected=set()
+            for query, date, kind, eligible in cases:
+                job=self.job(posted_at=date,date_kind=kind)
+                job.url+=query
+                identity=self.store.observe(job,self.role.evaluate(job))
+                if eligible:
+                    expected.add(identity)
+                self.assertEqual(self.store.observe(job,self.role.evaluate(job)),identity)
+            self.assertEqual({row['id'] for row in self.store.pending()},expected)
+
+    def test_run_reconciles_publication_before_sending_discoveries(self):
+        company=dict(self.company,rank=1,source={'adapter':'pilot'})
+        undated=self.job()
+        expired=self.job(posted_at=(utcnow()-timedelta(days=3)).isoformat(),date_kind='original_posted')
+        rows=[(job,self.role.evaluate(job)) for job in (undated,expired)]
+        with patch('job_hunter.__main__.scan',return_value=(utcnow(),{'status':'ok'},rows)), \
+                patch('job_hunter.__main__.deliver',side_effect=lambda store: store.pending()) as outbox:
+            run([company],self.store,force=True,send=True)
+        outbox.assert_called_once_with(self.store)
+        self.assertEqual(self.store.pending(),[])
+
     def test_scan_reports_publication_evidence_for_screened_vacancies(self):
         now=datetime(2026,1,1,tzinfo=timezone.utc)
         jobs=[
@@ -395,7 +428,7 @@ class Pilot(unittest.TestCase):
         refreshed=self.job(posted_at=(now-timedelta(hours=3)).isoformat(),date_kind='last_published')
         with patch('job_hunter.store.utcnow',return_value=now):
             undated=self.job()
-            identity=self.store.observe(undated,self.role.evaluate(undated))
+            identity=self.store.observe(undated,None)
             self.assertEqual(self.store.observe(original,self.role.evaluate(original)),identity)
             self.assertEqual(self.store.observe(refreshed,self.role.evaluate(refreshed)),identity)
             self.assertEqual(self.store.pending(),[])

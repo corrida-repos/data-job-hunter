@@ -11,7 +11,7 @@ from urllib.error import URLError
 from cryptography.fernet import Fernet
 
 from job_hunter.data_roles import DataRoles
-from job_hunter.models import Job, parse_date, utcnow
+from job_hunter.models import Job, parse_date
 from job_hunter.notify import deliver, retry_after_seconds
 from job_hunter.snapshot import main as snapshot
 from job_hunter.store import Store
@@ -28,7 +28,6 @@ class Delivery(unittest.TestCase):
             job = Job('fixture', 'Fixture', 'Data Engineer',
                       'https://example.com/jobs/123',
                       description='Build data pipelines. Remote in Portugal.',
-                      posted_at=utcnow().isoformat(), date_kind='original_posted',
                       metadata={'origin': 'PT', 'requisition_id': '123'})
             assessment = DataRoles().evaluate(job)
             self.assertIsNotNone(assessment)
@@ -37,6 +36,8 @@ class Delivery(unittest.TestCase):
                     patch('job_hunter.notify.publish', side_effect=TimeoutError) as publish:
                 self.assertEqual(deliver(store, 'fixture'), [])
                 publish.assert_called_once()
+                self.assertIn('Publication date: unverified',publish.call_args.args[1])
+                self.assertIn('First found:',publish.call_args.args[1])
             self.assertEqual(store.pending(), [])
             store.db.close()
 
@@ -61,6 +62,20 @@ class Delivery(unittest.TestCase):
                 publish.assert_not_called()
             self.assertEqual(store.db.execute('SELECT message_id FROM vacancies').fetchone()[0], 'ack')
             self.assertEqual(store.pending(), [])
+
+            completed = root / 'completed.fernet'
+            reopened = root / 'reopened.sqlite3'
+            with patch.dict(os.environ, {'HUNTER_STATE_KEY': Fernet.generate_key().decode()}):
+                for args in [('encrypt', restored, completed), ('decrypt', completed, reopened)]:
+                    with patch('sys.argv', ['snapshot', *map(str, args)]):
+                        snapshot()
+            final = Store(reopened)
+            self.addCleanup(final.db.close)
+            self.assertEqual(final.observe(job, assessment), identity)
+            with patch('job_hunter.notify.publish') as publish:
+                self.assertEqual(deliver(final, 'fixture'), [])
+                publish.assert_not_called()
+            self.assertEqual(final.db.execute('SELECT message_id FROM vacancies').fetchone()[0], 'ack')
 
     def test_retry_after_accepts_missing_invalid_and_http_date(self):
         self.assertEqual(retry_after_seconds(None), 300)

@@ -12,14 +12,22 @@ from .models import parse_date, utcnow
 def notification(row):
     p = json.loads(row['payload'])
     a = p['assessment']
-    published = parse_date(p['publication']['value'])
+    candidate = p.get('publication') or {}
+    published = parse_date(candidate.get('value'))
     detected = parse_date(row['detected_at'])
-    precision=p.get('publication_precision','timestamp')
-    publication_label=published.date().isoformat()+' (calendar date, UTC boundary)' if precision=='day' else published.isoformat()
-    lines = [p['title'] + ' — ' + p['company'], 'Source: ' + p['kind'],
-             'Published: ' + publication_label, 'Detected: ' + detected.isoformat()]
-    if precision!='day':
+    precision = p.get('publication_precision','timestamp')
+    lines = [p['title'] + ' — ' + p['company'], 'Source: ' + p['kind']]
+    if p.get('selection') == 'first_discovery':
+        lines.append('First found: ' + row['first_seen'])
+    if published is None:
+        lines.append('Publication date: unverified')
+    elif precision == 'day':
+        lines.append('Published: ' + published.date().isoformat() + ' (calendar date)')
+    else:
+        lines.append('Published: ' + published.isoformat())
         lines.append(f'Publication → detection: {(detected-published).total_seconds():.0f}s')
+    if p.get('selection') != 'first_discovery':
+        lines.append('Detected: ' + detected.isoformat())
     if p.get('author'):
         lines.append('Author: ' + p['author'])
     lines.extend(['Assessment: ' + a['status'], 'Location: ' + (p['location'] or 'unconfirmed'),
