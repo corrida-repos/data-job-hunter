@@ -10,6 +10,16 @@
 
 The ntfy topic is already configured in the GitHub Actions runner as a repository secret. No topic value is stored in this repository.
 
+### iPhone Home Screen web app
+
+If alerts appear inside the native ntfy app but iOS does not show banners, use the Home Screen web app. It can receive notifications from the existing vacancy topic through Safari Web Push.
+
+1. Open [ntfy.sh/app](https://ntfy.sh/app) in Safari. Use Share → Add to Home Screen. Leave Open as Web App enabled if shown.
+2. Open ntfy from the new Home Screen icon. Subscribe to the existing vacancy topic with the same private value used by the native app and GitHub Actions. Allow notifications when prompted.
+3. Return to the Home Screen and run the test below. A banner from the web app confirms the phone can display notifications from that topic.
+
+Open the web app periodically. ntfy pauses background notifications after a week without opening it. [ntfy web app guide](https://docs.ntfy.sh/subscribe/web/)
+
 ## 2. Trigger a test alert
 
 The safest end-to-end cloud test is a workflow dispatch:
