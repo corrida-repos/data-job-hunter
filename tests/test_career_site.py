@@ -323,3 +323,27 @@ class CareerSite(unittest.TestCase):
         self.assertNotIn('newsletter', job.description)
         self.assertIsNone(DataRoles().evaluate(job))
         self.assertIsNone(publication_candidate(job, accept_employer_dates=True))
+
+    def test_aubay_lists_active_public_roles_without_fetching_restricted_details(self):
+        listing = 'https://www.aubay.pt/carreira'
+        active = {
+            'id': 42, 'active': True, 'titlePt': 'Data Engineer',
+            'startDate': '2026-12-26', 'location': 'Lisboa',
+        }
+        attributes = {'opportunities': {'jobs': [active, {**active, 'id': 43, 'active': False}]}}
+        state = {'props': {'pageProps': {'document': {'attributes': attributes}}}}
+        client = Mock()
+        client.text.return_value = f'<script id="__NEXT_DATA__">{json.dumps(state)}</script>'
+        company = {'id': 'aubay', 'name': 'Aubay', 'careers_url': listing,
+                   'source': {'adapter': 'aubay_jobs'}}
+
+        result = DataFetcher(client, DataRoles()).fetch(company)
+
+        self.assertFalse(result.complete)
+        self.assertEqual(result.discovered, 1)
+        self.assertEqual(len(result.jobs), 1)
+        job = result.jobs[0]
+        self.assertEqual(job.url, listing + '?o=42')
+        self.assertTrue(job.metadata['date_page_checked'])
+        self.assertIsNone(publication_candidate(job, accept_employer_dates=True))
+        client.text.assert_called_once()

@@ -620,6 +620,38 @@ class DataFetcher(Fetcher):
         start = self.s.get('listing_url', self.c['careers_url'])
         self.career_site(rendered_listing(start, self.http))
 
+    def aubay_jobs(self):
+        listing = self.c['careers_url']
+        doc = document(self.read(listing))
+        payloads = doc.xpath('//script[@id="__NEXT_DATA__"]/text()')
+        if len(payloads) != 1:
+            raise FetchError('Aubay careers inventory missing', 'schema_changed')
+        attrs = json.loads(payloads[0])['props']['pageProps']['document']['attributes']
+        rows = require_list(attrs['opportunities'], 'jobs')
+        seen = set()
+        for row in rows:
+            if row['active'] is False:
+                continue
+            identity = str(row['id'])
+            title = (row.get('titlePt') or row.get('titleEn') or '').strip()
+            if row['active'] is not True or not identity.isdecimal() or not title:
+                self.partial('Some Aubay listings lack a verified identity or availability')
+                continue
+            if identity in seen:
+                self.partial('Aubay returned duplicate vacancy identities')
+                continue
+            seen.add(identity)
+            self.r.discovered += 1
+            if not self.wanted(title):
+                continue
+            job = self.new(title, with_query(listing, o=identity), identity,
+                           location=row.get('location') or '')
+            # The public listing has no verified date or full description.
+            # Its separate detail API is prohibited by the site's robots policy.
+            job.metadata['date_page_checked'] = True
+            self.r.jobs.append(job)
+        self.partial('Public listing inventory only; vacancy details unavailable')
+
     def bi4all_jobs(self):
         endpoint = self.s['jobs_url']
         response = self.read(endpoint, as_json=True, headers={'Accept-Language': 'en'})

@@ -1483,8 +1483,7 @@
     "origin": "FR",
     "id": "data-aubay",
     "source": {
-      "adapter": "career_site",
-      "max_pages": 10,
+      "adapter": "aubay_jobs",
       "budget_seconds": 90
     },
     "original_rank": 21,
