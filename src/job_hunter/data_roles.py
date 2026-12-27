@@ -72,12 +72,20 @@ EXPERIENCE_AMOUNT = r'(?:\d{1,2}|' + '|'.join(EXPERIENCE_NUMBERS) + ')'
 def experience_requirement(description):
     """Extract clearly expressed minimums, avoiding explicit optional experience."""
     values=[]
+    optional_section=False
+    amount=EXPERIENCE_AMOUNT
     for original in re.split(r'[\n;.!?]+',description):
         line=norm(original)
-        if re.search(r'\b(?:up to|at most|maximum(?: of)?|no more than|prefer(?:red)?|preferably|preference|desired?|desirable|nice to have|a plus|ideally|optional|preferencial(?:mente)?|valorizad[oa]|desej[a]?vel|opcional|de preferencia|ate|no maximo|maximo(?: de)?|quando muito)\b',line):
-            if not re.search(r'\b(?:required|requirements|minimum(?: qualifications)?|must have|essential|requisitos|minimo|pelo menos|obrigatori[oa]|necessari[oa])\b',line):
-                continue
-        amount=EXPERIENCE_AMOUNT
+        if re.search(r'^(?:nice to have|preferred qualifications|desirable|optional|a plus|requisitos preferenciais)\s*(?::|$)',line):
+            optional_section=True
+        elif re.search(r'^(?:required|requirements|minimum(?: qualifications)?|must have|essential|mandatory|requisitos|minimo)\s*(?::|$)',line):
+            optional_section=False
+        if optional_section or re.search(
+                r'\b(?:prefer(?:red)?|preferably|preference|desired?|desirable|nice to have|a plus|ideally|optional|preferencial(?:mente)?|valorizad[oa]|desej[a]?vel|opcional|de preferencia)\b',line):
+            continue
+        line=re.sub(
+            rf'\b(?:up to|at most|maximum(?: of)?|no more than|ate|no maximo|maximo(?: de)?|quando muito)\s*{amount}\s*(?:years?|anos?)\b',
+            '',line)
         range_end=rf'\s*(?:[-–—]|to|a)\s*{amount}\s*(?:years?|anos?)\b'
         matches=re.findall(rf'\b({amount}){range_end}',line)
         without_ranges=re.sub(rf'\b{amount}{range_end}','',line)
