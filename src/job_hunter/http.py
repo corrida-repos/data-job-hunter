@@ -14,9 +14,10 @@ from urllib.parse import urlsplit, urljoin, urlencode
 USER_AGENT = "DataJobHunter/1.0 (personal vacancy monitor; public employer job listings)"
 
 class FetchError(Exception):
-    def __init__(self, message, kind="error"):
+    def __init__(self, message, kind="error", *, status_code=None):
         super().__init__(message)
         self.kind = kind
+        self.status_code = status_code
 
 
 def retry_after_seconds(value, fallback):
@@ -137,7 +138,7 @@ class HttpClient:
                         raise FetchError(f"HTTP {e.code}; retry deferred: {url}", "rate_limited") from e
                     if not transient or attempt >= retry_limit:
                         kind = "blocked" if e.code in {401,403} else "not_found" if e.code in {404,410} else "error"
-                        raise FetchError(f"HTTP {e.code}: {url}", kind) from e
+                        raise FetchError(f"HTTP {e.code}: {url}", kind, status_code=e.code) from e
                 except (urllib.error.URLError, TimeoutError, OSError) as e:
                     if attempt >= retry_limit:
                         raise FetchError(f"{type(e).__name__}: {e}: {url}", "network_error") from e

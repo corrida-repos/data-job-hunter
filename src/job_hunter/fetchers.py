@@ -119,6 +119,8 @@ class Fetcher:
         except FetchError as e:
             self.partial('Some candidate details are unavailable; see per-job detail_error')
             job.metadata['detail_error'] = str(e)
+            if e.status_code == 410:
+                job.metadata.update(closed=True, date_page_checked=True)
         return job
 
     def greenhouse(self):

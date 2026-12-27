@@ -42,6 +42,8 @@ class DataFetcher(Fetcher):
         try:
             enrich_dates(job, self.read(job.url), job.url)
         except FetchError as error:
+            if error.status_code == 410:
+                job.metadata.update(closed=True, date_page_checked=True)
             if error.kind in {'robots_denied', 'robots_unavailable', 'blocked', 'rate_limited'}:
                 self.date_lookups = 8
             return False

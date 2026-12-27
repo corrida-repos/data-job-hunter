@@ -8,7 +8,9 @@ from unittest.mock import patch
 from job_hunter.maintenance import apply_review
 from job_hunter.__main__ import run, scan, select_due_sources
 from datetime import datetime, timezone
+from job_hunter.data_boards import DataFetcher
 from job_hunter.data_roles import DataRoles
+from job_hunter.http import FetchError
 from job_hunter.models import FetchResult, Job, utcnow
 from job_hunter.notify import send_test
 from job_hunter.posting_dates import add_evidence, enrich_dates, publication_candidate
@@ -113,6 +115,22 @@ class Pilot(unittest.TestCase):
                 reopened.db.close()
         self.assertEqual(len(read_urls),16)
         self.assertEqual(set(read_urls),set(urls))
+
+    def test_gone_detail_closes_a_pending_vacancy(self):
+        company=dict(self.company,source={'adapter':'career_site'})
+        job=self.job(posted_at=utcnow().isoformat(),date_kind='original_posted')
+        assessment=self.role.evaluate(job)
+        identity=self.store.observe(job,assessment)
+        self.assertEqual(len(self.store.pending()),1)
+
+        fetcher=DataFetcher(None,self.role)
+        with patch.object(fetcher,'read',return_value='<html></html>'):
+            fetcher.fetch(company)
+        with patch.object(fetcher,'read',side_effect=FetchError('gone','not_found',status_code=410)):
+            fetcher.detail(job)
+        self.assertTrue(job.metadata['date_page_checked'])
+        self.assertEqual(self.store.observe(job,assessment),identity)
+        self.assertEqual(self.store.pending(),[])
 
     def test_publication_requires_job_specific_evidence(self):
         job=self.job(source_id='123')
