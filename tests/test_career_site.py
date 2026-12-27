@@ -271,3 +271,35 @@ class CareerSite(unittest.TestCase):
         result = DataFetcher(client, DataRoles()).fetch(company)
         self.assertFalse(result.complete)
         self.assertEqual(result.discovered, 1)
+
+    def test_bi4all_public_list_requires_open_status_and_does_not_infer_dates(self):
+        endpoint = 'https://employee-backend-bi4all.azurewebsites.net/api/LandingPage/GetOpporturnities?type=GENERAL'
+        identity = '76baa379-e705-411a-998e-85d8de4d60ac'
+        open_job = {
+            'canApply': True, 'hiringOfferID': identity, 'name': 'Data Engineer',
+            'description': '<p>Build and maintain data pipelines across the company and monitor data quality.</p>',
+            'profileDescription': '<p>Experience with SQL.</p>', 'localType': 'Lisboa',
+            'hiringOfferDate': '2026-12-26',
+        }
+        client = Mock()
+        client.json.return_value = {'error': False, 'code': 200, 'value': {'opportunities': [
+            open_job, {**open_job, 'canApply': False, 'hiringOfferID': 'closed'},
+        ]}}
+        company = {'id': 'bi4all', 'name': 'BI4ALL',
+                   'careers_url': 'https://careers.bi4allconsulting.com/en/',
+                   'source': {'adapter': 'bi4all_jobs', 'jobs_url': endpoint}}
+
+        result = DataFetcher(client, DataRoles()).fetch(company)
+
+        self.assertTrue(result.complete)
+        self.assertEqual(result.discovered, 1)
+        self.assertEqual(len(result.jobs), 1)
+        job = result.jobs[0]
+        self.assertEqual(job.url, 'https://careers.bi4allconsulting.com/opportunities/detail/' + identity + '?lang=en')
+        self.assertIn('Experience with SQL.', job.description)
+        self.assertIsNone(publication_candidate(job, accept_employer_dates=True))
+
+        client.json.return_value['error'] = True
+        result = DataFetcher(client, DataRoles()).fetch(company)
+        self.assertEqual(result.status, 'source_error')
+        self.assertFalse(result.complete)

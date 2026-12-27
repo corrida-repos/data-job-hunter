@@ -2525,9 +2525,8 @@
     "name": "BI4ALL",
     "careers_url": "https://careers.bi4allconsulting.com/en/",
     "source": {
-      "adapter": "html",
-      "listing_url": "https://careers.bi4allconsulting.com/en/opportunities/overview",
-      "job_pattern": "/opportunities/detail/",
+      "adapter": "bi4all_jobs",
+      "jobs_url": "https://employee-backend-bi4all.azurewebsites.net/api/LandingPage/GetOpporturnities?type=GENERAL",
       "budget_seconds": 90
     },
     "origin": "PT",

@@ -616,6 +616,41 @@ class DataFetcher(Fetcher):
         start = self.s.get('listing_url', self.c['careers_url'])
         self.career_site(rendered_listing(start, self.http))
 
+    def bi4all_jobs(self):
+        endpoint = self.s['jobs_url']
+        response = self.read(endpoint, as_json=True, headers={'Accept-Language': 'en'})
+        if response.get('error') is not False or response.get('code') != 200:
+            raise FetchError('BI4ALL public opportunities request failed', 'source_error')
+        rows = require_list(response.get('value'), 'opportunities')
+        seen = set()
+        for row in rows:
+            if row['canApply'] is False:
+                continue
+            identity = row['hiringOfferID']
+            title = row['name'].strip()
+            if (row['canApply'] is not True or not title
+                    or not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', identity, re.I)):
+                self.partial('Some BI4ALL opportunities lack a verified identity or availability')
+                continue
+            if identity in seen:
+                self.partial('BI4ALL returned duplicate opportunity identities')
+                continue
+            seen.add(identity)
+            self.r.discovered += 1
+            if not self.wanted(title):
+                continue
+            description = '\n'.join(plain(row.get(field) or '')
+                                    for field in ('description', 'profileDescription')).strip()
+            if len(description) < 60:
+                self.partial('Some BI4ALL opportunity descriptions could not be extracted')
+                continue
+            location = (row.get('localType') or '').strip()
+            if location.casefold() == self.c['name'].casefold():
+                location = ''
+            url = urljoin(self.c['careers_url'], '/opportunities/detail/' + identity + '?lang=en')
+            self.r.jobs.append(self.new(title, url, identity, location=location,
+                                        description=description, detail_ok=True))
+
     def dellent_jobs(self):
         endpoint = self.s['jobs_url']
         inventory = require_list(self.read(endpoint, as_json=True), 'careers')
