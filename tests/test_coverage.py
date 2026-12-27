@@ -79,3 +79,29 @@ class Coverage(unittest.TestCase):
         self.assertEqual(runner['median_completed_interval_minutes'], 90)
         self.assertEqual(runner['max_completed_interval_minutes'], 120)
         self.assertIn('Completed scanner runs by trigger: push 1, schedule 2', markdown(result))
+
+    def test_outbox_report_distinguishes_awaiting_retry_and_terminal_detections(self):
+        now = datetime(2026, 12, 26, 22, tzinfo=timezone.utc)
+        with TemporaryDirectory() as directory:
+            store = Store(Path(directory) / 'coverage.sqlite3')
+            try:
+                payload = '{}'
+                with store.db:
+                    for identity, delivered in [('pending', None), ('retry', None),
+                                                ('terminal', None), ('delivered', now.isoformat())]:
+                        store.db.execute(
+                            'INSERT INTO vacancies(id,company,first_seen,payload,detected_at,delivered_at)'
+                            ' VALUES(?,?,?,?,?,?)',
+                            (identity, 'fixture', now.isoformat(), payload, now.isoformat(), delivered))
+                store.retry('retry', now+timedelta(minutes=5), 'fixture')
+                store.terminal('terminal', 'expired')
+                with patch('job_hunter.coverage.utcnow', return_value=now):
+                    result = report([], store)
+            finally:
+                store.db.close()
+
+        self.assertEqual(result['outbox'], {
+            'awaiting_delivery': 1, 'retry_scheduled': 1, 'terminal': 1})
+        self.assertEqual(result['detection_to_delivery_seconds']['samples'], 1)
+        self.assertIn('Undelivered detections: 1 awaiting delivery, 1 scheduled for retry, 1 terminal.',
+                      markdown(result))
