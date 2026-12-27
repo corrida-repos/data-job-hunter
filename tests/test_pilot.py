@@ -339,6 +339,20 @@ class Pilot(unittest.TestCase):
         self.assertEqual(row['terminal_reason'],'expired')
         self.assertEqual(json.loads(row['payload'])['publication']['value'],original.posted_at)
 
+    def test_old_original_prevents_later_republication_detection(self):
+        now=datetime(2026,1,1,tzinfo=timezone.utc)
+        original=self.job(posted_at=(now-timedelta(days=3)).isoformat(),date_kind='original_posted')
+        refreshed=self.job(posted_at=(now-timedelta(hours=3)).isoformat(),date_kind='last_published')
+        with patch('job_hunter.store.utcnow',return_value=now):
+            undated=self.job()
+            identity=self.store.observe(undated,self.role.evaluate(undated))
+            self.assertEqual(self.store.observe(original,self.role.evaluate(original)),identity)
+            self.assertEqual(self.store.observe(refreshed,self.role.evaluate(refreshed)),identity)
+            self.assertEqual(self.store.pending(),[])
+        row=self.store.db.execute('SELECT detected_at,payload FROM vacancies WHERE id=?',(identity,)).fetchone()
+        self.assertIsNone(row['detected_at'])
+        self.assertEqual(json.loads(row['payload'])['publication']['value'],original.posted_at)
+
     def test_outbox_missing_topic_and_expiry(self):
         job=self.job(posted_at=(utcnow()-timedelta(hours=47)).isoformat(),date_kind='original_posted')
         identity=self.store.observe(job,self.role.evaluate(job))

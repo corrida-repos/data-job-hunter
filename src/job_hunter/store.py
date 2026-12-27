@@ -179,7 +179,7 @@ class Store:
                 self.db.execute(
                     'UPDATE vacancies SET terminal_reason=? WHERE id=?',
                     ('closed_or_superseded',identity))
-            if (existing and existing['detected_at'] and not existing['delivered_at']
+            if (existing and not existing['delivered_at']
                     and not existing['terminal_reason'] and not closed
                     and kind == 'official' and candidate and candidate['kind'] == 'original_posted'):
                 pending_payload = json.loads(existing['payload'])
@@ -195,9 +195,18 @@ class Store:
                          previous_date is None or publication < previous_date)):
                     pending_payload.update(publication=candidate, publication_precision=precision,
                                            freshness=payload['freshness'])
-                    terminal = 'expired' if payload['freshness'] == 'expired' else None
+                    terminal = ('expired' if existing['detected_at']
+                                and payload['freshness'] == 'expired' else None)
                     self.db.execute('UPDATE vacancies SET payload=?, terminal_reason=? WHERE id=?',
                                     (json.dumps(pending_payload), terminal, identity))
+            if fresh and assessment and not closed and existing and not existing['detected_at']:
+                previous = json.loads(existing['payload']).get('publication') or {}
+                previous_date = parse_date(previous.get('value'))
+                if (previous.get('kind') == 'original_posted' and previous_date
+                        and previous_date < now-timedelta(hours=48)):
+                    # A refreshed listing for the same requisition cannot supersede
+                    # an already-observed original outside the publication window.
+                    fresh = False
             if fresh and assessment and not closed:
                 self.db.execute('UPDATE vacancies SET detected_at=?, payload=? WHERE id=? AND detected_at IS NULL', (now.isoformat(),json.dumps(payload),identity))
         return identity
