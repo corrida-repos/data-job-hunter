@@ -90,7 +90,7 @@ jobs:
           for name in "${assets[@]}"; do
             if gh release download hunter-state --pattern "$name" --dir state && PYTHONPATH=src python -m job_hunter.snapshot decrypt "state/$name" state/restored.sqlite3; then
               mv -f state/restored.sqlite3 state/hunter.sqlite3
-              touch state/.restore-validated
+              printf '%s\n' "$name" > state/.restore-validated
               echo "Restored durable snapshot $name"
               break
             fi
@@ -123,8 +123,11 @@ jobs:
           rm -f "$listing"
           old_listing=$(mktemp)
           gh release view hunter-state --json assets --jq '[.assets[] | select(.name | startswith("state-"))] | sort_by(.createdAt) | reverse | .[3:][] | .name' > "$old_listing"
+          restored=$(cat state/.restore-validated)
           while read -r old; do
-            if [ -n "$old" ]; then gh release delete-asset hunter-state "$old" --yes; fi
+            if [ -n "$old" ] && [ "$old" != "$restored" ]; then
+              gh release delete-asset hunter-state "$old" --yes
+            fi
           done < "$old_listing"
           rm -f "$old_listing"
       - name: Publish coverage and measured intervals
