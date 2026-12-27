@@ -83,6 +83,37 @@ class Pilot(unittest.TestCase):
         self.assertEqual(summary['publication_evidence'],{
             'within_window':1,'outside_window':1,'future':1,'unverified':1})
 
+    def test_date_lookup_rotation_reaches_later_vacancies_after_reopen(self):
+        company=dict(self.company,rank=1,source={'adapter':'pilot'})
+        urls=[self.url+'?job_id='+str(index) for index in range(12)]
+        def inventory(fetcher,company):
+            result=FetchResult('pilot','Pilot','pilot',jobs=[
+                Job('pilot','Pilot','Data Engineer',url,
+                    description='Build data pipelines. Remote in Portugal.') for url in urls])
+            fetcher.r=result
+            fetcher.details=0
+            fetcher.deadline=float('inf')
+            return result
+        read_urls=[]
+        def read(fetcher,url):
+            read_urls.append(url)
+            return '<html>No publication date</html>'
+        with patch('job_hunter.data_boards.DataFetcher.fetch',inventory), \
+                patch('job_hunter.data_boards.DataFetcher.read',read), \
+                patch('builtins.print'):
+            run([company],self.store,force=True,workers=1)
+            self.assertEqual(len(read_urls),8)
+            self.assertEqual(self.store.lookup_cursor('pilot')['cursor'],8)
+            reopened=Store(Path(self.temp.name)/'state.sqlite3')
+            try:
+                run([company],reopened,force=True,workers=1)
+                self.assertEqual(reopened.lookup_cursor('pilot')['cursor'],16)
+                self.assertEqual(reopened.lookup_cursor('pilot','cloud')['cursor'],0)
+            finally:
+                reopened.db.close()
+        self.assertEqual(len(read_urls),16)
+        self.assertEqual(set(read_urls),set(urls))
+
     def test_publication_requires_job_specific_evidence(self):
         job=self.job(source_id='123')
         body='''<html><h1>Data Engineer</h1><script type="application/ld+json">
@@ -127,7 +158,7 @@ class Pilot(unittest.TestCase):
 
     def test_source_failure_isolated_and_recovery_logged(self):
         companies=[dict(self.company,id='a',name='A',rank=1,source={'adapter':'pilot'}),dict(self.company,id='b',name='B',rank=2,source={'adapter':'pilot'})]
-        def first(company,client):
+        def first(company,client,**kwargs):
             if company['id']=='a': raise RuntimeError('synthetic source failure')
             return utcnow(),{'status':'ok','complete':True},[]
         with patch('job_hunter.__main__.scan',side_effect=first):

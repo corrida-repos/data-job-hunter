@@ -223,18 +223,6 @@ class Store:
             'source_id':source_id,'environment':environment,'cursor':0,
             'resolved':0,'attempted':0,'failed':0,'deferred':0}
 
-    def record_lookup(self, source_id, environment, *, resolved=False,
-                      attempted=False, failed=False, deferred=False):
-        with self.db:
-            self.db.execute(
-                'INSERT INTO undated_lookup_state(source_id,environment,cursor,resolved,attempted,failed,deferred)'
-                ' VALUES(?,?,?,?,?,?,?) ON CONFLICT(source_id,environment) DO UPDATE SET'
-                ' cursor=cursor+1,resolved=resolved+excluded.resolved,'
-                ' attempted=attempted+excluded.attempted,failed=failed+excluded.failed,'
-                ' deferred=deferred+excluded.deferred',
-                (source_id,environment,int(deferred)+int(attempted)+int(resolved),
-                 int(resolved),int(attempted),int(failed),int(deferred)))
-
     def delivered(self, identity, message_id):
         with self.db:
             self.db.execute('UPDATE vacancies SET delivered_at=?, message_id=? WHERE id=?', (utcnow().isoformat(),message_id,identity))
@@ -254,6 +242,18 @@ class Store:
                 'first_attempted_at=COALESCE(source_state.first_attempted_at,excluded.first_attempted_at), '
                 'attempted_count=source_state.attempted_count+1',
                 (source_id,environment,started.isoformat(),started.isoformat()))
+
+            lookups=summary.get('publication_lookups')
+            if lookups:
+                attempted=lookups.get('attempted',0)
+                self.db.execute(
+                    'INSERT INTO undated_lookup_state(source_id,environment,cursor,resolved,attempted,failed,deferred)'
+                    ' VALUES(?,?,?,?,?,?,?) ON CONFLICT(source_id,environment) DO UPDATE SET'
+                    ' cursor=cursor+excluded.cursor,resolved=resolved+excluded.resolved,'
+                    ' attempted=attempted+excluded.attempted,failed=failed+excluded.failed,'
+                    ' deferred=deferred+excluded.deferred',
+                    (source_id,environment,attempted,lookups.get('resolved',0),attempted,
+                     lookups.get('failed',0),lookups.get('deferred',0)))
 
     def last_check(self, source_id, environment=None):
         row = self.last_status(source_id,environment)

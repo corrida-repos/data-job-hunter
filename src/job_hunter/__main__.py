@@ -17,7 +17,7 @@ from .store import Store
 from .social import ingest
 
 
-def scan(company, client):
+def scan(company, client, *, date_cursor=0):
     started=utcnow()
     roles=DataRoles()
     fetcher=DataFetcher(client,roles,max_details=company['source'].get('max_details',80))
@@ -39,8 +39,6 @@ def scan(company, client):
                     rejected[reason]=rejected.get(reason,0)+1
                 potential += assessment['status']=='potential'
                 confirmed += assessment['status']=='confirmed'
-                if not publication_candidate(job,accept_employer_dates=True):
-                    fetcher.lookup_date(job)
                 rows.append((job,assessment))
             else:
                 for reason in getattr(roles,'last_reasons',[]):
@@ -49,6 +47,27 @@ def scan(company, client):
             parse_errors+=1
             rejected['parse-error']=rejected.get('parse-error',0)+1
             job.metadata['screen_error']=type(error).__name__
+    undated=sorted((job for job,_ in rows if not job.metadata.get('date_page_checked')
+                    and not publication_candidate(job,accept_employer_dates=True)),
+                   key=lambda job:job.key)
+    lookup_counts=Counter()
+    if undated:
+        start=date_cursor % len(undated)
+        for job in undated[start:]+undated[:start]:
+            try:
+                outcome=fetcher.lookup_date(job)
+            except Exception:
+                parse_errors+=1
+                rejected['parse-error']=rejected.get('parse-error',0)+1
+                outcome=False
+            if outcome is None:
+                break
+            lookup_counts['attempted'] += 1
+            if not outcome:
+                lookup_counts['failed'] += 1
+            elif publication_candidate(job,accept_employer_dates=True):
+                lookup_counts['resolved'] += 1
+        lookup_counts['deferred']=len(undated)-lookup_counts['attempted']
     summary=result.summary()
     summary['elapsed_with_screen_seconds']=(utcnow()-started).total_seconds()
     summary['matched_conditions']=len(rows)
@@ -66,6 +85,8 @@ def scan(company, client):
         else:
             dates['within_window'] += 1
     summary['publication_evidence']=dict(dates)
+    if lookup_counts:
+        summary['publication_lookups']=dict(lookup_counts)
     summary['rejected_by_reason']=rejected
     summary['potential']=potential
     summary['confirmed']=confirmed
@@ -134,7 +155,7 @@ def select_due_sources(companies, store, now=None, *, force=False, limit=None,
                 due.append((overdue,company['rank'],source_id,company))
     never_attempted.sort(key=lambda c:(c['rank'],c.get('source_key',c['id']),c['name']))
     due.sort(key=lambda item:(-item[0],item[1],item[2]))
-    selected=never_attempted[:bootstrap_slots] if not force else never_attempted
+    selected=never_attempted[:bootstrap_slots] if not force else never_attempted.copy()
     selected_ids={c.get('source_key',c['id']) for c in selected}
     for _,_,source_id,company in due:
         if len(selected) >= (limit or 10**9):
@@ -170,7 +191,12 @@ def run(companies, store, *, force=False, workers=12, send=False, limit=None):
         if send:
             deliver(store)
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures={pool.submit(scan,c,client):(c,utcnow()) for c in due}
+            futures={}
+            for company in due:
+                source_id=company.get('source_key',company['id'])
+                cursor=store.lookup_cursor(source_id,environment)['cursor']
+                future=pool.submit(scan,company,client,date_cursor=cursor)
+                futures[future]=company,utcnow()
             for future in as_completed(futures):
                 company,started=futures[future]
                 source_id=company.get('source_key',company['id'])

@@ -36,7 +36,7 @@ class DataFetcher(Fetcher):
         if (job.metadata.get('date_page_checked') or self.date_lookups >= 8
                 or self.details >= self.max_details or time.monotonic() >= self.deadline
                 or self.r.status in {'robots_denied', 'robots_unavailable', 'blocked', 'rate_limited'}):
-            return
+            return None
         self.date_lookups += 1
         self.details += 1
         try:
@@ -44,6 +44,8 @@ class DataFetcher(Fetcher):
         except FetchError as error:
             if error.kind in {'robots_denied', 'robots_unavailable', 'blocked', 'rate_limited'}:
                 self.date_lookups = 8
+            return False
+        return True
 
     def teamtailor(self):
         start = self.s.get('listing_url', self.c['careers_url'])
