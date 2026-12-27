@@ -3,10 +3,10 @@
 ## 1. Subscribe on your phone
 
 1. Install ntfy for Android or iOS.
-2. Add a topic subscription.
+2. Add a topic subscription on `ntfy.sh`.
 3. Enter the exact private topic stored in the GitHub secret `NTFY_TOPIC`.
 4. Use the topic name only in ntfy and this private repository configuration. Do not publish it in issues, screenshots or source files.
-5. Enable notifications for the ntfy app and, on Android, disable battery optimization if alerts are delayed.
+5. On iPhone, enable Allow Notifications and Banners in Settings → Notifications → ntfy. On Android, enable notifications and check battery optimization if alerts are delayed.
 
 The ntfy topic is already configured in the GitHub Actions runner as a repository secret. No topic value is stored in this repository.
 
@@ -32,7 +32,7 @@ $env:PYTHONPATH='src'
 python -m job_hunter --test-notification
 ```
 
-Confirm the phone receives a notification titled `Data Job Hunter test`. The test alert explicitly does not create a vacancy.
+Look for `Data Job Hunter test` both in the ntfy subscription’s message list and as a phone notification. A successful Actions run confirms that ntfy accepted the publish. If the test appears in the list without a banner, review notification permissions, muted alerts, and Focus. If it is absent from the list, compare the server and topic privately with the values used to configure the workflow. The test does not create a vacancy.
 
 ## 3. Verify the GitHub secrets
 
@@ -61,7 +61,7 @@ This is a local observation run and does not send unless `--send` is added. Firs
 
 The GitHub workflow requests a ten-minute schedule and scans every due source. Normal cloud delivery uses `--send` automatically for scheduled and ordinary dispatched runs. Actual intervals depend on GitHub runner availability.
 
-## 5. Approve a real or synthetic LinkedIn hiring post
+## 5. Approve a reviewed LinkedIn hiring post
 
 LinkedIn personal timelines require reviewed or authorized evidence. Do not attempt to scrape LinkedIn without approval.
 

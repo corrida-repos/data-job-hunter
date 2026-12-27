@@ -76,7 +76,7 @@ class Pilot(unittest.TestCase):
                 ('?job_id=4', '2026-01-01T11:59:59Z', 'original_posted', False),
                 ('?job_id=5', '2025-12-31', 'original_posted', False),
             ]
-            expected=set()
+            expected={prior}
             for query, date, kind, eligible in cases:
                 job=self.job(posted_at=date,date_kind=kind)
                 job.url+=query
@@ -85,6 +85,40 @@ class Pilot(unittest.TestCase):
                     expected.add(identity)
                 self.assertEqual(self.store.observe(job,self.role.evaluate(job)),identity)
             self.assertEqual({row['id'] for row in self.store.pending()},expected)
+
+    def test_rediscovery_can_queue_an_unalerted_job_without_using_first_seen_as_age(self):
+        now=datetime(2026,1,3,12,tzinfo=timezone.utc)
+        seen_at=now-timedelta(days=5)
+        with patch('job_hunter.store.utcnow',return_value=seen_at):
+            jobs = {}
+            for requisition, status in enumerate(('undelivered','expired','delivered','closed'),start=1):
+                job=self.job()
+                job.url+=f'?job_id={requisition}'
+                identity=self.store.observe(job,self.role.evaluate(job))
+                jobs[status]=(job,identity)
+            self.store.terminal(jobs['expired'][1],'expired')
+            self.store.delivered(jobs['delivered'][1],'prior-server-ack')
+            self.store.terminal(jobs['closed'][1],'closed_or_superseded')
+        with patch('job_hunter.store.utcnow',return_value=now):
+            for job, identity in jobs.values():
+                self.assertEqual(self.store.observe(job,self.role.evaluate(job)),identity)
+            pending={row['id']:row for row in self.store.pending()}
+        self.assertEqual(set(pending),{jobs['undelivered'][1],jobs['expired'][1]})
+        self.assertTrue(all(row['first_seen']==seen_at.isoformat() for row in pending.values()))
+
+    def test_undated_pick_expires_at_its_official_closing_time(self):
+        now=datetime(2026,1,3,12,tzinfo=timezone.utc)
+        closing=now+timedelta(days=3)
+        job=self.job(valid_through=closing.isoformat())
+        with patch('job_hunter.store.utcnow',return_value=now), \
+                patch('job_hunter.data_roles.utcnow',return_value=now):
+            identity=self.store.observe(job,self.role.evaluate(job))
+            self.assertEqual([row['id'] for row in self.store.pending()],[identity])
+        with patch('job_hunter.store.utcnow',return_value=closing):
+            self.assertEqual(self.store.pending(),[])
+            self.assertEqual(self.store.db.execute(
+                'SELECT terminal_reason FROM vacancies WHERE id=?',(identity,)).fetchone()[0],
+                'closed_or_superseded')
 
     def test_run_reconciles_publication_before_sending_discoveries(self):
         company=dict(self.company,rank=1,source={'adapter':'pilot'})

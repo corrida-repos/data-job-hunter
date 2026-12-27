@@ -140,7 +140,7 @@ def markdown(result):
            f'{priority["completed_in_last_hour"]}/{priority["sources"]} completed in the last hour. '
            f'{priority["success_intervals_within_hour"]}/{priority["success_intervals"]} observed gaps between complete scans were at most 60 minutes.','',
            '## Delivery metrics','',
-           f'First-discovery picks recorded: {result["discoveries"]["queued"]}; '
+           f'First-alert picks recorded: {result["discoveries"]["queued"]}; '
            f'acknowledged by ntfy: {result["discoveries"]["delivered"]}.','',
            f'Undelivered detections: {result["outbox"]["awaiting_delivery"]} awaiting delivery, '
            f'{result["outbox"]["retry_scheduled"]} scheduled for retry, '

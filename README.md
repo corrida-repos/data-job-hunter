@@ -13,7 +13,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 PYTHONPATH=src python -m job_hunter.coverage
 ```
 
-A qualifying vacancy can be picked when its identity is first discovered, including when its publication date is unverified. Known closed vacancies and vacancies verifiably published more than 48 hours ago are excluded. Alerts label first discovery separately from publication. Existing vacancy history is the baseline, so the policy does not backfill previously observed records. The scanner reconciles the current run's observations before sending its picks.
+A currently observed vacancy can qualify for its first ntfy alert if it passes screening and its identity has no recorded ntfy acknowledgement. Previous sightings alone do not rule it out. Closed and future-dated vacancies, and vacancies verifiably published more than 48 hours ago, are excluded. Unverified publication dates can qualify, with first discovery shown separately. The scanner reconciles the current run's observations before sending its picks.
 
 The `--send` flag enables delivery to `NTFY_TOPIC`. A run without this flag records observations without sending anything. All sources write their individual status, elapsed time and coverage evidence, including zero-vacancy successful checks. State lives in `state/hunter.sqlite3`. To enable the limited browser renderer, install Playwright and use a local Chrome/Chromium executable.
 

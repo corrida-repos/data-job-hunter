@@ -106,7 +106,7 @@ class Coverage(unittest.TestCase):
             'awaiting_delivery': 1, 'retry_scheduled': 1, 'terminal': 1})
         self.assertEqual(result['detection_to_delivery_seconds']['samples'], 2)
         self.assertEqual(result['discoveries'], {'queued': 2, 'delivered': 1})
-        self.assertIn('First-discovery picks recorded: 2; acknowledged by ntfy: 1.',
+        self.assertIn('First-alert picks recorded: 2; acknowledged by ntfy: 1.',
                       markdown(result))
         self.assertIn('Undelivered detections: 1 awaiting delivery, 1 scheduled for retry, 1 terminal.',
                       markdown(result))

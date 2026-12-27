@@ -10,6 +10,10 @@ from .models import canonical_url, parse_date, utcnow
 from .posting_dates import publication_candidate, publication_window
 
 
+def acknowledged(row):
+    return bool(row['delivered_at'] or row['message_id'] or row['acknowledged_at'])
+
+
 class Store:
     def __init__(self, path):
         self.path = str(path)
@@ -131,13 +135,13 @@ class Store:
         candidate = publication_candidate(job, accept_employer_dates=True)
         publication = parse_date(candidate['value']) if candidate else None
         freshness = publication_window(candidate, now)
-        closed=bool(job.metadata.get('closed') or job.metadata.get('superseded'))
-        if job.valid_through:
-            valid=parse_date(job.valid_through)
-            closed=closed or bool(valid and valid<=now)
+        valid_through = parse_date(job.valid_through)
+        closed = bool(job.metadata.get('closed') or job.metadata.get('superseded')
+                      or valid_through and valid_through <= now)
         payload = {'company': job.company, 'title': job.title, 'link': job.url,
                    'kind': kind, 'author': author, 'publication': candidate,
                    'freshness': freshness,
+                   'valid_through': valid_through.isoformat() if valid_through else None,
                    'assessment': assessment, 'location': job.location,
                    'publication_precision':'day' if candidate and re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(candidate['value'])) else 'timestamp'}
         with self.db:
@@ -158,7 +162,7 @@ class Store:
                     return None
             if ids:
                 rows = [self.db.execute('SELECT * FROM vacancies WHERE id=?', (item,)).fetchone() for item in ids]
-                rows.sort(key=lambda row: (row['delivered_at'] is None, row['detected_at'] is None, row['first_seen']))
+                rows.sort(key=lambda row: (not acknowledged(row), row['detected_at'] is None, row['first_seen']))
                 existing = rows[0]
                 identity = existing['id']
                 for duplicate in rows[1:]:
@@ -172,7 +176,6 @@ class Store:
                 identity_key = (f'{job.company_id}:req:{requisition}' if requisition
                                 else job.company_id + ':' + canonical_url(identity_url))
                 identity = str(uuid5(NAMESPACE_URL, identity_key))
-                payload['selection'] = 'first_discovery'
                 self.db.execute('INSERT INTO vacancies(id,company,first_seen,payload) VALUES(?,?,?,?)', (identity,job.company_id,now.isoformat(),json.dumps(payload)))
             self.db.executemany('INSERT OR IGNORE INTO aliases VALUES(?,?)', [(alias,identity) for alias in aliases])
             self.db.execute('INSERT OR REPLACE INTO observations VALUES(?,?,?,?,?,?)', (identity,canonical_url(job.url),kind,now.isoformat(),publication.isoformat() if publication else None,json.dumps(payload)))
@@ -180,50 +183,76 @@ class Store:
                 self.db.execute(
                     'UPDATE vacancies SET terminal_reason=? WHERE id=?',
                     ('closed_or_superseded',identity))
-            if (existing and not existing['delivered_at']
-                    and not existing['terminal_reason'] and not closed
-                    and kind == 'official' and candidate):
-                pending_payload = json.loads(existing['payload'])
-                previous = pending_payload.get('publication') or {}
-                previous_date = parse_date(previous.get('value'))
-                original = candidate['kind'] == 'original_posted'
-                previous_original = previous.get('kind') == 'original_posted'
-                is_discovery = pending_payload.get('selection') == 'first_discovery'
-                precision = payload['publication_precision']
-                same_day_less_precise = (
-                    previous_date and previous_date.date() == publication.date()
-                    and pending_payload.get('publication_precision','timestamp') == 'timestamp'
-                    and precision == 'day')
-                eligible_evidence = original or (is_discovery and not previous_original)
-                earlier_or_stronger = (
-                    (original and not previous_original) or
-                    previous_date is None or publication < previous_date)
-                if eligible_evidence and earlier_or_stronger and not same_day_less_precise:
-                    pending_payload.update(publication=candidate, publication_precision=precision,
-                                           freshness=payload['freshness'])
-                    terminal = ('expired' if existing['detected_at']
-                                and payload['freshness'] == 'expired' else None)
-                    self.db.execute('UPDATE vacancies SET payload=?, terminal_reason=? WHERE id=?',
-                                    (json.dumps(pending_payload), terminal, identity))
-            if existing is None and assessment and not closed and freshness not in {'expired','future'}:
-                self.db.execute('UPDATE vacancies SET detected_at=? WHERE id=?', (now.isoformat(),identity))
+            else:
+                self._consider_for_alert(identity, existing, payload, now)
         return identity
+
+    def _consider_for_alert(self, identity, existing, current, now):
+        stored = json.loads(existing['payload']) if existing else {}
+        previous = stored.get('publication')
+        previous_freshness = publication_window(previous, now)
+        terminal = existing['terminal_reason'] if existing else None
+        if existing and acknowledged(existing):
+            return
+        if terminal and (terminal != 'expired' or previous_freshness == 'expired'):
+            return
+
+        evidence = stored if previous else current
+        candidate = current['publication']
+        if previous and candidate and current['kind'] == 'official':
+            previous_date = parse_date(previous['value'])
+            publication = parse_date(candidate['value'])
+            previous_original = previous['kind'] == 'original_posted'
+            original = candidate['kind'] == 'original_posted'
+            less_precise = (previous_date.date() == publication.date()
+                            and stored.get('publication_precision') == 'timestamp'
+                            and current['publication_precision'] == 'day')
+            more_precise = (previous_date.date() == publication.date()
+                            and stored.get('publication_precision') == 'day'
+                            and current['publication_precision'] == 'timestamp')
+            comparable = original or not previous_original
+            stronger = original and not previous_original
+            if not less_precise and (stronger or (comparable and (more_precise or publication < previous_date))):
+                evidence = current
+
+        selected = evidence.get('publication')
+        freshness = publication_window(selected, now)
+        reconciled = dict(publication=selected, freshness=freshness,
+                          publication_precision=evidence.get('publication_precision','timestamp'),
+                          valid_through=current['valid_through'] or stored.get('valid_through'))
+        excluded = {'expired','future'}
+        if current['assessment'] and current['freshness'] not in excluded and freshness not in excluded:
+            updated = dict(current, **reconciled, selection='first_discovery')
+            self.db.execute(
+                'UPDATE vacancies SET payload=?, detected_at=COALESCE(detected_at,?), '
+                'terminal_reason=NULL WHERE id=?', (json.dumps(updated), now.isoformat(), identity))
+            return
+
+        if existing:
+            if existing['detected_at'] and freshness == 'expired':
+                terminal = 'expired'
+            self.db.execute('UPDATE vacancies SET payload=?, terminal_reason=? WHERE id=?',
+                            (json.dumps(dict(stored, **reconciled)), terminal, identity))
 
     def pending(self):
         now=utcnow()
         rows=self.db.execute(
             'SELECT * FROM vacancies WHERE detected_at IS NOT NULL '
-            'AND delivered_at IS NULL AND terminal_reason IS NULL '
+            'AND delivered_at IS NULL AND message_id IS NULL AND acknowledged_at IS NULL '
+            'AND terminal_reason IS NULL '
             'AND (next_retry_at IS NULL OR next_retry_at<=?) ORDER BY detected_at',
             (now.isoformat(),)).fetchall()
         valid=[]
         for row in rows:
             payload=json.loads(row['payload'])
+            valid_through = parse_date(payload.get('valid_through'))
+            if valid_through and valid_through <= now:
+                self.terminal(row['id'],'closed_or_superseded')
+                continue
             candidate=payload.get('publication')
             if payload.get('selection') == 'first_discovery':
                 freshness=publication_window(candidate,now)
-                first_seen=parse_date(row['first_seen'])
-                if freshness=='expired' or first_seen and first_seen < now-timedelta(hours=48):
+                if freshness=='expired':
                     self.terminal(row['id'],'expired')
                     continue
                 if freshness=='future':
