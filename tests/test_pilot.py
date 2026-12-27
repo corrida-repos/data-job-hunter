@@ -88,9 +88,13 @@ class Pilot(unittest.TestCase):
 
     def test_run_reconciles_publication_before_sending_discoveries(self):
         company=dict(self.company,rank=1,source={'adapter':'pilot'})
-        undated=self.job()
-        expired=self.job(posted_at=(utcnow()-timedelta(days=3)).isoformat(),date_kind='original_posted')
-        rows=[(job,self.role.evaluate(job)) for job in (undated,expired)]
+        rows=[]
+        for requisition, kind in enumerate(('original_posted','published'),start=1):
+            undated=self.job()
+            expired=self.job(posted_at=(utcnow()-timedelta(days=3)).isoformat(),date_kind=kind)
+            for job in (undated,expired):
+                job.url+=f'?job_id={requisition}'
+                rows.append((job,self.role.evaluate(job)))
         with patch('job_hunter.__main__.scan',return_value=(utcnow(),{'status':'ok'},rows)), \
                 patch('job_hunter.__main__.deliver',side_effect=lambda store: store.pending()) as outbox:
             run([company],self.store,force=True,send=True)
@@ -421,6 +425,16 @@ class Pilot(unittest.TestCase):
         payload=json.loads(pending['payload'])
         self.assertEqual(payload['publication_precision'],'timestamp')
         self.assertEqual(payload['publication']['value'],exact.posted_at)
+
+    def test_later_employer_date_does_not_override_an_official_original(self):
+        now=datetime(2026,1,3,12,tzinfo=timezone.utc)
+        original=self.job(posted_at='2026-01-03T10:00:00Z',date_kind='original_posted')
+        older=self.job(posted_at='2025-12-31T10:00:00Z',date_kind='published')
+        with patch('job_hunter.store.utcnow',return_value=now):
+            identity=self.store.observe(original,self.role.evaluate(original))
+            self.assertEqual(self.store.observe(older,self.role.evaluate(older)),identity)
+            (pending,)=self.store.pending()
+        self.assertEqual(json.loads(pending['payload'])['publication']['value'],original.posted_at)
 
     def test_old_original_prevents_later_republication_detection(self):
         now=datetime(2026,1,1,tzinfo=timezone.utc)

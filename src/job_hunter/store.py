@@ -182,18 +182,23 @@ class Store:
                     ('closed_or_superseded',identity))
             if (existing and not existing['delivered_at']
                     and not existing['terminal_reason'] and not closed
-                    and kind == 'official' and candidate and candidate['kind'] == 'original_posted'):
+                    and kind == 'official' and candidate):
                 pending_payload = json.loads(existing['payload'])
                 previous = pending_payload.get('publication') or {}
                 previous_date = parse_date(previous.get('value'))
+                original = candidate['kind'] == 'original_posted'
+                previous_original = previous.get('kind') == 'original_posted'
+                is_discovery = pending_payload.get('selection') == 'first_discovery'
                 precision = payload['publication_precision']
                 same_day_less_precise = (
                     previous_date and previous_date.date() == publication.date()
                     and pending_payload.get('publication_precision','timestamp') == 'timestamp'
                     and precision == 'day')
-                if (not same_day_less_precise and
-                        (previous.get('kind') != 'original_posted' or
-                         previous_date is None or publication < previous_date)):
+                eligible_evidence = original or (is_discovery and not previous_original)
+                earlier_or_stronger = (
+                    (original and not previous_original) or
+                    previous_date is None or publication < previous_date)
+                if eligible_evidence and earlier_or_stronger and not same_day_less_precise:
                     pending_payload.update(publication=candidate, publication_precision=precision,
                                            freshness=payload['freshness'])
                     terminal = ('expired' if existing['detected_at']
