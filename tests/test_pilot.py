@@ -339,6 +339,18 @@ class Pilot(unittest.TestCase):
         self.assertEqual(row['terminal_reason'],'expired')
         self.assertEqual(json.loads(row['payload'])['publication']['value'],original.posted_at)
 
+    def test_calendar_date_does_not_discard_a_more_precise_pending_timestamp(self):
+        now=datetime(2026,1,3,12,tzinfo=timezone.utc)
+        exact=self.job(posted_at='2026-01-01T13:00:00+00:00',date_kind='original_posted')
+        calendar=self.job(posted_at='2026-01-01',date_kind='original_posted')
+        with patch('job_hunter.store.utcnow',return_value=now):
+            identity=self.store.observe(exact,self.role.evaluate(exact))
+            self.assertEqual(self.store.observe(calendar,self.role.evaluate(calendar)),identity)
+            (pending,)=self.store.pending()
+        payload=json.loads(pending['payload'])
+        self.assertEqual(payload['publication_precision'],'timestamp')
+        self.assertEqual(payload['publication']['value'],exact.posted_at)
+
     def test_old_original_prevents_later_republication_detection(self):
         now=datetime(2026,1,1,tzinfo=timezone.utc)
         original=self.job(posted_at=(now-timedelta(days=3)).isoformat(),date_kind='original_posted')
