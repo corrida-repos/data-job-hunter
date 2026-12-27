@@ -303,3 +303,23 @@ class CareerSite(unittest.TestCase):
         result = DataFetcher(client, DataRoles()).fetch(company)
         self.assertEqual(result.status, 'source_error')
         self.assertFalse(result.complete)
+
+    def test_decskill_detail_extracts_scope_before_screening(self):
+        config = Path(__file__).resolve().parents[1] / 'config' / 'employers.json'
+        companies = json.loads(config.read_text(encoding='utf-8-sig'))
+        company = next(item for item in companies if item['id'] == 'data-decskill')
+        url = 'https://decskill.com/portfolio/fixture/'
+        job = Job(company['id'], company['name'], 'Data Engineer', url)
+        body = '''
+            <div data-elementor-type="wp-post">
+                <h1>Data Engineer</h1>
+                <h2>Requisitos:</h2>
+                <p>Build and maintain data pipelines for operational reporting. At least 5 years of experience.</p>
+            </div>
+            <footer>Related roles and newsletter signup</footer>
+        '''
+        enrich_job(job, body, url, company['source']['body_xpath'])
+        self.assertTrue(job.detail_ok)
+        self.assertNotIn('newsletter', job.description)
+        self.assertIsNone(DataRoles().evaluate(job))
+        self.assertIsNone(publication_candidate(job, accept_employer_dates=True))
