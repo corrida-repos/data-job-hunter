@@ -324,6 +324,21 @@ class Pilot(unittest.TestCase):
         inverse=self.job(description='Portugal annual base salary €90k per year. Build data pipelines. Remote in Portugal. No mandatory office attendance. Mandatory on-call rotation.')
         self.assertIsNone(self.role.evaluate(inverse))
 
+    def test_official_original_date_invalidates_pending_republication(self):
+        now=datetime(2026,1,1,tzinfo=timezone.utc)
+        refreshed=self.job(posted_at=(now-timedelta(hours=3)).isoformat(),date_kind='last_published')
+        original=self.job(posted_at=(now-timedelta(days=3)).isoformat(),date_kind='original_posted')
+        with patch('job_hunter.store.utcnow',return_value=now):
+            identity=self.store.observe(refreshed,self.role.evaluate(refreshed))
+            self.assertEqual(len(self.store.pending()),1)
+            self.assertEqual(self.store.observe(original,self.role.evaluate(original)),identity)
+            self.assertEqual(self.store.pending(),[])
+            row=self.store.db.execute('SELECT detected_at,terminal_reason,payload FROM vacancies WHERE id=?',
+                                      (identity,)).fetchone()
+        self.assertEqual(row['detected_at'],now.isoformat())
+        self.assertEqual(row['terminal_reason'],'expired')
+        self.assertEqual(json.loads(row['payload'])['publication']['value'],original.posted_at)
+
     def test_outbox_missing_topic_and_expiry(self):
         job=self.job(posted_at=(utcnow()-timedelta(hours=47)).isoformat(),date_kind='original_posted')
         identity=self.store.observe(job,self.role.evaluate(job))

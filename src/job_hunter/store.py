@@ -141,6 +141,7 @@ class Store:
                    'assessment': assessment, 'location': job.location,
                    'publication_precision':'day' if candidate and re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(candidate['value'])) else 'timestamp'}
         with self.db:
+            existing = None
             ids = {row[0] for alias in aliases for row in self.db.execute('SELECT vacancy_id FROM aliases WHERE alias=?', (alias,))}
             if ids:
                 # Resolve each identity separately. Employers can reuse the
@@ -158,7 +159,8 @@ class Store:
             if ids:
                 rows = [self.db.execute('SELECT * FROM vacancies WHERE id=?', (item,)).fetchone() for item in ids]
                 rows.sort(key=lambda row: (row['delivered_at'] is None, row['detected_at'] is None, row['first_seen']))
-                identity = rows[0]['id']
+                existing = rows[0]
+                identity = existing['id']
                 for duplicate in rows[1:]:
                     other = duplicate['id']
                     self.db.execute('UPDATE aliases SET vacancy_id=? WHERE vacancy_id=?', (identity, other))
@@ -177,6 +179,25 @@ class Store:
                 self.db.execute(
                     'UPDATE vacancies SET terminal_reason=? WHERE id=?',
                     ('closed_or_superseded',identity))
+            if (existing and existing['detected_at'] and not existing['delivered_at']
+                    and not existing['terminal_reason'] and not closed
+                    and kind == 'official' and candidate and candidate['kind'] == 'original_posted'):
+                pending_payload = json.loads(existing['payload'])
+                previous = pending_payload.get('publication') or {}
+                previous_date = parse_date(previous.get('value'))
+                precision = payload['publication_precision']
+                same_day_less_precise = (
+                    previous_date and previous_date.date() == publication.date()
+                    and pending_payload.get('publication_precision','timestamp') == 'timestamp'
+                    and precision == 'day')
+                if (not same_day_less_precise and
+                        (previous.get('kind') != 'original_posted' or
+                         previous_date is None or publication < previous_date)):
+                    pending_payload.update(publication=candidate, publication_precision=precision,
+                                           freshness=payload['freshness'])
+                    terminal = 'expired' if payload['freshness'] == 'expired' else None
+                    self.db.execute('UPDATE vacancies SET payload=?, terminal_reason=? WHERE id=?',
+                                    (json.dumps(pending_payload), terminal, identity))
             if fresh and assessment and not closed:
                 self.db.execute('UPDATE vacancies SET detected_at=?, payload=? WHERE id=? AND detected_at IS NULL', (now.isoformat(),json.dumps(payload),identity))
         return identity
