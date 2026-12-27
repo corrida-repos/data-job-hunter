@@ -84,21 +84,43 @@ def report(companies,store):
             detections.append(round((detected-publication).total_seconds(),2))
         if row['delivered_at']:
             deliveries.append(round((parse_date(row['delivered_at'])-detected).total_seconds(),2))
-    runs=[dict(row) for row in store.db.execute('SELECT * FROM runner_runs ORDER BY started_at DESC LIMIT 100')]
-    scheduled=[parse_date(row['started_at']) for row in reversed(runs) if row['event']=='schedule']
+    runs=list(store.db.execute(
+        'SELECT event,started_at,finished_at FROM runner_runs WHERE started_at>=? ORDER BY started_at',
+        (cutoff,)))
+    completed=[row for row in runs if row['finished_at']]
+    completed_by_event=Counter(row['event'] for row in completed)
+    scheduled=[parse_date(row['started_at']) for row in completed if row['event']=='schedule']
+    all_starts=[parse_date(row['started_at']) for row in completed]
     scheduler_gaps=[round_minutes((b-a).total_seconds()) for a,b in zip(scheduled,scheduled[1:])]
-    return {'priority_cadence':priority_cadence,'runner':{'recent_runs':len(runs),'scheduled_runs':len(scheduled),'median_scheduled_interval_minutes':median(scheduler_gaps) if scheduler_gaps else None,'max_scheduled_interval_minutes':max(scheduler_gaps) if scheduler_gaps else None},'as_of':now.isoformat(),'pool_size':len(companies),'coverage_counts':{k:counts[k] for k in (STATUS_COVERED,STATUS_UNTRACKED,STATUS_NONE)},
+    completed_gaps=[round_minutes((b-a).total_seconds()) for a,b in zip(all_starts,all_starts[1:])]
+    runner={
+        'recent_runs':len(runs),
+        'scheduled_runs':sum(row['event']=='schedule' for row in runs),
+        'completed_by_event':dict(sorted(completed_by_event.items())),
+        'median_scheduled_interval_minutes':median(scheduler_gaps) if scheduler_gaps else None,
+        'max_scheduled_interval_minutes':max(scheduler_gaps) if scheduler_gaps else None,
+        'median_completed_interval_minutes':median(completed_gaps) if completed_gaps else None,
+        'max_completed_interval_minutes':max(completed_gaps) if completed_gaps else None,
+    }
+    return {'priority_cadence':priority_cadence,'runner':runner,'as_of':now.isoformat(),'pool_size':len(companies),'coverage_counts':{k:counts[k] for k in (STATUS_COVERED,STATUS_UNTRACKED,STATUS_NONE)},
             'unfilled_slots':max(0,200-len(companies)),'publication_to_detection_seconds':{'samples':len(detections),'median':median(detections) if detections else None},
             'detection_to_delivery_seconds':{'samples':len(deliveries),'median':median(deliveries) if deliveries else None},'employers':coverage}
 
 
 def markdown(result):
     priority=result['priority_cadence']
+    runner=result['runner']
+    completed_by_event=', '.join(f'{name} {count}' for name,count in runner['completed_by_event'].items())
     lines=['# Data Job Hunter coverage','',f'Updated {result["as_of"]}. Recent measurements cover seven days.','',
            f'Active pool **{result["pool_size"]} / 200**. Unfilled slots: {result["unfilled_slots"]}.','',
            *[f'- {key}: {value}' for key,value in result['coverage_counts'].items()],'',
            'Covered means at least two successful recent checks of one configured source. LinkedIn personal timelines are a distinct unresolved automated channel.','',
-           '## Cloud scheduler','',f'Observed runs: {result["runner"]["recent_runs"]}; scheduled runs: {result["runner"]["scheduled_runs"]}; median scheduled interval: {result["runner"]["median_scheduled_interval_minutes"] or "unmeasured"} minutes.','', 'Intervals use cloud completions from the last seven days. Complete scans require an OK result and a complete inventory.','',
+           '## Cloud scheduler','',
+           f'Scanner runs started in seven days: {runner["recent_runs"]}. '
+           f'Completed scanner runs by trigger: {completed_by_event or "none"}.','',
+           f'Median start gap between completed scans: {runner["median_completed_interval_minutes"] if runner["median_completed_interval_minutes"] is not None else "unmeasured"} minutes. '
+           f'Median start gap for scheduled scans alone: {runner["median_scheduled_interval_minutes"] if runner["median_scheduled_interval_minutes"] is not None else "unmeasured"} minutes.','',
+           'Source intervals use cloud completions from the last seven days. Complete source scans require an OK result and a complete inventory.','',
            f'Priority primary sources (ranks 1–40): {priority["attempted_in_window"]}/{priority["sources"]} attempted in seven days, '
            f'{priority["completed_in_window"]}/{priority["sources"]} completed in seven days, '
            f'{priority["completed_in_last_hour"]}/{priority["sources"]} completed in the last hour. '

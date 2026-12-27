@@ -48,3 +48,34 @@ class Coverage(unittest.TestCase):
         self.assertEqual(source['last_cloud_success'], (now-timedelta(minutes=20)).isoformat())
         self.assertIn('1/2 observed gaps between complete scans were at most 60 minutes',
                       markdown(result))
+
+    def test_scanner_cadence_counts_triggers_within_seven_days(self):
+        now = datetime(2026, 12, 26, 22, tzinfo=timezone.utc)
+        with TemporaryDirectory() as directory:
+            store = Store(Path(directory) / 'coverage.sqlite3')
+            try:
+                for run_id, elapsed, event, finished in [
+                    ('old', timedelta(days=8), 'schedule', True),
+                    ('first', timedelta(hours=4), 'schedule', True),
+                    ('failed', timedelta(hours=3), 'schedule', False),
+                    ('recovery', timedelta(hours=2), 'push', True),
+                    ('latest', timedelta(hours=1), 'schedule', True),
+                ]:
+                    timestamp = now - elapsed
+                    with patch('job_hunter.store.utcnow', return_value=timestamp):
+                        store.run_started(run_id, event)
+                        if finished:
+                            store.run_finished(run_id, 40)
+                with patch('job_hunter.coverage.utcnow', return_value=now):
+                    result = report([], store)
+            finally:
+                store.db.close()
+
+        runner = result['runner']
+        self.assertEqual(runner['recent_runs'], 4)
+        self.assertEqual(runner['scheduled_runs'], 3)
+        self.assertEqual(runner['completed_by_event'], {'push': 1, 'schedule': 2})
+        self.assertEqual(runner['median_scheduled_interval_minutes'], 180)
+        self.assertEqual(runner['median_completed_interval_minutes'], 90)
+        self.assertEqual(runner['max_completed_interval_minutes'], 120)
+        self.assertIn('Completed scanner runs by trigger: push 1, schedule 2', markdown(result))
