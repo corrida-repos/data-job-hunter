@@ -80,6 +80,7 @@ def deliver(store, topic=None):
     if not topic:
         raise RuntimeError('NTFY_TOPIC is not configured')
     deliveries=[]
+    discovery_acknowledgements=0
     pending=store.pending()
     if not pending:
         return deliveries
@@ -122,7 +123,9 @@ def deliver(store, topic=None):
             store.retry(row['id'],utcnow()+timedelta(minutes=5),'permanent_item')
             continue
         store.delivered(row['id'],message_id)
+        discovery_acknowledgements += payload.get('selection') == 'first_discovery'
         deliveries.append({'id':row['id'],'delivery_seconds':(utcnow()-parse_date(row['detected_at'])).total_seconds()})
     if deliveries:
-        print(json.dumps({'vacancy_acknowledgements':len(deliveries)}),flush=True)
+        print(json.dumps({'vacancy_acknowledgements':len(deliveries),
+                          'first_discovery_acknowledgements':discovery_acknowledgements}),flush=True)
     return deliveries

@@ -77,6 +77,7 @@ def report(companies,store):
     detections=[]
     deliveries=[]
     outbox={'awaiting_delivery':0,'retry_scheduled':0,'terminal':0}
+    discoveries={'queued':0,'delivered':0}
     for row in store.db.execute('SELECT * FROM vacancies WHERE detected_at IS NOT NULL'):
         if not row['delivered_at']:
             retry_at=parse_date(row['next_retry_at'])
@@ -88,6 +89,10 @@ def report(companies,store):
                 outbox['awaiting_delivery']+=1
         detected=parse_date(row['detected_at'])
         data=json.loads(row['payload'])
+        if data.get('selection')=='first_discovery':
+            discoveries['queued']+=1
+            if row['delivered_at']:
+                discoveries['delivered']+=1
         publication=parse_date((data.get('publication') or {}).get('value'))
         if publication and publication<=detected and data.get("publication_precision","timestamp")=="timestamp":
             detections.append(round((detected-publication).total_seconds(),2))
@@ -111,7 +116,7 @@ def report(companies,store):
         'median_completed_interval_minutes':median(completed_gaps) if completed_gaps else None,
         'max_completed_interval_minutes':max(completed_gaps) if completed_gaps else None,
     }
-    return {'priority_cadence':priority_cadence,'runner':runner,'outbox':outbox,'as_of':now.isoformat(),'pool_size':len(companies),'coverage_counts':{k:counts[k] for k in (STATUS_COVERED,STATUS_UNTRACKED,STATUS_NONE)},
+    return {'priority_cadence':priority_cadence,'runner':runner,'outbox':outbox,'discoveries':discoveries,'as_of':now.isoformat(),'pool_size':len(companies),'coverage_counts':{k:counts[k] for k in (STATUS_COVERED,STATUS_UNTRACKED,STATUS_NONE)},
             'unfilled_slots':max(0,200-len(companies)),'publication_to_detection_seconds':{'samples':len(detections),'median':median(detections) if detections else None},
             'detection_to_delivery_seconds':{'samples':len(deliveries),'median':median(deliveries) if deliveries else None},'employers':coverage}
 
@@ -135,6 +140,8 @@ def markdown(result):
            f'{priority["completed_in_last_hour"]}/{priority["sources"]} completed in the last hour. '
            f'{priority["success_intervals_within_hour"]}/{priority["success_intervals"]} observed gaps between complete scans were at most 60 minutes.','',
            '## Delivery metrics','',
+           f'First-discovery picks recorded: {result["discoveries"]["queued"]}; '
+           f'acknowledged by ntfy: {result["discoveries"]["delivered"]}.','',
            f'Undelivered detections: {result["outbox"]["awaiting_delivery"]} awaiting delivery, '
            f'{result["outbox"]["retry_scheduled"]} scheduled for retry, '
            f'{result["outbox"]["terminal"]} terminal.','',

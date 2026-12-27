@@ -85,10 +85,12 @@ class Coverage(unittest.TestCase):
         with TemporaryDirectory() as directory:
             store = Store(Path(directory) / 'coverage.sqlite3')
             try:
-                payload = '{}'
                 with store.db:
                     for identity, delivered in [('pending', None), ('retry', None),
-                                                ('terminal', None), ('delivered', now.isoformat())]:
+                                                ('terminal', None), ('delivered', now.isoformat()),
+                                                ('discovery-delivered', now.isoformat())]:
+                        payload = '{"selection":"first_discovery"}' if identity in (
+                            'pending', 'discovery-delivered') else '{}'
                         store.db.execute(
                             'INSERT INTO vacancies(id,company,first_seen,payload,detected_at,delivered_at)'
                             ' VALUES(?,?,?,?,?,?)',
@@ -102,6 +104,9 @@ class Coverage(unittest.TestCase):
 
         self.assertEqual(result['outbox'], {
             'awaiting_delivery': 1, 'retry_scheduled': 1, 'terminal': 1})
-        self.assertEqual(result['detection_to_delivery_seconds']['samples'], 1)
+        self.assertEqual(result['detection_to_delivery_seconds']['samples'], 2)
+        self.assertEqual(result['discoveries'], {'queued': 2, 'delivered': 1})
+        self.assertIn('First-discovery picks recorded: 2; acknowledged by ntfy: 1.',
+                      markdown(result))
         self.assertIn('Undelivered detections: 1 awaiting delivery, 1 scheduled for retry, 1 terminal.',
                       markdown(result))
