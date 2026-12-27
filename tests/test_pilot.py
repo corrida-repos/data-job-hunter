@@ -147,6 +147,16 @@ class Pilot(unittest.TestCase):
         self.assertEqual(publication_candidate(job,accept_employer_dates=True)['value'],
                          '2026-12-26T10:00:00Z')
 
+    def test_labeled_relative_publication_uses_exact_time_attribute(self):
+        stamp='2026-12-26T10:00:00Z'
+        for label,valid in [('Published:',True),('Last updated:',False),('',False)]:
+            with self.subTest(label=label):
+                job=self.job(metadata={'collect_visible_posting_labels':True})
+                body=f'<h1>Data Engineer</h1><p>{label} <time datetime="{stamp}">yesterday</time></p>'
+                enrich_dates(job,body,self.url)
+                candidate=publication_candidate(job,accept_employer_dates=True)
+                self.assertEqual(candidate['value'] if candidate else None, stamp if valid else None)
+
     def test_reused_url_with_distinct_requisitions(self):
         def observe(req):
             job=self.job(posted_at=utcnow().isoformat(),date_kind='original_posted',

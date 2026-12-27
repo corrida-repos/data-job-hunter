@@ -23,7 +23,20 @@ def add_visible_labels(job, heading, url):
         label = ' '.join(element.text_content().split())
         match = POSTING_LABEL.fullmatch(label) if len(label) <= 100 else None
         if match:
-            add_evidence(job, match[1], 'published', 'Posting label next to job title', url)
+            value = match[1]
+            source = 'Posting label next to job title'
+            times = element.xpath('descendant-or-self::time[@datetime]')
+            if not parse_date(value) and len(times) == 1:
+                time_element = times[0]
+                timestamp = time_element.get('datetime').strip()
+                same_label = (time_element is element or
+                              ' '.join(time_element.text_content().split()) == value)
+                precise = (re.fullmatch(r'\d{4}-\d{2}-\d{2}', timestamp)
+                           or re.search(r'(?:Z|[+-]\d{2}:?\d{2})$', timestamp))
+                if same_label and precise and parse_date(timestamp):
+                    value = timestamp
+                    source = 'Datetime on labeled publication time next to job title'
+            add_evidence(job, value, 'published', source, url)
 
 
 def estimate_publication(job, as_of):
