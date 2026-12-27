@@ -9,7 +9,7 @@ from job_hunter.maintenance import apply_review
 from job_hunter.__main__ import run, scan, select_due_sources
 from datetime import datetime, timezone
 from job_hunter.data_boards import DataFetcher
-from job_hunter.data_roles import DataRoles
+from job_hunter.data_roles import DataRoles, experience_requirement
 from job_hunter.http import FetchError
 from job_hunter.models import FetchResult, Job, utcnow
 from job_hunter.notify import send_test
@@ -166,6 +166,20 @@ class Pilot(unittest.TestCase):
             self.assertIsNone(self.role.evaluate(job),condition)
         job=self.job(description='Portugal annual base salary €45k per year. Remote in Portugal.')
         self.assertIsNone(self.role.evaluate(job))
+
+    def test_experience_ceiling_applies_to_spelled_out_minimums(self):
+        for clause in ('At least five years of experience.',
+                       'Pelo menos cinco anos de experiência.',
+                       'Five to seven years of experience.'):
+            with self.subTest(clause=clause):
+                job=self.job(description='Build data pipelines. Remote in Portugal. '+clause)
+                result=self.role.evaluate_with_reasons(job)
+                self.assertIsNone(result['assessment'])
+                self.assertEqual(result['reasons'],['experience-over-maximum'])
+        self.assertEqual(experience_requirement('Three to six years of experience.'),3)
+        self.assertIsNone(experience_requirement('Nice to have: five years of experience.'))
+        self.assertEqual(experience_requirement(
+            'Requisitos preferenciais: cinco anos. Requisitos: três anos de experiência.'),3)
 
     def test_salary_threshold_overlap_is_unknown(self):
         job=self.job(description='Portugal annual base salary €50k to €70k per year. Remote in Portugal.')

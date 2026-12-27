@@ -57,23 +57,37 @@ def local_salary(job):
     return None
 
 
+EXPERIENCE_NUMBERS = {
+    word: count
+    for words in (
+        'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty',
+        'um dois tres quatro cinco seis sete oito nove dez onze doze treze catorze quinze dezasseis dezassete dezoito dezanove vinte',
+    )
+    for count, word in enumerate(words.split(), 1)
+}
+EXPERIENCE_NUMBERS.update(uma=1, duas=2, quatorze=14, dezesseis=16, dezessete=17, dezenove=19)
+EXPERIENCE_AMOUNT = r'(?:\d{1,2}|' + '|'.join(EXPERIENCE_NUMBERS) + ')'
+
+
 def experience_requirement(description):
     """Extract clearly expressed minimums, avoiding explicit optional experience."""
     values=[]
     optional=False
     for original in re.split(r'[\n;.!?]+',description):
         line=norm(original)
-        if re.search(r'^(?:nice to have|preferred qualifications|desirable|optional|a plus)\b',line):
+        if re.search(r'^(?:nice to have|preferred qualifications|desirable|optional|a plus|requisitos preferenciais)\b',line):
             optional=True
-        if re.search(r'^(?:required|requirements|minimum qualifications|must have|essential)\b',line):
+        elif re.search(r'^(?:required|requirements|minimum qualifications|must have|essential|requisitos)\b',line):
             optional=False
-        if optional or re.search(r'\b(?:preferred|desirable|nice to have|a plus|ideally)\b',line):
+        if optional or re.search(r'\b(?:preferred|desirable|nice to have|a plus|ideally|preferencial|valorizad[oa])\b',line):
             continue
-        matches=re.findall(r'\b(\d{1,2})\s*(?:[-–—]|to|a)\s*\d{1,2}\s*(?:years?|anos?)\b',line)
-        without_ranges=re.sub(r'\b\d{1,2}\s*(?:[-–—]|to|a)\s*\d{1,2}\s*(?:years?|anos?)\b','',line)
-        matches+=re.findall(r'\b(\d{1,2})\s*\+?\s*(?:years?|anos?)\s*(?:of |de )?(?:hands.on |professional |relevant |commercial |data engineering )?(?:experience|experiencia)\b',without_ranges)
-        matches+=re.findall(r'\b(?:minimum(?: of)?|at least|requires?|minimo(?: de)?|pelo menos)\s*(\d{1,2})\s*\+?\s*(?:years?|anos?)\b',without_ranges)
-        values.extend(map(int,matches))
+        amount=EXPERIENCE_AMOUNT
+        range_end=rf'\s*(?:[-–—]|to|a)\s*{amount}\s*(?:years?|anos?)\b'
+        matches=re.findall(rf'\b({amount}){range_end}',line)
+        without_ranges=re.sub(rf'\b{amount}{range_end}','',line)
+        matches+=re.findall(rf'\b({amount})\s*\+?\s*(?:years?|anos?)\s*(?:of |de )?(?:hands.on |professional |relevant |commercial |data engineering )?(?:experience|experiencia)\b',without_ranges)
+        matches+=re.findall(rf'\b(?:minimum(?: of)?|at least|requires?|minimo(?: de)?|pelo menos)\s*({amount})\s*\+?\s*(?:years?|anos?)\b',without_ranges)
+        values.extend(int(value) if value.isdecimal() else EXPERIENCE_NUMBERS[value] for value in matches)
     return max(values) if values else None
 
 

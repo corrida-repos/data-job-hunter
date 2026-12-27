@@ -41,6 +41,7 @@ Last updated 2026-12-26 UTC. The completion gate is a newly retrieved genuine va
 ## P2 · Retrieval quality
 
 - [ ] Review publicly verifiable in-house recruiting authors and employer-mapped LinkedIn Jobs sources. Use permitted public search and reviewed ingestion.
+- [x] Apply the existing four-year experience ceiling to explicit small numbers written in English and Portuguese. Fixtures cover mandatory minimums, ranges using the lower endpoint, and preferred experience that does not count as mandatory.
 - [ ] Audit screening accuracy with controlled cases against the existing eligibility rules.
 - [ ] Review employer fit and effective coverage before changing the watchlist.
 
