@@ -15,6 +15,8 @@ PYTHONPATH=src python -m job_hunter.coverage
 
 A currently observed vacancy can qualify for its first ntfy alert if it passes screening and its identity has no recorded ntfy acknowledgement. Previous sightings alone do not rule it out. Closed and future-dated vacancies, and vacancies verifiably published more than 48 hours ago, are excluded. Unverified publication dates can qualify, with first discovery shown separately. The scanner reconciles the current run's observations before sending its picks.
 
+Vacancy alerts include the source link, the time the scanner found the vacancy, and verified vacancy details when available. They omit unverified criteria and missing fields.
+
 The pay screen excludes an explicit Portugal annual salary below €50,000 when the entire stated range falls below that amount. Missing salary and ranges that reach €50,000 can qualify. Staff and Principal titles can qualify under the same vacancy criteria. Adjacent roles such as Cloud or Solution Architect need evidence of hands-on data delivery.
 
 The tool screen excludes vacancies that clearly require or center on at least two of these families: Databricks, Snowflake, Kafka, dbt, Google Cloud, and Azure. Services in the same cloud family count once. Optional mentions and a choice between tools do not count as simultaneous requirements.

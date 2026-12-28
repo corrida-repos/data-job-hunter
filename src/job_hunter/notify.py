@@ -12,28 +12,39 @@ from .models import parse_date, utcnow
 def notification(row):
     p = json.loads(row['payload'])
     a = p['assessment']
+    confirmed = a.get('confirmed', [])
     candidate = p.get('publication') or {}
     published = parse_date(candidate.get('value'))
-    detected = parse_date(row['detected_at'])
-    precision = p.get('publication_precision','timestamp')
     lines = [p['title'] + ' — ' + p['company'], 'Source: ' + p['kind']]
     if p.get('selection') == 'first_discovery':
         lines.append('First found: ' + row['first_seen'])
-    if published is None:
-        lines.append('Publication date: unverified')
-    elif precision == 'day':
-        lines.append('Published: ' + published.date().isoformat() + ' (calendar date)')
     else:
-        lines.append('Published: ' + published.isoformat())
-        lines.append(f'Publication → detection: {(detected-published).total_seconds():.0f}s')
-    if p.get('selection') != 'first_discovery':
-        lines.append('Detected: ' + detected.isoformat())
-    if p.get('author'):
+        lines.append('Detected: ' + row['detected_at'])
+    if published:
+        label = {
+            'last_published': 'Last published',
+            'opened': 'Listing opened',
+            'released': 'Listing released',
+            'posting_start': 'Posting start',
+        }.get(candidate.get('kind'), 'Published')
+        value = (published.date().isoformat() + ' (calendar date)'
+                 if p.get('publication_precision') == 'day' else published.isoformat())
+        lines.append(f'{label}: {value}')
+    if p['kind'] == 'social' and p.get('author'):
         lines.append('Author: ' + p['author'])
-    lines.extend(['Assessment: ' + a['status'], 'Location: ' + (p['location'] or 'unconfirmed'),
-                  'Portugal base: ' + (str(a['salary']) if a['salary'] else 'unconfirmed'),
-                  'Confirmed: ' + (', '.join(a.get('confirmed',[])) or 'see listing'),
-                  'Unconfirmed: ' + (', '.join(a['unknown']) or 'none'), p['link']])
+    if p.get('location') and 'Portugal eligibility' in confirmed:
+        lines.append('Location: ' + p['location'])
+    if a.get('salary'):
+        low, high = a['salary']
+        amount = f'€{high:,}'
+        if not low:
+            amount = 'up to ' + amount
+        elif low != high:
+            amount = f'€{low:,}–' + amount
+        lines.append('Portugal annual salary: ' + amount)
+    if confirmed:
+        lines.append('Confirmed: ' + ', '.join(confirmed))
+    lines.append(p['link'])
     return '\n'.join(lines)
 
 

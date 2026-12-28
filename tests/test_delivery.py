@@ -12,7 +12,7 @@ from cryptography.fernet import Fernet
 
 from job_hunter.data_roles import DataRoles
 from job_hunter.models import Job, parse_date
-from job_hunter.notify import deliver, retry_after_seconds
+from job_hunter.notify import deliver, notification, retry_after_seconds
 from job_hunter.snapshot import main as snapshot
 from job_hunter.store import Store
 
@@ -36,8 +36,11 @@ class Delivery(unittest.TestCase):
                     patch('job_hunter.notify.publish', side_effect=TimeoutError) as publish:
                 self.assertEqual(deliver(store, 'fixture'), [])
                 publish.assert_called_once()
-                self.assertIn('Publication date: unverified',publish.call_args.args[1])
-                self.assertIn('First found:',publish.call_args.args[1])
+                message = publish.call_args.args[1]
+                self.assertIn('First found:',message)
+                self.assertIn('Portugal eligibility',message)
+                for missing in ('Publication date', 'salary', 'Unconfirmed:', 'Assessment:', 'health insurance'):
+                    self.assertNotIn(missing,message)
             self.assertEqual(store.pending(), [])
             store.db.close()
 
@@ -76,6 +79,32 @@ class Delivery(unittest.TestCase):
                 self.assertEqual(deliver(final, 'fixture'), [])
                 publish.assert_not_called()
             self.assertEqual(final.db.execute('SELECT message_id FROM vacancies').fetchone()[0], 'ack')
+
+    def test_notification_renders_verified_date_location_and_salary_without_unknowns(self):
+        payload = {
+            'title': 'Data Engineer', 'company': 'Fixture', 'kind': 'official',
+            'link': 'https://example.com/job/123', 'selection': 'first_discovery',
+            'author': 'Unverified author',
+            'publication': {'kind': 'last_published', 'value': '2026-12-27'},
+            'publication_precision': 'day', 'location': 'Remote, Portugal',
+            'assessment': {'status': 'potential', 'salary': [45000, 55000],
+                           'confirmed': ['Portugal eligibility', 'remote arrangement'],
+                           'unknown': ['health insurance']},
+        }
+        row = {'first_seen': '2026-12-27T23:00:00+00:00', 'payload': json.dumps(payload)}
+        message = notification(row)
+        self.assertIn('Last published: 2026-12-27 (calendar date)', message)
+        self.assertIn('Location: Remote, Portugal', message)
+        self.assertIn('Portugal annual salary: €45,000–€55,000', message)
+        self.assertIn('Confirmed: Portugal eligibility, remote arrangement', message)
+        self.assertNotIn('health insurance', message)
+        self.assertNotIn('Author:', message)
+
+        payload['assessment'].update(confirmed=[], salary=None)
+        row['payload'] = json.dumps(payload)
+        message = notification(row)
+        for missing in ('Location:', 'salary:', 'Confirmed:', 'health insurance'):
+            self.assertNotIn(missing, message)
 
     def test_retry_after_accepts_missing_invalid_and_http_date(self):
         self.assertEqual(retry_after_seconds(None), 300)

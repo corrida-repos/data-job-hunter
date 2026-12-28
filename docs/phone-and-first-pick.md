@@ -91,8 +91,8 @@ A first alert is usable only when all of these are visible:
 
 - the role and employer;
 - direct official or application source link;
-- first discovery time, plus publication date when known or an explicit unverified label;
-- confirmed and unconfirmed role conditions;
+- first discovery time, plus publication date when verified;
+- confirmed role conditions when available;
 - author identity for a timeline post;
 - source kind;
 - detection and delivery evidence.
