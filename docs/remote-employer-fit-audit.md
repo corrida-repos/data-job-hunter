@@ -6,15 +6,19 @@ Initial review on 2026-12-28. Scope includes all 200 active employer IDs at the 
 
 | Evidence status | Employers | How to use it |
 | --- | ---: | --- |
-| Portugal remote evidence | 19 | Recent official role or policy supports plausibility. Check role-level eligibility and conditions. |
+| Portugal remote evidence | 22 | Recent official role or policy supports plausibility. Check role-level eligibility and conditions. |
 | Prior Portugal remote lead | 6 | Existing dated evidence supports follow-up. Confirm the current arrangement. |
-| Remote signal, confirm Portugal | 14 | Remote options are visible. Verify hiring from Portugal for technical roles. |
-| Portugal hiring, remote unconfirmed | 14 | The observed role is hybrid or has no confirmed fully remote arrangement. |
-| Needs research | 147 | Find a stronger official policy or a remote Portugal posting before marking plausible. |
+| Remote signal, confirm Portugal | 13 | Remote options are visible. Verify hiring from Portugal for technical roles. |
+| Portugal hiring, remote unconfirmed | 16 | The observed role is hybrid or has no confirmed fully remote arrangement. |
+| Needs research | 143 | Find a stronger official policy or a remote Portugal posting before marking plausible. |
 
 161 official board samples completed within the audit bounds. The other 39 were partial or unavailable. Coverage is tracked independently of remote fit. Labels are employer-level evidence only. They do not approve any vacancy or change the scan schedule.
 
 Prioritize the greatest combination of evidence for Portugal-compatible remote data hiring and work-life balance. Work-life notes identify published employer claims for corroboration. Record office attendance, on-call, travel and team-specific country restrictions when relevant. Promote or replace companies only when dated evidence supports it. Keep weaker leads under review while identifying credible replacements.
+
+## Priority follow-up on 2026-12-28
+
+The follow-up on ranks 1–40 added direct Portugal-remote technical hiring evidence for Coverflex, Elastic, and Imaginary Cloud. Several Portuguese teams advertise hybrid roles or mandatory office time, while other teams at the same employer may work remotely. The individual rows record the distinction. The board sample column still describes the initial bounded inventory pass.
 
 ## Replacement shortlist checks
 
@@ -25,43 +29,43 @@ Prioritize the greatest combination of evidence for Portugal-compatible remote d
 
 | Rank | Employer | Evidence status | Public source | Board sample | Next check or finding |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | lastminute.com | Needs research | [Evidence](https://corporate.lastminute.com/careers/jobs/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 2 | Hostelworld | Portugal hiring, remote unconfirmed | [Evidence](https://people.hostelworld.com/jobs/8747563-database-site-reliability-engineer) | ok | Official data hiring in Portugal. The reviewed listing did not establish fully remote work. |
+| 1 | lastminute.com | Needs research | [Evidence](https://corporate.lastminute.com/sustainability/our-people/) | ok | Employer advertises hybrid working, shorter working weeks and flexible hours. No official Portugal-based fully remote technical role was verified. |
+| 2 | Hostelworld | Portugal hiring, remote unconfirmed | [Evidence](https://people.hostelworld.com/jobs) | ok | The Porto database reliability role is explicitly hybrid. The board offered a fully remote Portugal sales role. Confirm remote scope for technology teams. |
 | 3 | Paddle | Portugal remote evidence | [Evidence](https://jobs.ashbyhq.com/paddle/d6e80066-8a33-4716-8979-9c1503bf0934) | ok | Official board advertises a remote technical position open in Portugal. Vacancy-specific conditions still need screening. |
 | 4 | Typeform | Portugal remote evidence | [Evidence](https://job-boards.greenhouse.io/typeform/jobs/8330526) | ok | Official board advertises a remote technical position open in Portugal. Vacancy-specific conditions still need screening. |
 | 5 | Mindera | Portugal remote evidence | [Evidence](https://mindera.com/careers) | ok | Offers work from anywhere as an alternative to offices and lists Portugal among company locations. Verify role-specific geography. |
 | 6 | Revolut | Portugal remote evidence | [Evidence](https://www.revolut.com/en-PT/careers/position/7d3a7425-fe1a-456c-9dde-d19aba0cde88) | ok | Official data or data-platform listing identifies remote work and a Portugal location. |
 | 7 | team.blue | Portugal remote evidence | [Evidence](https://careers.team.blue/jobs/8825296-senior-data-platform-engineer) | ok | Official data or data-platform listing identifies remote work and a Portugal location. |
-| 8 | Keyrus | Prior Portugal remote lead | [Evidence](https://jobs.keyrus.pt/jobs/8654315-lead-data-engineer-dataiku) | ok | Watchlist evidence dated 2026-12-23. Recheck current policy. Remote Portugal/Spain, data team, salary range reaches threshold but does not confirm minimum. |
-| 9 | Devoteam | Needs research | [Evidence](https://www.devoteam.com/pt/jobs/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 10 | Zartis | Remote signal, confirm Portugal | [Evidence](https://www.zartis.com/careers/) | ok | Remote-first policy and home-office support. Verify Portugal as a place of employment. |
-| 11 | Equal Experts | Needs research | [Evidence](https://www.equalexperts.com/current-opportunities/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 12 | SDG Group | Needs research | [Evidence](https://careers.sdggroup.com/jobs) | partial | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
+| 8 | Keyrus | Prior Portugal remote lead | [Evidence](https://jobs.keyrus.pt/jobs) | ok | Prior Portugal-remote data lead remains relevant. Both specific Portugal data and AI openings in the current board sample are marked hybrid. |
+| 9 | Devoteam | Portugal hiring, remote unconfirmed | [Evidence](https://www.devoteam.com/pt/jobs/) | ok | The official list advertised permanent data engineering hiring in Lisbon. The location label alone does not establish fully remote work. |
+| 10 | Zartis | Remote signal, confirm Portugal | [Evidence](https://www.zartis.com/careers/) | ok | Employer advertises a remote-first policy, financial support for home working and access to coaching. The observed agency board did not confirm a current remote technical opening in Portugal. |
+| 11 | Equal Experts | Needs research | [Evidence](https://www.equalexperts.com/current-opportunities/) | ok | The official careers and public board sample did not establish current Portugal-based remote engineering hiring. |
+| 12 | SDG Group | Needs research | [Evidence](https://www.sdggroup.com/pt/careers) | partial | The localized careers page promotes work-life balance and permanent contracts. The reviewed data postings were hybrid or outside Portugal. |
 | 13 | DareData | Portugal remote evidence | [Evidence](https://www.daredata.ai/how-we-work) | limited | Remote-first data engineering team with Lisbon and Porto offices. Company says office access is optional. |
 | 14 | We Are META | Portugal hiring, remote unconfirmed | [Evidence](https://wearemeta.io/careers/job/5904) | partial | Official data hiring in Portugal. The reviewed listing did not establish fully remote work. |
 | 15 | Celfocus | Portugal hiring, remote unconfirmed | [Evidence](https://careers.celfocus.com/jobs/8774439-data-architect) | ok | Official data hiring in Portugal. The reviewed listing did not establish fully remote work. |
-| 16 | Canonical | Remote signal, confirm Portugal | [Evidence](https://canonical.com/careers/company-culture) | ok | Globally distributed organization with periodic in-person sprints. Verify Portugal eligibility and travel for the relevant team. |
-| 17 | Elastic | Remote signal, confirm Portugal | [Evidence](https://www.elastic.co/careers) | ok | Employer describes remote employees in over 40 countries and on-site offices. Verify Portugal for the role. |
+| 16 | Canonical | Remote signal, confirm Portugal | [Evidence](https://canonical.com/careers/company-culture/remote-work) | ok | The employer is remote-first and says team members meet in person at least twice a year. Portugal eligibility and travel still need checking per role. |
+| 17 | Elastic | Portugal remote evidence | [Evidence](https://jobs.elastic.co/jobs?gh_jid=8501880) | ok | The official Portugal Backend Software Engineer posting lists Spain, Portugal and Greece as remote work locations. The engineering role supports employer fit; check individual data roles and working conditions. |
 | 18 | Camunda | Remote signal, confirm Portugal | [Evidence](https://camunda.com/careers/) | ok | Fully remote company with 80+ hiring countries. The observed policy does not name Portugal. |
 | 19 | Storyblok | Portugal remote evidence | [Evidence](https://www.storyblok.com/jobs) | ok | Fully remote, worldwide hiring policy. Flexible scheduling is advertised. Verify the country and terms of each role. Work-life lead: Flexible scheduling. |
-| 20 | Coverflex | Remote signal, confirm Portugal | [Evidence](https://careers.coverflex.com/jobs) | ok | The careers source shows remote options. The available evidence does not establish remote data hiring from Portugal. |
-| 21 | Jimdo | Prior Portugal remote lead | [Evidence](https://jobs.ashbyhq.com/jimdo.com/19955aa3-0b86-4a62-9062-57cdcaf3b6f4) | ok | Watchlist evidence dated 2026-12-23. Recheck current policy. Previously advertised mid-level data engineering, four years, full-time remote Portugal; company originated in northern Germany. Salary unknown. |
+| 20 | Coverflex | Portugal remote evidence | [Evidence](https://careers.coverflex.com/jobs/8478694-platform-security-engineer) | ok | A Platform Security Engineer role is fully remote in Portugal. The employer advertises on-site get-togethers at least once a year; check travel for each role. |
+| 21 | Jimdo | Prior Portugal remote lead | [Evidence](https://jobs.ashbyhq.com/jimdo.com) | ok | Earlier watchlist evidence documented full-time remote data engineering in Portugal. The current public board returned zero jobs. Recheck when vacancies reopen. |
 | 22 | Pennylane | Portugal remote evidence | [Evidence](https://jobs.ashbyhq.com/pennylane/a4bbb941-224c-486d-9dc8-e915e31c4c7a) | ok | Official board advertises a remote technical position open in Portugal. Vacancy-specific conditions still need screening. |
-| 23 | Zego | Prior Portugal remote lead | [Evidence](https://jobs.ashbyhq.com/zego/b720121b-f1be-4a5e-91c9-f9597544d93b) | ok | Watchlist evidence dated 2026-12-23. Recheck current policy. Prior Portugal remote senior data vacancy stated €55–70k base and quarterly London travel; experience and travel duration need checking. |
+| 23 | Zego | Prior Portugal remote lead | [Evidence](https://jobs.ashbyhq.com/zego) | ok | Prior Portugal-remote data hiring remains a lead. Current Portugal backend engineering roles are hybrid; a remote AI product-management role shows the arrangement varies by position. |
 | 24 | Pleo | Portugal remote evidence | [Evidence](https://jobs.ashbyhq.com/pleo/f7088170-f17d-4eb1-b6e8-cb947d2bb769) | ok | Official board advertises a remote data or data-platform position open in Portugal. Vacancy-specific conditions still need screening. |
 | 25 | Valtech | Portugal remote evidence | [Evidence](https://job-boards.eu.greenhouse.io/valtech/jobs/4989690101) | ok | Official board advertises a remote data or data-platform position open in Portugal. Vacancy-specific conditions still need screening. |
-| 26 | DEUS | Needs research | [Evidence](https://www.deus.ai/careers/) | robots_denied | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 27 | Feedzai | Needs research | [Evidence](https://careers.feedzai.com/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
+| 26 | DEUS | Remote signal, confirm Portugal | [Evidence](https://www.deus.ai/careers/) | robots_denied | The employer describes its approach as remote-friendly and hybrid-welcome, with autonomy and no timesheets. Confirm fully remote employment from Portugal for technical teams. |
+| 27 | Feedzai | Remote signal, confirm Portugal | [Evidence](https://careers.feedzai.com/life-at-feedzai/) | ok | The company has Portuguese engineering hubs and describes a flex/remote policy with many fully remote employees, plus additional days off. Confirm Portugal-based eligibility for the specific data team. |
 | 28 | RoomPriceGenie | Portugal remote evidence | [Evidence](https://jobs.ashbyhq.com/roompricegenie/232d7d08-0d70-4e59-b611-21537ac9fa30) | ok | Official board advertises a remote technical position open in Portugal. Vacancy-specific conditions still need screening. |
 | 29 | CameraMatics | Portugal remote evidence | [Evidence](https://cameramatics-1639649453.teamtailor.com/jobs/8426617-senior-cloud-data-engineer-remote) | ok | Official data or data-platform listing identifies remote work and a Portugal location. |
 | 30 | Ultra Tendency | Portugal remote evidence | [Evidence](https://job-boards.eu.greenhouse.io/ultratendency/jobs/4885226101) | ok | Official board advertises a remote data or data-platform position open in Portugal. Vacancy-specific conditions still need screening. |
 | 31 | Aubay | Portugal hiring, remote unconfirmed | [Evidence](https://www.aubay.pt/carreira?o=1152) | partial | Official data hiring in Portugal. The reviewed listing did not establish fully remote work. |
-| 32 | Imaginary Cloud | Remote signal, confirm Portugal | [Evidence](https://teamtailor.imaginarycloud.com/jobs) | ok | The careers source shows remote options. The available evidence does not establish remote data hiring from Portugal. |
+| 32 | Imaginary Cloud | Portugal remote evidence | [Evidence](https://teamtailor.imaginarycloud.com/jobs/8944526-senior-kotlin-back-end-developer) | ok | The official board lists fully remote technical roles for Coimbra and Lisbon. The employer careers site advertises flexible working hours. Some other Portugal openings are hybrid. |
 | 33 | Teya | Needs research | [Evidence](https://www.teya.com/careers) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 34 | Codacy | Portugal remote evidence | [Evidence](https://www.codacy.com/careers) | ok | Remote-first policy explicitly gives employees the choice of working from Portugal or the UK. |
-| 35 | Noesis | Needs research | [Evidence](https://opportunities.noesis.pt/jobs) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 36 | Catawiki | Needs research | [Evidence](https://catawiki.careers/vacancies) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 37 | Sportradar | Needs research | [Evidence](https://sportradar.com/careers/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
+| 35 | Noesis | Needs research | [Evidence](https://opportunities.noesis.pt/jobs) | ok | The sampled Portugal technical openings are labeled hybrid. Look for an official fully remote technical role or a policy exception before raising priority. |
+| 36 | Catawiki | Portugal hiring, remote unconfirmed | [Evidence](https://catawiki.careers/vacancies/ux-designer-portugal-3610785-8405557) | ok | Some roles can be remote through the Portugal entity. The reviewed Lisbon product role requires at least two office days per week, and that is the corporate default unless an individual role states an exception. |
+| 37 | Sportradar | Needs research | [Evidence](https://sportradar.com/careers/) | ok | The careers board offers a remote search filter. This review did not identify an official Portugal-based technical opening. |
 | 38 | Celonis | Needs research | [Evidence](https://careers.celonis.com/join-us/open-positions) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 39 | KCS iT | Portugal remote evidence | [Evidence](https://jobpage.cvwarehouse.com/?companyGuid=488b6259-1e95-443a-aefc-c526c05b2d9a&job=405110&lang=pt-PT) | ok | Official data or data-platform listing identifies remote work and a Portugal location. |
 | 40 | Consort Group | Portugal hiring, remote unconfirmed | [Evidence](https://careers.consort-group.com/jobs/8819424-data-engineer) | partial | Official data hiring in Portugal. The reviewed listing did not establish fully remote work. |
