@@ -206,6 +206,59 @@ def experience_requirement(description):
     return max(values) if values else None
 
 
+EXCLUDED_LANGUAGE = (
+    r'(?:german|french|dutch|alemao|frances|neerlandes|holandes|'
+    r'(?:deutsch|franzosisch|niederlandisch)(?:kenntnisse|sprachkenntnisse)?|'
+    r'allemand|francais|neerlandais|duits|frans|nederlands)')
+ALLOWED_LANGUAGE = (
+    r'(?:english|portuguese|englisch(?:kenntnisse)?|portugiesisch|ingles|'
+    r'portugues|anglais|engels|portugees)')
+CEFR_LEVEL = r'(?:[abc][12])'
+LANGUAGE_MANDATORY = (
+    r'(?:mandatory|required|essential|obrigatori[oa]s?|exigid[oa]s?|'
+    r'erforderlich|vorausgesetzt|zwingend|obligatoire|exigee?|vereist)')
+LANGUAGE_PROFICIENCY = (
+    r'(?:fluent|proficient|native|fluency|proficiency|fluente|fluencia|'
+    r'(?:sehr )?gut\w*|flie(?:ss|ß)end\w*|verhandlungssicher\w*|'
+    r'muttersprachlich\w*)')
+LANGUAGE_REQUIREMENT = re.compile(
+    rf'\b{LANGUAGE_PROFICIENCY}\s+(?:(?:in|em|en)\s+)?{EXCLUDED_LANGUAGE}\b|'
+    rf'\b{EXCLUDED_LANGUAGE}(?:\s+(?:language|skills|proficiency|fluency|kenntnisse))?'
+    rf'\s+(?:(?:is|are|e|ist|sind|est)\s+)?{LANGUAGE_MANDATORY}\b|'
+    rf'\b(?:must (?:speak|know|have)|requires?|{LANGUAGE_MANDATORY})\s+'
+    rf'(?:(?:in|em|en|to speak)\s+)?{EXCLUDED_LANGUAGE}\b|'
+    rf'\b{EXCLUDED_LANGUAGE}(?:\s+(?:language|skills|proficiency|kenntnisse))?'
+    rf'\s*[:(,/-]?\s*(?:(?:at least|minimum|mindestens|minimo|pelo menos|'
+    rf'(?:auf )?niveau|(?:at )?level|nivel)\s*(?:de|of)?\s*)?{CEFR_LEVEL}\b|'
+    rf'\b{CEFR_LEVEL}(?:\s*[-–])?\s*(?:(?:level|niveau)\s+)?'
+    rf'(?:(?:in|em|en)\s+)?{EXCLUDED_LANGUAGE}\b|'
+    rf'\b{EXCLUDED_LANGUAGE}\s+(?:auf\s+)?(?:muttersprachlich\w*|verhandlungssicher\w*)\b')
+OPTIONAL_LANGUAGE = re.compile(
+    r'\b(?:preferred|preferably|optional|a plus|nice to have|desirable|'
+    r'opcional|preferencial(?:mente)?|desejavel|valorizad[oa]|'
+    r'wunschenswert|von vorteil|kein muss|nice.to.have|souhaite|facultatif|'
+    r'not (?:required|mandatory)|nicht erforderlich|nao (?:e )?obrigatorio)\b|'
+    rf'\b(?:no|keine?|sem)\s+{EXCLUDED_LANGUAGE}\b')
+
+
+def has_excluded_language_requirement(description):
+    description = re.sub(r'\b(?:min|mind)\.(?=\s*[abc][12]\b)', 'minimum ', description, flags=re.I)
+    for clause in re.split(r'[\n;!?]+|\.(?:\s+|$)', description):
+        # A separate English/Portuguese qualification should not change
+        # whether the preceding German/French/Dutch requirement is optional.
+        lines = re.split(rf'(?:,|\b(?:and|und|e)\b)\s+'
+                         rf'(?=(?:good |gute |fluent )?{ALLOWED_LANGUAGE}\b)', norm(clause))
+        for line in lines:
+            if not LANGUAGE_REQUIREMENT.search(line) or OPTIONAL_LANGUAGE.search(line):
+                continue
+            alternative = r'(?:or|oder|ou|of)'
+            if re.search(rf'\b(?:{EXCLUDED_LANGUAGE}\s+{alternative}\s+{ALLOWED_LANGUAGE}|'
+                         rf'{ALLOWED_LANGUAGE}\s+{alternative}\s+{EXCLUDED_LANGUAGE})\b', line):
+                continue
+            return True
+    return False
+
+
 class DataRoles:
     def _reject(self, code):
         self.last_reasons=[code]
@@ -232,6 +285,8 @@ class DataRoles:
             return self._reject('role-not-family')
         if job.metadata.get('known_recommendation') is not None and job.metadata['known_recommendation']<=40:
             return self._reject('recommendation-low')
+        if has_excluded_language_requirement(job.description+'\n'+required_questions):
+            return self._reject('language-exclusion')
         needs_scope=not ROLE.search(title) or bool(re.search(r'analytics engineer|solutions? architect|cloud architect|aws architect',title))
         substantive=bool(DELIVERY.search(text))
         if needs_scope and not substantive:
@@ -264,8 +319,6 @@ class DataRoles:
             return self._reject('experience-over-maximum')
         if requires_multiple_unfamiliar_tools(job.title,job.description,required_questions):
             return self._reject('multiple-unfamiliar-tools')
-        if re.search(r'(?:(?:fluent|proficient|native|fluency|proficiency) (?:in )?(?:german|french|dutch)|(?:german|french|dutch) (?:language )?(?:is )?(?:mandatory|required)|(?:alemao|frances|neerlandes) (?:obrigatorio|obrigatoria))',text):
-            return self._reject('language-exclusion')
         office_clause=bool(re.search(r'(?:office|on.site).{0,30}(?:every week|weekly|[1-5] days? (?:a|per) week)|(?:[1-5] days? (?:a|per) week).{0,30}(?:office|on.site)',text))
         office_negated=bool(re.search(r'no (?:mandatory |required )?office (?:attendance|visits?|days?)',text))
         oncall_clause=bool(re.search(r'(?:mandatory|required) on.call rotation|participat\w* in (?:an? )?on.call rotation',text))

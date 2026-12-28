@@ -365,6 +365,40 @@ class Pilot(unittest.TestCase):
                      description='Design data pipelines. Work remotely from Portugal.')
         self.assertIsNotNone(self.role.evaluate(job))
 
+    def test_explicit_c2_german_excludes_the_reported_bechtle_listing(self):
+        job = self.job(title='Hamburg Consultant Solution Architect Cloud Native & Automation',
+                       description='Sehr gute Deutschkenntnisse (mindestens C2), gute Englischkenntnisse')
+        self.assertEqual(self.role.evaluate_with_reasons(job)['reasons'], ['language-exclusion'])
+
+    def test_language_requirement_supports_levels_and_optional_wording(self):
+        for requirement in (
+            'German (minimum C2).',
+            'C2 level in German required.',
+            'Deutschkenntnisse auf Niveau C2.',
+            'Deutschkenntnisse (mind. C2).',
+            'Deutsch ist erforderlich.',
+            'German C2 required, English preferred.',
+            'Alemão (nível C2).',
+            'French is mandatory.',
+        ):
+            with self.subTest(requirement=requirement):
+                job = self.job(description=requirement)
+                self.assertEqual(self.role.evaluate_with_reasons(job)['reasons'], ['language-exclusion'])
+        for requirement in (
+            'German C2 preferred.',
+            'Deutschkenntnisse auf Niveau C2 sind von Vorteil.',
+            'No German required.',
+            'Fluent German or English.',
+            'English C2 required.',
+            'Build data pipelines for German customers.',
+        ):
+            with self.subTest(requirement=requirement):
+                self.assertIsNotNone(self.role.evaluate(self.job(description=requirement)))
+        job = self.job(metadata={'application_questions': [
+            {'required': True, 'label': 'Do you speak German at level C2?'},
+        ]})
+        self.assertEqual(self.role.evaluate_with_reasons(job)['reasons'], ['language-exclusion'])
+
     def test_outside_origin(self):
         self.assertIsNone(self.role.evaluate(self.job(metadata={'origin':'US'})))
 

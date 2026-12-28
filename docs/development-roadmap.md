@@ -59,6 +59,7 @@ Last updated 2026-12-27 UTC. The completion gate is a currently observed qualify
 
 ## P2 · Retrieval quality
 
+- [x] Screen explicit German, French, and Dutch proficiency requirements in listing text and required application questions, including CEFR levels. The regression reproduces Bechtle's “Sehr gute Deutschkenntnisse (mindestens C2)” requirement. Clearly optional language skills and alternatives that allow English or Portuguese can still qualify.
 - [x] Add Kubernetes (including K8s), Ansible, Docker, and Prometheus to the unfamiliar-tool screen. Require clear evidence of two distinct tool families before excluding a vacancy.
 - [x] Show a fixed summary in ntfy with role and employer, source, first discovery time, publication date, assessment, location, and Portugal base pay before the link. Include short status placeholders for unavailable values and omit the detailed screening lists. Offline delivery tests verify the exact field order.
 - [x] Apply the €50,000 explicit Portugal annual salary floor. Keep vacancies eligible when pay is unavailable or the advertised range reaches €50,000. Allow Staff and Principal titles under the same vacancy criteria. Screen Databricks, Snowflake, Kafka, dbt, Google Cloud and Azure as six tool families, and require scope evidence before alerting on adjacent titles. Offline regressions cover the salary boundaries, mandatory and optional tools, choices between tools and a Bechtle Cloud Solution Architect title with missing details.
