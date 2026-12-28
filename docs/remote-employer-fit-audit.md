@@ -8,9 +8,9 @@ Initial review on 2026-12-28. Scope includes all 200 active employer IDs at the 
 | --- | ---: | --- |
 | Portugal remote evidence | 26 | Recent official role or policy supports plausibility. Check role-level eligibility and conditions. |
 | Prior Portugal remote lead | 6 | Existing dated evidence supports follow-up. Confirm the current arrangement. |
-| Remote signal, confirm Portugal | 18 | Remote options are visible. Verify hiring from Portugal for technical roles. |
+| Remote signal, confirm Portugal | 22 | Remote options are visible. Verify hiring from Portugal for technical roles. |
 | Portugal hiring, remote unconfirmed | 19 | The observed role is hybrid or has no confirmed fully remote arrangement. |
-| Needs research | 131 | Find a stronger official policy or a remote Portugal posting before marking plausible. |
+| Needs research | 127 | Find a stronger official policy or a remote Portugal posting before marking plausible. |
 
 161 official board samples completed within the audit bounds. The other 39 were partial or unavailable. Coverage is tracked independently of remote fit. Labels are employer-level evidence only. They do not approve any vacancy or change the scan schedule.
 
@@ -28,6 +28,8 @@ Replace a foreign employer on remote fit only when both findings are supported b
 | 90 | GetYourGuide | Company policy specifies three office days a week. Its 76 official postings comprised 74 hybrid and two on-site roles. The Zurich infrastructure role was hybrid. Telecommuting is limited to 30 days per year with manager approval. [Careers policy](https://www.getyourguide.careers/life-at-getyourguide) · [Zurich role](https://jobs.ashbyhq.com/GetYourGuide/a3ce71fe-1628-4655-92e4-8bdb9aa1b9c8) | Framer describes remote-first work and flexible schedules. Its Analytics Engineer posting offers location flexibility. Verify the eligible countries for each role. [Careers policy](https://www.framer.com/careers/) · [Official role](https://www.framer.com/careers/analytics-engineer) |
 
 Mercedes-Benz.io stays because its careers FAQ explicitly offers remote work in Portugal and Germany, while individual roles on the current board can still be hybrid. Volkswagen Group Digital Solutions Portugal had 16 hybrid openings on its official board. Broader policy evidence remains open. Continue checking unresolved employers in batches. [Mercedes-Benz.io FAQ](https://www.mercedes-benz.io/jobs/) · [Volkswagen board](https://jobs.eu.lever.co/vwgds)
+
+The initial checks on ranks 151–161 found examples of domestic remote hiring at Proton and remote hiring outside the home country at Sonar and Flipdish. Sophos describes most roles as remote-first. These companies stay, with Portugal data hiring to verify. Swissquote's 48 visible postings had no remote flag in the public board response, which leaves general remote hiring unresolved. [Proton listing](https://job-boards.eu.greenhouse.io/proton/jobs/5028483101) · [Sonar listing](https://jobs.lever.co/sonarsource/a8bf169c-254e-45a2-ad4e-e851f21e59a3) · [Flipdish listing](https://job-boards.eu.greenhouse.io/flipdish/jobs/4961959101) · [Sophos careers](https://www.sophos.com/en-us/company/careers) · [Swissquote board](https://careers.smartrecruiters.com/Swissquote/all-jobs)
 
 ## Priority follow-up on 2026-12-28
 
@@ -201,12 +203,12 @@ The follow-up on ranks 51–60 found explicit Portugal-remote employer evidence 
 | 153 | Odoo | Needs research | [Evidence](https://www.odoo.com/jobs) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 154 | Swissquote | Needs research | [Evidence](https://careers.smartrecruiters.com/Swissquote/all-jobs) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 155 | TrueLayer | Needs research | [Evidence](https://jobs.ashbyhq.com/truelayer) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 156 | Sophos | Needs research | [Evidence](https://www.sophos.com/pt-br/company/careers) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 157 | Proton | Needs research | [Evidence](https://proton.me/careers) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 158 | Sonar | Needs research | [Evidence](https://www.sonarsource.com/company/careers/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
+| 156 | Sophos | Remote signal, confirm Portugal | [Evidence](https://www.sophos.com/en-us/company/careers) | ok | The employer describes most roles as remote-first. Check hiring countries for data engineering. |
+| 157 | Proton | Remote signal, confirm Portugal | [Evidence](https://job-boards.eu.greenhouse.io/proton/jobs/5028483101) | ok | Official commercial role explicitly offers remote work within Switzerland. Portugal data hiring remains unverified. |
+| 158 | Sonar | Remote signal, confirm Portugal | [Evidence](https://jobs.lever.co/sonarsource/a8bf169c-254e-45a2-ad4e-e851f21e59a3) | ok | The Swiss employer advertises technical advisory work remotely in Germany. Verify Portugal data engineering eligibility. |
 | 159 | Fenergo | Needs research | [Evidence](https://apply.workable.com/fenergocareers/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 160 | ESW | Needs research | [Evidence](https://esw.com/careers/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 161 | Flipdish | Needs research | [Evidence](https://www.flipdish.com/careers) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
+| 161 | Flipdish | Remote signal, confirm Portugal | [Evidence](https://job-boards.eu.greenhouse.io/flipdish/jobs/4961959101) | ok | The Irish employer advertises a remote UK commercial role. Verify Portugal data engineering eligibility. |
 | 162 | Wayflyer | Remote signal, confirm Portugal | [Evidence](https://jobs.ashbyhq.com/wayflyer/8b4052a5-9e11-4acd-babc-963e5f5111ba) | ok | An official listing has a Remote Europe label. Portugal residency needs confirmation. |
 | 163 | Workhuman | Needs research | [Evidence](https://www.workhuman.com/company/careers/list/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 164 | London Stock Exchange Group | Needs research | [Evidence](https://www.lseg.com/en/careers) | budget_exceeded | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
