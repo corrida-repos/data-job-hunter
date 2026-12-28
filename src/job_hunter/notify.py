@@ -1,10 +1,12 @@
 """Immediate ntfy delivery. The topic is supplied through a private environment variable."""
 import json
 import os
+import re
 import urllib.request
 import urllib.error
 from datetime import timedelta
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 from uuid import uuid4
 from .models import parse_date, utcnow
 
@@ -46,8 +48,30 @@ def notification(row):
     ])
 
 
-def publish(topic, message, title, link, sequence_id=None):
-    body = json.dumps({'topic':topic,'message':message,'title':title,'click':link,'priority':4,**({'sequence_id':sequence_id} if sequence_id else {})}).encode()
+LOGO_DIRECTORY = Path('assets/company-logos')
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+RAW_REPOSITORY = 'https://raw.githubusercontent.com/corrida-repos/data-job-hunter'
+
+
+def company_logo_url(company_id):
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', company_id):
+        return None
+    path = LOGO_DIRECTORY / f'{company_id}.png'
+    if not (REPOSITORY_ROOT / path).is_file():
+        return None
+    revision = os.environ.get('GITHUB_SHA', '')
+    if not re.fullmatch(r'[a-f0-9]{40}', revision):
+        revision = 'main'
+    return f'{RAW_REPOSITORY}/{revision}/{path.as_posix()}'
+
+
+def publish(topic, message, title, link, sequence_id=None, *, logo_url=None):
+    payload = {'topic': topic, 'message': message, 'title': title, 'click': link, 'priority': 4}
+    if sequence_id:
+        payload['sequence_id'] = sequence_id
+    if logo_url:
+        payload.update(attach=logo_url, filename='company-logo.png', icon=logo_url)
+    body = json.dumps(payload).encode()
     request = urllib.request.Request('https://ntfy.sh/',body,{'Content-Type':'application/json'})
     with urllib.request.urlopen(request,timeout=12) as response:
         return json.load(response)['id']
@@ -116,7 +140,8 @@ def deliver(store, topic=None):
         try:
             message_id=previous.get(row['id'])
             if not message_id:
-                message_id=publish(topic,notification(row),'Data engineering vacancy',payload['link'],sequence_id=row['id'])
+                message_id=publish(topic,notification(row),'Data engineering vacancy',payload['link'],
+                                   sequence_id=row['id'],logo_url=company_logo_url(row['company']))
         except urllib.error.HTTPError as error:
             if error.code==429:
                 retry=retry_after_seconds(error.headers.get('Retry-After') if error.headers else None)

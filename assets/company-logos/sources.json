@@ -1,0 +1,1202 @@
+{
+  "data-360learning": {
+    "kind": "site-logo",
+    "page": "https://360learning.com/",
+    "sha256": "9e095532abea837d72c76bc5bf07ecee225e416ff2086003ac84c6249d2b64f1",
+    "source": "https://images.prismic.io/360learning/ZwAAOrVsGrYSwY4Z_360Learning_logo_small.png?auto=format,compress&rect=0,0,96,96&w=56&h=56"
+  },
+  "data-adjust": {
+    "kind": "site-icon",
+    "page": "https://adjust.com/",
+    "sha256": "25f3ee5f09a59c39dc05de1c1dacc170e3137014651b37b35ad2bab661cd86dd",
+    "source": "https://www.adjust.com/favicon.ico"
+  },
+  "data-afry": {
+    "kind": "site-icon",
+    "page": "https://afry.com/en",
+    "sha256": "95f88b816d939ea3683640bdd49cb13e8e1b0f7d3f88220ec2acec794d7b0064",
+    "source": "https://afry.com/themes/custom/afpt/apple-touch-icon.png"
+  },
+  "data-ageas": {
+    "kind": "site-icon",
+    "page": "https://www.ageas.com/en",
+    "sha256": "be0b810108d5fa1850e49183a970fa5f3cba04bf7f85f6a82f7e0c1640a99e44",
+    "source": "https://www.ageas.com/favicon.ico"
+  },
+  "data-airbus": {
+    "kind": "organization-logo",
+    "page": "https://www.airbus.com/en",
+    "sha256": "5acaf504802b30049b48e012cddc4c573ff7605f90d89b267903020589f16760",
+    "source": "https://www.airbus.com/sites/default/files/styles/medium/public/2026-06/airbus_logo.png?itok=wbSxYgj-"
+  },
+  "data-aircall": {
+    "kind": "organization-logo",
+    "page": "https://aircall.io/",
+    "sha256": "b309f59564a2351725d726c2da102047e5b9437f05143074f0fd361cef508331",
+    "source": "https://a.storyblok.com/f/157376/512x512/d305e5bcab/organization-logo.png"
+  },
+  "data-aiven": {
+    "kind": "organization-logo",
+    "page": "https://aiven.io/",
+    "sha256": "f76d7d44584486143d4ed4b8eabd67eb3b6ac8612c1d6eb3b358c94c4829951e",
+    "source": "https://aiven.io/assets/img/aiven-logo.png"
+  },
+  "data-akur8": {
+    "kind": "organization-logo",
+    "page": "https://www.akur8.com/",
+    "sha256": "8f4d4a82d3fbeb2487035f5f964fb707d3fb139fd641dfc7f17dc1078454612d",
+    "source": "https://assets-global.website-files.com/628b948347b0ab69357a91c7/628bac1964eae751ae085dfa_Akur8.svg"
+  },
+  "data-algolia": {
+    "kind": "site-logo",
+    "page": "https://www.algolia.com/",
+    "sha256": "8a6cca69fde5b1667693fb52bad4b8b01874e71a5f4f8ac8d9f34db85937cd21",
+    "source": "https://www.algolia.com/files/live/sites/algolia-assets/files/icons/algolialogo.svg"
+  },
+  "data-allianz": {
+    "kind": "site-logo",
+    "page": "https://www.allianz.com/en.html",
+    "sha256": "32b8fe859d179da9ea7ad607461dffc38de70909249e93b1409728305d7503cc",
+    "source": "https://www.allianz.com/content/dam/onemarketing/system/allianz-logo.svg"
+  },
+  "data-amplemarket": {
+    "kind": "organization-logo",
+    "page": "https://www.amplemarket.com/",
+    "sha256": "b774a67fc0c85b61eeef75b04dda85b736b6580f8352f415509a89c4805b80ca",
+    "source": "https://cdn.prod.website-files.com/6350808bc45bd0c902af10e6/66f14023a91b938311cdcd38_am-logo.svg"
+  },
+  "data-apgar": {
+    "kind": "organization-logo",
+    "page": "https://apgar-group.com/",
+    "sha256": "32af2433ea63bac920fd166aa1e46c1fc2ac6129db8a6b59563a212d52efe2ce",
+    "source": "https://apgar-group.com/wp-content/uploads/2022/06/apgar-logo.svg"
+  },
+  "data-atos": {
+    "kind": "site-icon",
+    "page": "https://www.atos.ai/",
+    "sha256": "4b83967bb3c91777adf16b74d43e2e4a037641e86513b794a67cfd42c73a3c2c",
+    "source": "https://www.atos.ai/icons/icon-192x192.png"
+  },
+  "data-aubay": {
+    "kind": "organization-logo",
+    "page": "https://www.aubay.pt/",
+    "sha256": "35d77570b32a749d05ccf9d7bdd9e116410b8d3a6c6ec749bd1da2a513e8ea76",
+    "source": "https://www.aubay.pt/logo.svg"
+  },
+  "data-avaloq": {
+    "kind": "organization-logo",
+    "page": "https://www.avaloq.com/",
+    "sha256": "a3da41efc2c90260ab75c27321b0c5ed905422df19f915cbe57bfd6e5eaa9087",
+    "source": "https://www.avaloq.com/_Resources/Persistent/0/4/7/1/04718a67fec36218a1aa4a00f222d7af6576475f/avaloq_an-nec-company_1200x628.jpg"
+  },
+  "data-bbva": {
+    "kind": "organization-logo",
+    "page": "https://www.bbva.com/en/",
+    "sha256": "97682786130697b7a2573ecaf6b194659285f11c9ab4d3b93f0efea52d324c4a",
+    "source": "https://www.bbva.com/wp-content/themes/coronita-bbvacom/assets/images/logos/bbva-logo-900x269.png"
+  },
+  "data-bearingpoint": {
+    "kind": "indexed-site-icon",
+    "page": "https://bearingpoint.com/",
+    "sha256": "8c7646dcbc376c5fb92e75bd5580d6f5f617045f9945faf1910fe94acb4a8a3c",
+    "source": "https://www.google.com/s2/favicons?domain=bearingpoint.com&sz=128"
+  },
+  "data-bechtle": {
+    "kind": "site-logo",
+    "page": "https://www.bechtle.com/",
+    "sha256": "ed01f2f244c5eaee05939c9122d172e1dd926a682e367a9232b98860646fb9d7",
+    "source": "https://www.bechtle.com/assets/bens/img/brands/logo_bechtle.svg"
+  },
+  "data-bi4all": {
+    "kind": "site-logo",
+    "page": "https://careers.bi4allconsulting.com/en/",
+    "sha256": "f4d1450384d8e573796eda044b54006eb8e702ad226cc2e586a02ac5e80e2c87",
+    "source": "https://careers.bi4allconsulting.com/wp-content/themes/loba-starter-theme/assets/images/bi4all.svg"
+  },
+  "data-bmw-group": {
+    "kind": "organization-logo",
+    "page": "https://www.bmwgroup.com/en.html",
+    "sha256": "51582b0932813d23b091a24ee03ea8140785dd934c065ff8fd8a00e3f94d464f",
+    "source": "https://www.bmwgroup.com/etc.clientlibs/grpw-web/clientlibs/grpw-base/resources/images/logo/BMWGroup_light.svg"
+  },
+  "data-bosch": {
+    "kind": "site-icon",
+    "page": "https://www.bosch.pt/",
+    "sha256": "3947eb325e636da55ac7eddfebd1cc2446b4040de869898dfab9eb15715176c1",
+    "source": "https://www.bosch.pt/media/tech/tech_images/apple-touch-icon.png"
+  },
+  "data-cameramatics": {
+    "kind": "organization-logo",
+    "page": "https://www.cameramatics.com/",
+    "sha256": "ed5f705b95e93dd469995648af603a157c5a14e7b03c4d3c624c3e13a16b1a28",
+    "source": "https://cdn.prod.website-files.com/6aa91d5b8b3b7d69bf73d765/6b10300fba8146d4085af20f_CameraMatics%20Logo%20RGB_Horizontal%20Navy%20No%20Tagline.png"
+  },
+  "data-camunda": {
+    "kind": "site-icon",
+    "page": "https://camunda.com/",
+    "sha256": "01552129978694a4e437940bca433e6fb19e9373810ea63c36f7d3904f92be33",
+    "source": "https://camunda.com/apple-icon.png?apple-icon.3g1j3soawrevv.png"
+  },
+  "data-canonical": {
+    "kind": "organization-logo",
+    "page": "https://canonical.com/",
+    "sha256": "80e5343ef95d902d04bd1aeaa177ec3b0ae054e93f0a5232729c63fdb79c3fb6",
+    "source": "https://assets.ubuntu.com/v1/756d9941-canonical-logo.png"
+  },
+  "data-capgemini": {
+    "kind": "organization-logo",
+    "page": "https://www.capgemini.com/",
+    "sha256": "ebb99f62997b12839c1bbcbff97b0ffa85e9c4a5c13bbc6f688a5e0d987f9e25",
+    "source": "https://www.capgemini.com/wp-content/uploads/2026/04/Capgemini_Primary-logo_Capgemini-Blue_RGB-696.png"
+  },
+  "data-carto": {
+    "kind": "site-logo",
+    "page": "https://carto.com/",
+    "sha256": "78c1af25e41f2f29753b8d1dbb5e6d465cdd65de6f4f5fded3874a472f7554af",
+    "source": "https://carto.com/cdn.prod.website-files.com/6345207a1b18e581fcf67604/636a830d6e0e097a6f760262_logo-desktop-negative.svg"
+  },
+  "data-catawiki": {
+    "kind": "indexed-site-icon",
+    "page": "https://catawiki.com/",
+    "sha256": "eb3de43cec9cbc6650f38846d908e9edb7952af99a25d364674fabd811a18482",
+    "source": "https://www.google.com/s2/favicons?domain=catawiki.com&sz=128"
+  },
+  "data-celfocus": {
+    "kind": "site-logo",
+    "page": "https://www.celfocus.com/",
+    "sha256": "379153940f6afb4b29675fcabcfebafde5b1499c6e117763633742bdd2eb7e46",
+    "source": "https://cdn.prod.website-files.com/65363d385688281ce5b016ec/65363d385688281ce5b016f5_Vectors-Wrapper.svg"
+  },
+  "data-celonis": {
+    "kind": "indexed-site-icon",
+    "page": "https://celonis.com/",
+    "sha256": "332d8a0208a79f9e437e7008559c0c5e05bdac888282a77d600626e321420bf9",
+    "source": "https://www.google.com/s2/favicons?domain=celonis.com&sz=128"
+  },
+  "data-cloudflight": {
+    "kind": "site-icon",
+    "page": "https://www.cloudflight.io/en/",
+    "sha256": "4e3565b3d7135bb816f2f38cde26b2f8b02ba9b473ffb97be263114079e78487",
+    "source": "https://cloudflightheadless.kinsta.cloud/wp-content/uploads/2019/09/favicon_64px.png"
+  },
+  "data-codacy": {
+    "kind": "site-logo",
+    "page": "https://www.codacy.com/",
+    "sha256": "1e8dd127545fcced93709a5a813c93ba39c993564bfbf64cd1883ebd3d31930e",
+    "source": "https://cdn.prod.website-files.com/696e13606c58a2cfbf96ace3/697f916aad157a7db622607e_Codacylogo.svg"
+  },
+  "data-cognite": {
+    "kind": "site-icon",
+    "page": "https://www.cognite.com/en",
+    "sha256": "ffb0fb8c8261a5140934f921d94ad4e817961f97051ea632c41ec71bd452f81e",
+    "source": "https://www.cognite.com/icon.png?icon.2mhlf34h6kguu.png"
+  },
+  "data-complyadvantage": {
+    "kind": "organization-logo",
+    "page": "https://complyadvantage.com/",
+    "sha256": "73ae0b1f8a42ad71cedc6fdb10e026ed703ac439e618cba4d045f48b8a8e622d",
+    "source": "https://complyadvantage.com/wp-content/uploads/2022/10/Comply-Advantage-logo-2022.png"
+  },
+  "data-consort-group": {
+    "kind": "site-logo",
+    "page": "https://careers.consort-group.com/jobs",
+    "sha256": "de3881709a861972eddc266d89db7f04c54c8c6772606baa314171c1ce8d4781",
+    "source": "https://images.teamtailor-cdn.com/images/s3/teamtailor-production/logotype-v3/image_uploads/b80d8220-cc9c-4f79-9653-f0448034cc05/original.png"
+  },
+  "data-contentful": {
+    "kind": "organization-logo",
+    "page": "https://www.contentful.com/",
+    "sha256": "808805591677adf6c150bb07e7c6ba28d5a9528464ec5b0e7af5e3b39e9590f6",
+    "source": "https://www.contentful.com/assets/logo/contentful-light.svg"
+  },
+  "data-contentsquare": {
+    "kind": "organization-logo",
+    "page": "https://contentsquare.com/",
+    "sha256": "0a9e40a5a6548cdc74aa7731817c249e2d898022aefbaf6a7e2e9871ed84e5fe",
+    "source": "https://contentsquare.com/favicons/android-chrome-512x512.png"
+  },
+  "data-coverflex": {
+    "kind": "site-icon",
+    "page": "https://www.coverflex.com/pt",
+    "sha256": "64d6f9b24a0205694a4cf661e1d209dd2560c0576e246dda5cffb1fd3c6ae200",
+    "source": "https://cdn.prod.website-files.com/637392534cf5574c34db423a/65a8fea7429528ae890160d6_favicon.png"
+  },
+  "data-criteo": {
+    "kind": "organization-logo",
+    "page": "https://www.criteo.com/",
+    "sha256": "aab6835196b59909f055ea2ad8429d22a4706c3aa54b88a71f89aebdf1393934",
+    "source": "https://www.criteo.com/wp-content/uploads/2023/02/criteo-logo-orange.svg"
+  },
+  "data-dailymotion": {
+    "kind": "site-icon",
+    "page": "https://www.dailymotion.com/",
+    "sha256": "3449c12753f3bcae01db8146c52bca5bca805dcdf066fbc5858151529a3b23f1",
+    "source": "https://static.neon-ssr.dailymotion.com/neon-user-ssr/static/favicons/apple-icon-precomposed.12ce02f3a914dc2f3d6d.png"
+  },
+  "data-daredata": {
+    "kind": "site-icon",
+    "page": "https://www.daredata.ai/",
+    "sha256": "18822d6b0db5ad6fdcd61fac69d883097a431af3bddabf5c45e8a7ca77aac1e3",
+    "source": "https://www.daredata.ai/favicon.svg"
+  },
+  "data-dashlane": {
+    "kind": "site-icon",
+    "page": "https://www.dashlane.com/",
+    "sha256": "7b9781226c670621a8522804fd7719e5bd47f21ba27cbfa0ad66a74fd598035e",
+    "source": "https://www.dashlane.com/dashlane-favicon.png"
+  },
+  "data-dataiku": {
+    "kind": "site-icon",
+    "page": "https://www.dataiku.com/",
+    "sha256": "64d09bc7edd8f90b021503abb384f0e94abc114eb6e2555aef14392d8d3ff522",
+    "source": "https://www.dataiku.com/favicon.png"
+  },
+  "data-decskill": {
+    "kind": "organization-logo",
+    "page": "https://decskill.com/",
+    "sha256": "f75c7aaae0148c02a304a19bf3d7c434ae0d701d75a17bc01f5eb43374bf741f",
+    "source": "https://decskill.com/wp-content/uploads/2020/09/Logo.svg"
+  },
+  "data-deepl": {
+    "kind": "organization-logo",
+    "page": "https://www.deepl.com/en",
+    "sha256": "37088acc5fe0b87b151ae67f21842a7386f312f8c2656c2a9941a66057ac8638",
+    "source": "https://static.deepl.com/img/logo/deepl-logo-blue.svg"
+  },
+  "data-dellent": {
+    "kind": "site-icon",
+    "page": "https://dellentconsulting.com/",
+    "sha256": "7397c9e8a0fc5f658a0713a449b4a6ee919c126f000c47d8d164e55833e35b38",
+    "source": "https://dellentconsulting.com/apple-touch-icon.png"
+  },
+  "data-deus": {
+    "kind": "site-logo",
+    "page": "https://www.deus.ai/",
+    "sha256": "4867c7f45b117b34c63639aa2b122258b58627a0d390c4083109008426d76f6c",
+    "source": "https://www.deus.ai/images/deus-logo.svg"
+  },
+  "data-devexperts": {
+    "kind": "organization-logo",
+    "page": "https://devexperts.com/",
+    "sha256": "f617ca5e57f2a4ac55364cb4bbc195d2c30560ce48872db1e5b8f79efd95c99f",
+    "source": "https://devexperts.com/app/uploads/2018/10/devexperts.png"
+  },
+  "data-devoteam": {
+    "kind": "indexed-site-icon",
+    "page": "https://www.devoteam.com/",
+    "sha256": "64f54f451a433906a7717e960c911a4dc87e029f9f3914bf64c9af4d5a6f4e0c",
+    "source": "https://icons.duckduckgo.com/ip3/www.devoteam.com.ico"
+  },
+  "data-dhl-group": {
+    "kind": "site-logo",
+    "page": "https://group.dhl.com/en.html",
+    "sha256": "519eac3bf45819adc07b52640197e5799339623c1b4b551562b3612db25e48fe",
+    "source": "https://group.dhl.com/content/dam/deutschepostdhl/en/logos/DHL_Group_logo_rgb_BG.svg"
+  },
+  "data-dsv": {
+    "kind": "site-icon",
+    "page": "https://www.dsv.com/en",
+    "sha256": "31274ab44e3ee39555cf3807aafe6477f092a9170a38f8ffd13abc9cfc157111",
+    "source": "https://www.dsv.com/resource/crblob/2848296/c58192baf1d2571e6013e540d6253b8d/favicon-dsv-svg-data.svg"
+  },
+  "data-elastic": {
+    "kind": "site-icon",
+    "page": "https://www.elastic.co/",
+    "sha256": "169310462edcc8f03b93f3a14695bbffe0e708487024077d56ae959efadec2c5",
+    "source": "https://www.elastic.co/apple-touch-icon.png"
+  },
+  "data-emnify": {
+    "kind": "site-icon",
+    "page": "https://www.emnify.com/",
+    "sha256": "ca0f11df50146dc1b74e664bdca153b8425772a41bac25db33429254d65dd25a",
+    "source": "https://www.emnify.com/hubfs/Assets/emnify-com-2023/icons/favicons/favicon.ico"
+  },
+  "data-endava": {
+    "kind": "organization-logo",
+    "page": "https://www.endava.com/",
+    "sha256": "37cb85649609f8119cbe0e7004be7cb109bb2b72e4ab115a1309ce81d8a78e73",
+    "source": "https://www.endava.com/hubfs/Endava%202024/Image-Library/endava-logos/endava-logo-pos-RGB-2000px.png"
+  },
+  "data-enel": {
+    "kind": "site-logo",
+    "page": "https://www.enel.com/",
+    "sha256": "d75695811b51bcb63efefb8e1c745bb771339b1a20cad822e66408f329e66110",
+    "source": "https://www.enel.com/content/dam/enel-com/immagini/enel-logo/logo-solido.svg"
+  },
+  "data-equal-experts": {
+    "kind": "site-icon",
+    "page": "https://www.equalexperts.com/",
+    "sha256": "617bd2934fb11d09a97f2388fa6dcb130d05938e5254e9619f3e6c5eddc19e92",
+    "source": "https://www.equalexperts.com/wp-content/themes/equalexperts2024/assets/images/ico/Equal-Experts-Apple-Touch-Icon-72.png"
+  },
+  "data-esw": {
+    "kind": "site-icon",
+    "page": "https://esw.com/",
+    "sha256": "c8959a33a94dd04361e44cd7625d44024f888ed97604265d59e5f2832f3f82cd",
+    "source": "https://esw.com/favicon.ico?favicon.18-_9-nhejdwv.ico"
+  },
+  "data-euroclear": {
+    "kind": "indexed-site-icon",
+    "page": "https://euroclear.com/",
+    "sha256": "3e2248f381996ea514e436160416511bcc401866f21cd152fef7b024dc836dc1",
+    "source": "https://www.google.com/s2/favicons?domain=euroclear.com&sz=128"
+  },
+  "data-euronext": {
+    "kind": "site-icon",
+    "page": "https://www.euronext.com/en",
+    "sha256": "1a5be34a8e8392e669d421a3caa4fcfc59da7cbc689263e426026ea1256dc093",
+    "source": "https://www.euronext.com/favicon.ico"
+  },
+  "data-exact": {
+    "kind": "organization-logo",
+    "page": "https://www.exact.com/",
+    "sha256": "d513ced3993232703d91c21de69798c4d6ae8858f4295931dada8a1751442ca3",
+    "source": "https://www.exact.com/images/logo/exact-logo-white.jpg#joomlaImage://local-images/logo/exact-logo-white.jpg?width=640&height=480"
+  },
+  "data-exxeta": {
+    "kind": "organization-logo",
+    "page": "https://exxeta.com/",
+    "sha256": "9718a4f843c01ac0cbd8cf45f4fd0fa653358c91766ab99edda4f5f4669ce7dc",
+    "source": "https://exxeta.com/img/asset/YXNzZXRzL2V4eGV0YV9sb2dvX25lZ2F0aXZfcmdiLnBuZw/exxeta_logo_negativ_rgb.png?w=336&h=336&fit=contain&s=252b35284f3fc5c2e5579132108a7563"
+  },
+  "data-factorial": {
+    "kind": "indexed-site-icon",
+    "page": "https://factorialhr.com/",
+    "sha256": "d4e6413e448990a4ba984d9332637f40db62f38fe8a613644ae8664d00002b56",
+    "source": "https://www.google.com/s2/favicons?domain=factorialhr.com&sz=128"
+  },
+  "data-farfetch": {
+    "kind": "organization-logo",
+    "page": "https://www.farfetch.com/",
+    "sha256": "6af22c15ba584df682d84ce431326d5edc3b16b26e2f681be067fa1f40e9437a",
+    "source": "https://www.farfetch.com/static/images/logo.png"
+  },
+  "data-feedzai": {
+    "kind": "organization-logo",
+    "page": "https://www.feedzai.com/",
+    "sha256": "4ba39b15d836702828ecf33b4f271163ce447385c813cb68046f903f706d4bc3",
+    "source": "https://www.feedzai.com/wp-content/uploads/2026/03/Dark-Trust-scaled.webp"
+  },
+  "data-fenergo": {
+    "kind": "site-icon",
+    "page": "https://www.fenergo.com/",
+    "sha256": "38098e1150405c7cc3ac92dc056bbfa0f881d14bcfb6b8de9104737124f27c1d",
+    "source": "https://cdn.prod.website-files.com/649bda80099ef51a3cc09f8a/64a69c852958e739374b483d_webclip.svg"
+  },
+  "data-flipdish": {
+    "kind": "organization-logo",
+    "page": "https://www.flipdish.com/",
+    "sha256": "5058e5d7a15b79634442c345ae55afaedfe07869fefb941e15dd58a861030870",
+    "source": "https://www.flipdish.com/img/flipdish-logo.svg"
+  },
+  "data-flix": {
+    "kind": "organization-logo",
+    "page": "https://www.flix.com/",
+    "sha256": "b7c523d29339061541bf1ab707edf6057aac7998788d82ad382f21ef4e7a6153",
+    "source": "https://cdn-cf.cms.flixbus.com/drupal-assets/logos/flixbus.png"
+  },
+  "data-fox-it": {
+    "kind": "site-logo",
+    "page": "https://www.foxit.pt/",
+    "sha256": "4b6f34c4417eace50d13a513ca10f1a8c4246c5a50b08d66232548bf54e7afbf",
+    "source": "https://static.wixstatic.com/media/b0b814_8c2103d84b744dc2bd3f82092c5a89db~mv2.png/v1/fill/w_174,h_62,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/VERSAO_PRINCIPAL.png"
+  },
+  "data-futurice": {
+    "kind": "site-icon",
+    "page": "https://www.futurice.com/",
+    "sha256": "0c724da63f44077d6704ca13aa0f9aef6eb2e9c1eb21db9707a19ab28bf0dd4c",
+    "source": "https://www.futurice.com/apple-touch-icon.png"
+  },
+  "data-getyourguide": {
+    "kind": "organization-logo",
+    "page": "https://www.getyourguide.com/",
+    "sha256": "1f9f4d0a5123cfd8a52206aaaaef2f56e15566dafa70efb239232f7a3977a89d",
+    "source": "https://cdn.getyourguide.com/tf/assets/static/logos/gyg-logo.svg"
+  },
+  "data-gft": {
+    "kind": "organization-logo",
+    "page": "https://www.gft.com/int/en",
+    "sha256": "164f461dbe2685a74bac21507c054a9299bb85a28892af10a9ab79cedcb819c2",
+    "source": "https://www.gft.com/dam/jcr:0fc653ba-a51c-48c8-a5a4-acf5f17a03cd"
+  },
+  "data-gocardless": {
+    "kind": "site-icon",
+    "page": "https://gocardless.com/",
+    "sha256": "a7910a885ae894784db42767fcadbfb1b8cedafad7c84cb43549dffcf203e677",
+    "source": "https://framerusercontent.com/images/DttpiSG0Zmnl5Ae6JgVz0wbnkqQ.png"
+  },
+  "data-hetzner": {
+    "kind": "organization-logo",
+    "page": "https://www.hetzner.com/",
+    "sha256": "13790ec37ed339903f9cbe72c1376e0b8b5b5b262cda54351996fdfac3f43ebd",
+    "source": "https://www.hetzner.com/_resources/themes/hetzner/images/favicons/android-icon-192x192.png"
+  },
+  "data-hostelworld": {
+    "kind": "organization-logo",
+    "page": "https://www.hostelworld.com/",
+    "sha256": "bf227ec148e56451d37b40e1d5ff8a04dfbae899087b07586b5453e7b1efab8c",
+    "source": "https://a.hwstatic.com/image/upload/f_auto,q_auto/hw/logos/hw_logo.svg"
+  },
+  "data-iberdrola": {
+    "kind": "site-icon",
+    "page": "https://www.iberdrola.com/",
+    "sha256": "9fc3fc69b7f778ebcd59b92e02e33facc10763b40969fc7c97712f2a1a730679",
+    "source": "https://www.iberdrola.com/o/iberdrola-corporativo-theme/images/favicon.ico"
+  },
+  "data-imaginary-cloud": {
+    "kind": "organization-logo",
+    "page": "https://www.imaginarycloud.com/",
+    "sha256": "9fbdaa04832e405fbbd693f7de6af6596b4cad4d7483c86657909186461b7df2",
+    "source": "https://cdn.prod.website-files.com/63d3b504212f2224c6e39423/67c9b77e551f552fd367f20f_Variants_IC_Secondary.webp"
+  },
+  "data-indra-group": {
+    "kind": "organization-logo",
+    "page": "https://www.indragroup.com/es",
+    "sha256": "0e1281e599075242805638a512c77df645fb5aa1ba68faa14a7fe68f5d51f3f5",
+    "source": "https://www.indragroup.com/cms-content/2025/11/Logo_IG_NEG-edited.png"
+  },
+  "data-inetum": {
+    "kind": "site-logo",
+    "page": "https://www.inetum.com/global/en.html",
+    "sha256": "5d72a4c857323d94df5851d38ca7606ae00e4f126ef6beeba24f8f5283bfddbd",
+    "source": "https://www.inetum.com/content/dam/inetum/navigation/inetum-logo.svg"
+  },
+  "data-infineon-technologies": {
+    "kind": "organization-logo",
+    "page": "https://www.infineon.com/",
+    "sha256": "66490b7355cf3c39961a5690bb32b8d67540a85b0c9a280c0ffc0a76d0a5b3de",
+    "source": "https://www.infineon.com/etc.clientlibs/ifx/components/common/mainnavigation/clientlibs/resources/logo.svg"
+  },
+  "data-ionos": {
+    "kind": "site-icon",
+    "page": "https://www.ionos.de/",
+    "sha256": "1a9d41e5a1263950c701318415acd7b1ad863678fbe8012327b56aec31b0cae5",
+    "source": "https://www.ionos.de/apple-touch-icon-180x180.png"
+  },
+  "data-iss-tech": {
+    "kind": "site-logo",
+    "page": "https://www.issworld.com/",
+    "sha256": "3cc32f9cef2b5b3bbe089b77cbea23cfef35456788c125c72cec7d00844649a9",
+    "source": "https://www.issworld.com/hubfs/Image%20Library/Icons/ISS_logo_edge_RGB-HEX.svg"
+  },
+  "data-jimdo": {
+    "kind": "organization-logo",
+    "page": "https://www.jimdo.com/",
+    "sha256": "feb5527191b6459f951288df60843517d035730026f92b1d443bfc9bc73ee6e3",
+    "source": "https://www.jimdo.com/icons/head/apple-touch-icon-180x180.png"
+  },
+  "data-job-talent": {
+    "kind": "organization-logo",
+    "page": "https://www.jobandtalent.com/",
+    "sha256": "a9c4a82ef4f379c97671a59e8a87b832a4bcb69a780e98d54b6dce0f7581b0e8",
+    "source": "https://images.ctfassets.net/rwvqakfewndl/2Yz539fFEIn0xTq7DuvBXF/a7b416c109081775e893b612a22e98c0/jt_logo.svg"
+  },
+  "data-jupus": {
+    "kind": "site-logo",
+    "page": "https://www.jupus.de/",
+    "sha256": "c83acc92d232254c1852698715960ea7be833c4051d31265eb2490223813e5e9",
+    "source": "https://www.jupus.de/assets/jupus-logo-dark.webp"
+  },
+  "data-kahoot": {
+    "kind": "site-icon",
+    "page": "https://kahoot.com/",
+    "sha256": "59c48961d199b0411c9fd62268baa62bb2d0da0bbbf8cc4976101d9c9c99b6f7",
+    "source": "https://kahoot.com/wp-content/themes/kahoot2017/assets/img/favicon/favicon.svg"
+  },
+  "data-kcs-it": {
+    "kind": "site-icon",
+    "page": "https://www.kcsit.pt/",
+    "sha256": "da596558666b15e70c045851f7e4696704c36780c618ff477fce1e90730e3e12",
+    "source": "https://cdn.prod.website-files.com/69dd0238bb671ed627520d31/6ac63605fedfd9a21c307375_icone%201.png"
+  },
+  "data-keyrus": {
+    "kind": "site-logo",
+    "page": "https://jobs.keyrus.pt/jobs",
+    "sha256": "fbc70af92e61f07b2166c0392132d01f535bf1c6346bbb5e9f85fa23b6aba514",
+    "source": "https://images.teamtailor-cdn.com/images/s3/teamtailor-production/logotype-v3/image_uploads/32c70cd8-a72b-4cd3-8372-f880e6edbb8d/original.png"
+  },
+  "data-kingfisher": {
+    "kind": "site-logo",
+    "page": "https://careers.kingfisher.com/",
+    "sha256": "eac5c2e802497067c673b6f066d9a6518f197fb62cc1e641b00e874e31ffa56c",
+    "source": "https://careers.kingfisher.com/media/gigbclt3/logo.svg"
+  },
+  "data-kraken-technologies": {
+    "kind": "site-icon",
+    "page": "https://www.kraken.tech/",
+    "sha256": "98c6a8d960a0501b657401fa330f2e8fe25ac21b9b73b77425cde944d20f31b2",
+    "source": "https://www.kraken.tech/apple-touch-icon.png"
+  },
+  "data-kuehne-nagel": {
+    "kind": "organization-logo",
+    "page": "https://www.kuehne-nagel.com/",
+    "sha256": "9c40ae85ed7d87aee7ef7ffafc6389bbae11556e659506a5ee191ef68a8e53bb",
+    "source": "https://assets.kuehne-nagel.com/f/311321/595x116/b7d7679a47/kuehne-nagel-logo-blue.png/m/0x0/filters:format(webp):quality(90)"
+  },
+  "data-landbot": {
+    "kind": "organization-logo",
+    "page": "https://landbot.io/",
+    "sha256": "db89ee03ff3ce72924deeeafa42e6956aef631f5e962c99a9b599bb7a5d7e059",
+    "source": "https://cdn.prod.website-files.com/5e1c4fb5db4d5243c0021d34/61e868898d3d6e35e6281a70_Landbot-Logo.svg"
+  },
+  "data-lastminute-com": {
+    "kind": "site-logo",
+    "page": "https://www.lastminute.com/",
+    "sha256": "77eaadaad0cca5b14a120eb14002cda97867cf0e9f5c80500779d0c14b5b6389",
+    "source": "https://media.staticroot.com/DAM/Logos%20+%20fonts/SVG/corporate%20website/lastminute"
+  },
+  "data-ledger": {
+    "kind": "organization-logo",
+    "page": "https://www.ledger.com/",
+    "sha256": "fd5646efeadf2aee9a81c914b0a0f6a8d46d05598e8c8ed045c3bb0704ef020c",
+    "source": "https://ledger-wp-website-s3-prd.ledger.com/uploads/2023/08/Ledger-logo-696.png"
+  },
+  "data-lemlist": {
+    "kind": "organization-logo",
+    "page": "https://www.lemlist.com/",
+    "sha256": "8710069861f35b279005521ef44421beead0668cf6ad325822489c203939c1c3",
+    "source": "https://web-assets.lemlist.com/prod/a327b952f10c989e4c701d945b21bc4f"
+  },
+  "data-logitech": {
+    "kind": "site-icon",
+    "page": "https://www.logitech.com/en-eu",
+    "sha256": "48425f2e7306c13457bd84c24eb04126d7640d013b4b90643fb605be57457f9a",
+    "source": "https://www.logitech.com/favicon.ico"
+  },
+  "data-lokalise": {
+    "kind": "organization-logo",
+    "page": "https://lokalise.com/",
+    "sha256": "9af747a954e53aa216c15d59dce83f38a5a160753fbb8b108870366a6b956c08",
+    "source": "https://lokalise.com/uploads/Lokalise_favicon_966469c003.svg"
+  },
+  "data-london-stock-exchange-group": {
+    "kind": "site-logo",
+    "page": "https://www.lseg.com/en",
+    "sha256": "2f6ca1d085b5520f54dd21d6b146a085ab763f5872df26c2f1c6cefd326a7ea7",
+    "source": "https://www.lseg.com/content/dam/lseg/en_us/images/logos/bespoke/lseg-logo.svg"
+  },
+  "data-lucca": {
+    "kind": "organization-logo",
+    "page": "https://www.lucca.fr/",
+    "sha256": "8894effbee7e3c242aef4e7f0b89c107097b09cfb535226d7571ce4024f8f1c4",
+    "source": "https://www.lucca.fr/assets/img/logo-lucca.svg"
+  },
+  "data-malt": {
+    "kind": "site-logo",
+    "page": "https://www.malt.com/",
+    "sha256": "bc332fcea607f1baeba8dd0dddb2393a325aeb1226e9e5e6284590ed38b11848",
+    "source": "https://dam.malt.com/cms-front/maltLogo.png?w=120&h=35"
+  },
+  "data-mapfre": {
+    "kind": "site-logo",
+    "page": "https://www.mapfre.com/",
+    "sha256": "42a1f9b83c69ab65eb2e04aaa6e2dc23bc8b510501197b79cc13df7ea6f6088c",
+    "source": "https://www.mapfre.com/contents/ui/theme/resources/images/menu-logo-transparent.svg"
+  },
+  "data-mercedes-benz-io": {
+    "kind": "site-icon",
+    "page": "https://www.mercedes-benz.io/",
+    "sha256": "de1c62d6efd632a87bc1e3d80b1ea16e8d0b831cdbb76c44ad5329022a5e63ef",
+    "source": "https://www.mercedes-benz.io/apple-touch-icon.png"
+  },
+  "data-merck-kgaa": {
+    "kind": "site-icon",
+    "page": "https://www.merckgroup.com/en",
+    "sha256": "fead5c21687f8f889ca4304552eb21ac9184c20dc4891e9ef512fff61831a865",
+    "source": "https://www.merckgroup.com/etc.clientlibs/mkgaa/clientlibs/clientlib-common/resources/assets/favicon/touch-icon-iphone.png"
+  },
+  "data-mews": {
+    "kind": "organization-logo",
+    "page": "https://www.mews.com/en",
+    "sha256": "6a642531d0642678e2c25d7429492065953ec43b98293f40d182c6bb4a1977f0",
+    "source": "https://www.mews.com/api/media/file/MEWS_LOGO_WHITE.png"
+  },
+  "data-mimacom": {
+    "kind": "site-icon",
+    "page": "https://www.mimacom.com/",
+    "sha256": "f19acc5baddae1e46a079415d3d1b83360cc20b86e5d54bacf275ef9c77792bb",
+    "source": "https://www.mimacom.com/hubfs/favicon.ico"
+  },
+  "data-mindera": {
+    "kind": "official-profile-icon",
+    "page": "https://github.com/Mindera",
+    "sha256": "6b6157f33d58f86eddc9b3e3261d3c93ff4ca79c3051a2082b213638f5225bee",
+    "source": "https://avatars.githubusercontent.com/u/11213416?v=4"
+  },
+  "data-mirakl": {
+    "kind": "site-icon",
+    "page": "https://www.mirakl.com/",
+    "sha256": "bf3c2720d966db938eb568b4d7fd4ed417e0b9db802a912face995b75149b82e",
+    "source": "https://www.mirakl.com/media/favicons/favicon.png"
+  },
+  "data-mollie": {
+    "kind": "organization-logo",
+    "page": "https://www.mollie.com/",
+    "sha256": "6cf91ddc4b80d1bc8c2971aea87bf6e9b5c0531a080fe79b9df7f7a4758faeb3",
+    "source": "https://framerusercontent.com/images/ED5oyqBOUUZd9PGKmiMmkbuI.png?width=512&height=512"
+  },
+  "data-msg-group": {
+    "kind": "site-logo",
+    "page": "https://www.msg.group/de/",
+    "sha256": "9bcf1a04ed09ca138aec6da06c55da2c7ba5429300ad46783a327531e8b38eee",
+    "source": "https://www.msg.group/dam/jcr:dcd13856-a852-4425-b8b3-ea055b9f317d/logo_msg.svg"
+  },
+  "data-n26": {
+    "kind": "site-icon",
+    "page": "https://n26.com/en-eu",
+    "sha256": "4194e694377e365d92e3046087841c7e62ba47a934efe54e36fc7feb746457f3",
+    "source": "https://n26.com/_build/logo.png"
+  },
+  "data-neotalent-conclusion": {
+    "kind": "organization-logo",
+    "page": "https://neotalentconclusion.com/",
+    "sha256": "274255ddf6f672b2777a2b891add3dc6a77d48a154334585e7f3786256015724",
+    "source": "https://neotalentconclusion.com/wp-content/uploads/2023/04/Grupo-1101.png"
+  },
+  "data-netcompany": {
+    "kind": "site-icon",
+    "page": "https://netcompany.com/",
+    "sha256": "6e3a8b9d019573a4a6cfbf411dc17e699a1a2acf842d8d83725ae37a78ade78f",
+    "source": "https://netcompany.com/apple-touch-icon.png"
+  },
+  "data-netlight": {
+    "kind": "site-icon",
+    "page": "https://www.netlight.com/",
+    "sha256": "d230c302ef86c0e4f0a791e1baac029b376c89221dec9d3ddd8e8739612f5583",
+    "source": "https://www.netlight.com/icon/small?f1c66f232b47abbd"
+  },
+  "data-nexi-group": {
+    "kind": "organization-logo",
+    "page": "https://www.nexigroup.com/en/",
+    "sha256": "67888282d6ce28e9c7801391166c713549f40ea7ae3af989ee0b6a7c41030b5d",
+    "source": "https://www.nexigroup.com/content/dam/corp/img/cross/icons/Nexi_colorato.svg"
+  },
+  "data-nexthink": {
+    "kind": "organization-logo",
+    "page": "https://nexthink.com/en",
+    "sha256": "d8e653a103321cc458ee82af4a61d1bf397a3f49b7f3d8b972581807941e885c",
+    "source": "https://nexthink.com/en/logo.png"
+  },
+  "data-noesis": {
+    "kind": "site-logo",
+    "page": "https://www.noesis.pt/",
+    "sha256": "c265f8f4a5f23e7c8166c9de4352e9290bb4a5bac5e9be5d0ceae592f665a6fc",
+    "source": "https://www.noesis.pt/-/media/Project/Noesis/Site/brand/logo-noesis.svg?iar=0&hash=4CBFA8BDCC9991145EF4D27A2914CCEE"
+  },
+  "data-ocado-group": {
+    "kind": "organization-logo",
+    "page": "https://www.ocadogroup.com/",
+    "sha256": "578cfaa57f0297b7aff81cbd3cf35547fc95686aec6f607131b02972985c464e",
+    "source": "https://cdn.prod.website-files.com/667974bf1bf45146cf81ef19/6ab65a43d02205c2f7ccdf53_Ocado%20Group%20Logo.png"
+  },
+  "data-octopus-energy": {
+    "kind": "organization-logo",
+    "page": "https://octopus.energy:443/",
+    "sha256": "c025813823784c95eab38cede5d98482971710ca2cffc112ee4795af136d993e",
+    "source": "https://static.octopuscdn.com/constantine/constantine.svg"
+  },
+  "data-odoo": {
+    "kind": "indexed-site-icon",
+    "page": "https://odoo.com/",
+    "sha256": "2c2d8af6a4cf76881c3fb12ae97136583752c8e5951c39863dc2b549d37b9b63",
+    "source": "https://www.google.com/s2/favicons?domain=odoo.com&sz=128"
+  },
+  "data-outsystems": {
+    "kind": "organization-logo",
+    "page": "https://www.outsystems.com/",
+    "sha256": "40760938242591b7e1658992e384eca687f6e7c56635e153d5eb80a9475c30bf",
+    "source": "https://www.outsystems.com/-/media/themes/outsystems/website/site-theme/imgs/new-logos/outsystems-black-logo.svg?updated=20211217193442"
+  },
+  "data-overstory": {
+    "kind": "site-icon",
+    "page": "https://www.overstory.com/",
+    "sha256": "07c0e29527fe1b587c20b1abd0bacf783357a35f7ad657d9ee5b01a549a3a1c1",
+    "source": "https://cdn.prod.website-files.com/6a96c95f83da640daa025264/6ae3693a284d6d030d2e684e_Dark%20(Forest)%20(1).png"
+  },
+  "data-paddle": {
+    "kind": "site-logo",
+    "page": "https://www.paddle.com/",
+    "sha256": "4533e58cc3dae9c064093997d3eea50e24e2f32d8f51970a21514c80e7fdea93",
+    "source": "https://www.paddle.com/svg/paddle-logo.svg"
+  },
+  "data-pennylane": {
+    "kind": "organization-logo",
+    "page": "https://www.pennylane.com/fr",
+    "sha256": "4499a820b5c104e90c224f0c0c39c5092d34a793e444fe44851d115d6ee68c14",
+    "source": "https://images.ctfassets.net/b76knntgaaiu/5naNyc3nMHqLdlgNIsNiq6/26b94783fe37a2cfa95b086f85c6dfe4/pennylane.png"
+  },
+  "data-perk": {
+    "kind": "site-icon",
+    "page": "https://www.perk.com/",
+    "sha256": "8da77510f4cc3814dd7a050338ca8604ce76bd7e764f30e062828b22962c67ca",
+    "source": "https://www.perk.com/favicon-180x180.png"
+  },
+  "data-pictet-tech": {
+    "kind": "organization-logo",
+    "page": "https://www.pictet.com/pt/en",
+    "sha256": "e1fe4da1715040db0f7b308bbd8e2c8d8287782f381687ae5b328206692b95e8",
+    "source": "https://www.pictet.com/etc.clientlibs/picdev/clientlibs/clientlib-site/resources/images/complete_logo.svg"
+  },
+  "data-pigment": {
+    "kind": "organization-logo",
+    "page": "https://www.pigment.com/",
+    "sha256": "03b3a300bd3a023238f5c6a2808202efdb313cc4db61caa7548752cb95fac272",
+    "source": "https://cdn.prod.website-files.com/6605b12132f6a8b5d23896bd/6867cc9c51b230d01ab02705_logo.svg"
+  },
+  "data-plain-concepts": {
+    "kind": "organization-logo",
+    "page": "https://www.plainconcepts.com/",
+    "sha256": "2bee2232735806b3c70530b8e9f1b1a499fd14a4abe572ef7f8b2fed4207b341",
+    "source": "https://www.plainconcepts.com/wp-content/uploads/2023/01/logo.svg"
+  },
+  "data-pleo": {
+    "kind": "site-icon",
+    "page": "https://www.pleo.io/pt",
+    "sha256": "a30c07ebeac7408bcc1dff2fa5224ca7d61347a6f3d4aafa41c8354aad6cf5f2",
+    "source": "https://www.pleo.io/favicon.svg"
+  },
+  "data-proton": {
+    "kind": "site-icon",
+    "page": "https://proton.me/",
+    "sha256": "f5b9415f405b81afd0b4f8418c2eb94418791046897d24db8aebf759bed4bed9",
+    "source": "https://proton.me/favicon.ico"
+  },
+  "data-proximus": {
+    "kind": "site-logo",
+    "page": "https://www.proximus.com/",
+    "sha256": "8b955bb70a079c93723788fe974b082189f359b340ca9e3dbd8388433e99541f",
+    "source": "https://www.proximus.com/dam/jcr:a3a6b9dc-30fb-4a81-8c23-6b0567ff623d/logo-proximus.2024-09-03-11-39-47.png"
+  },
+  "data-qonto": {
+    "kind": "organization-logo",
+    "page": "https://qonto.com:443/en",
+    "sha256": "86187222fa1019b9f54eb6e0d05dcd7cf687ff21dae2eee2a80df28c37cb7ba7",
+    "source": "https://qonto.com/blog/assets/logo-7d4cecd23c516a73d28522b73227cb8bdc80cbbe1d7c83d9228a7e0ab84a0852.svg"
+  },
+  "data-ravenpack": {
+    "kind": "organization-logo",
+    "page": "https://www.ravenpack.com/",
+    "sha256": "2611155c6ff0b1b13666dad51681c6d10ece34dcff9afcd0b613ee444337eebe",
+    "source": "https://www.ravenpack.com/static/logo-ravenpack-inverse.svg"
+  },
+  "data-relex-solutions": {
+    "kind": "organization-logo",
+    "page": "https://www.relexsolutions.com/",
+    "sha256": "0f534f755f0316e09fb4acc947058236afff417aab3a3be7908d2dca61d5f522",
+    "source": "https://s32519.pcdn.co/wp-content/uploads/2024/01/relex-primary-logo-RGB-vector.png"
+  },
+  "data-reply": {
+    "kind": "organization-logo",
+    "page": "https://www.reply.com/en",
+    "sha256": "576f5f25277226fdb384abfaeb92ff5900cd379880a83f1551adafbcd71ccbe1",
+    "source": "https://www.reply.com/contents/logoreply.png"
+  },
+  "data-revolut": {
+    "kind": "organization-logo",
+    "page": "https://www.revolut.com/",
+    "sha256": "dce979fa13e11cbee1da728ea8396a2d6ae31355cdd5671949106849175089ff",
+    "source": "https://assets.revolut.com/website/images/revolut-logo.png"
+  },
+  "data-roche": {
+    "kind": "organization-logo",
+    "page": "https://www.roche.com/",
+    "sha256": "bca17f342e0ffbcad6e4b47632ec6e29bcb83c6f85c7719cf1843a36cb8d34b4",
+    "source": "https://www.roche.com/logo.svg"
+  },
+  "data-roompricegenie": {
+    "kind": "organization-logo",
+    "page": "https://roompricegenie.com/",
+    "sha256": "d31c8b30fb8931eae1e1f43d5bf8f0f3ea064cd02b6d46315fa2715048bcf142",
+    "source": "https://roompricegenie.com/wp-content/uploads/2022/04/rpg_Logo_indigo.svg"
+  },
+  "data-sanofi": {
+    "kind": "organization-logo",
+    "page": "https://www.sanofi.com/en",
+    "sha256": "210b943018db07e3a5fbedab2eaf5314970f7d2bf370c2cc52bb38ce2ebbc6ee",
+    "source": "https://www.sanofi.com/assets/dotcom/shared/images/sanofi-logo_20260930151026.jpg"
+  },
+  "data-sap": {
+    "kind": "site-icon",
+    "page": "https://jobs.sap.com/en/jobs/",
+    "sha256": "d634a0e07df3a633ae9cbf95c517aa1f871e30c23ee4bb57fe27f7f96f713dcf",
+    "source": "https://sap-careers-cdn.happydance.website/media/z1vjnjtw/sap-anvil-favicon-120x120.png"
+  },
+  "data-scaleway": {
+    "kind": "indexed-site-icon",
+    "page": "https://scaleway.com/",
+    "sha256": "edec908877ceb05df790e15f124edd7a8c7b7009837a66e015da07b18f88be2d",
+    "source": "https://www.google.com/s2/favicons?domain=scaleway.com&sz=128"
+  },
+  "data-sdg-group": {
+    "kind": "site-icon",
+    "page": "https://www.sdggroup.com/en/",
+    "sha256": "fc302e8d71d9070fe304b89baae0349ca22fe7ba0f07aaba881a46ffa363908d",
+    "source": "https://www.sdggroup.com/hubfs/HD%20Assets/SDG%20Favicon%20Logo.png"
+  },
+  "data-seedtag": {
+    "kind": "site-icon",
+    "page": "https://www.seedtag.com/",
+    "sha256": "6e9fabcb794f63431f9c3bfd4ce5f41d0356087113d3f82b552099f51b8bd3a7",
+    "source": "https://cdn.prod.website-files.com/6952bdb253f199cf358fade0/69e9ca89eff28cb0aa64ba84_seedtag-coral-isotype%201.jpg"
+  },
+  "data-shift-technology": {
+    "kind": "site-icon",
+    "page": "https://www.shift-technology.com/",
+    "sha256": "9fe69470b20a48b225c1ba8aa92c79ee65be4082e40d194263de28013b8d82f3",
+    "source": "https://www.shift-technology.com/hubfs/Shift-favicon-03.jpg"
+  },
+  "data-siemens": {
+    "kind": "site-icon",
+    "page": "https://www.siemens.com/en-us/",
+    "sha256": "d96fdad650b1d8aebe4b1ab18d16a204671239f712bbc054cf4a17d920791e09",
+    "source": "https://www.siemens.com/_static/favicon.svg"
+  },
+  "data-siemens-healthineers": {
+    "kind": "site-icon",
+    "page": "https://www.siemens-healthineers.com/",
+    "sha256": "4a3da029e706699507242733a13ad9635b54b9222feb12b341182f6b2cee57b0",
+    "source": "https://www.siemens-healthineers.com/assets-corporate/apple-touch-icon.7c347aba2e96a3af753448fe0bdcf618.png"
+  },
+  "data-smartly": {
+    "kind": "site-logo",
+    "page": "https://www.smartly.io/",
+    "sha256": "4082c6e0297a5f56bfa697fc84454043e6cc9151843b395687b57b42978b287f",
+    "source": "https://cdn.prod.website-files.com/6ad772a5f22aca7ce9ac227f/6ad7b8a0271c6c823941ab6b_Smartly_Primary%20Logo_Dark%20Purple%201.png"
+  },
+  "data-sngular": {
+    "kind": "site-icon",
+    "page": "https://www.sngular.com/",
+    "sha256": "56df4d10149e8c41c6aea1f7aaf8596f5c8f37094d17f8b7c409d733b7171161",
+    "source": "https://www.sngular.com/site/apple-touch-icon.png"
+  },
+  "data-softwareone": {
+    "kind": "site-icon",
+    "page": "https://www.softwareone.com/en?cache=1",
+    "sha256": "b50102a2fc14e2ed55eedecdb0bf63d6473106c70529c8e14986d843cfa18f38",
+    "source": "https://www.softwareone.com/favicon/swo-apple-touch-icon.png"
+  },
+  "data-solita": {
+    "kind": "organization-logo",
+    "page": "https://www.solita.fi/",
+    "sha256": "6e4e432fbaa841c84c6f858cc2102d50bb9b9084afc2d507e9e4f7b5ac5b7755",
+    "source": "https://www.solita.fi/wp-content/uploads/2024/09/Ver-Solita-logo-black.jpg"
+  },
+  "data-sonar": {
+    "kind": "organization-logo",
+    "page": "https://www.sonarsource.com/",
+    "sha256": "d3ce296010b8d3f2ffe8d391154c611b5a86cbb7e4fef5022ec5a804760d29c2",
+    "source": "https://assets-eu-01.kc-usercontent.com/ef593040-b591-0198-9506-ed88b30bc023/5590df23-cc3a-4487-a3dd-e5dcb2da8731/sonar-logo-horizontal.svg"
+  },
+  "data-sophos": {
+    "kind": "site-logo",
+    "page": "https://www.sophos.com/pt-br",
+    "sha256": "aefccc7ed30f39c0e77f6ebb4677c54b93342458e2295e7970b8c869da00076b",
+    "source": "https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt620a39aa9a1ee88d/68c46bea0c78665c44b7cd9f/logo.png?width=26&quality=80&format=auto&cache=true&immutable=true&cache-control=max-age%3D31536000"
+  },
+  "data-sopra-steria": {
+    "kind": "site-logo",
+    "page": "https://www.soprasteria.com/",
+    "sha256": "0a11d0024d9f56d9abf0be142503ce608040cf05c280db76e90a2ac9ee58a9e5",
+    "source": "https://www.soprasteria.com/ResourcePackages/Bootstrap4/assets/dist/logos/logo-soprasteria.svg"
+  },
+  "data-spendesk": {
+    "kind": "organization-logo",
+    "page": "https://www.spendesk.com/",
+    "sha256": "a017c2aec4b171c9825bdc8b7bb5babab3b99ccb9ab51a80897c88b2edf12e63",
+    "source": "https://a.storyblok.com/f/146026/x/5f4956f538/spendesk-logo.svg"
+  },
+  "data-sportradar": {
+    "kind": "organization-logo",
+    "page": "https://sportradar.com/",
+    "sha256": "1f674b74494c6239d62b794f2bb5997799196d76c90c65f1c2d1712b3e1d9846",
+    "source": "https://sportradar.com/wp-content/uploads/2024/06/Sportradar-Brand-Line_Color_Black-1.svg"
+  },
+  "data-staffbase": {
+    "kind": "site-icon",
+    "page": "https://staffbase.com/",
+    "sha256": "cb25beda978cdf94a0d4acf6d5b3802561edcffb10885282a6ca6f037b043ca7",
+    "source": "https://staffbase.com/apple-touch-icon.png"
+  },
+  "data-storyblok": {
+    "kind": "organization-logo",
+    "page": "https://www.storyblok.com/",
+    "sha256": "922e6c3995ca0df5e39daf50a98c48a5cd04f1fc95d4fc7623fab8fda43dc3a1",
+    "source": "https://a.storyblok.com/f/88751/206x43/2d5f818ce6/storyblok-logo_black.png"
+  },
+  "data-stratio-automotive": {
+    "kind": "organization-logo",
+    "page": "https://www.stratioautomotive.com/",
+    "sha256": "be7278a990c4266b8f49f04b8284b4e32960c6d6db9c6ea4ada03a0a7d0254d7",
+    "source": "https://cdn.prod.website-files.com/6a4e1bc2c8e38f7b362214e0/6a4f486552d23684238a39f3_stratio-light-logo.svg"
+  },
+  "data-sumup": {
+    "kind": "site-icon",
+    "page": "https://www.sumup.com/",
+    "sha256": "2c93bdd484dcb8ab919d3ddf34ee0b6d5e1a8580c414dac39852ba927c93cd3f",
+    "source": "https://static.sumup.com/favicons/apple-touch-icon.png"
+  },
+  "data-supermetrics": {
+    "kind": "organization-logo",
+    "page": "https://supermetrics.com/",
+    "sha256": "09e0a2afcebcc797bc63e9419e0579fe52b8c0f8bb7a881797a9850033317fca",
+    "source": "https://cdn.sanity.io/images/8ly2m84z/production-2025/f472a1019b61856d32b5e9f6e461c9d108af54b3-610x610.png"
+  },
+  "data-suse": {
+    "kind": "site-icon",
+    "page": "https://www.suse.com/",
+    "sha256": "c4b5203634116cd2e910ea5764a947e83614cd16cc80cb31e0d2f66bc9b8494a",
+    "source": "https://www.suse.com/contentassets/17623a922114433cb00cd7bcb7cc6038/favicon.ico"
+  },
+  "data-swift": {
+    "kind": "site-logo",
+    "page": "https://www.swift.com/",
+    "sha256": "c516d36b311dfda9891eb13a72f3287ed777476f7ad21c44c8eefe6403f4222d",
+    "source": "https://www.swift.com/themes/custom/swift_theme/images/swift-logo-new.svg"
+  },
+  "data-swiss-post": {
+    "kind": "site-icon",
+    "page": "https://post.ch/",
+    "sha256": "db6f7945d3a5721092c43978050b02a794ddb107eb7e783e8fc9e79196f70ed2",
+    "source": "https://post.ch/favicon.ico"
+  },
+  "data-swiss-re": {
+    "kind": "organization-logo",
+    "page": "https://www.swissre.com/",
+    "sha256": "fc82857a5b4155f617133740bc08e488c79fbe5e8161a927d220c69f32a35abf",
+    "source": "https://www.swissre.com/.resources/swissre-web/webresources/img/logos/SR_Logo_Group.png"
+  },
+  "data-swisscom": {
+    "kind": "site-logo",
+    "page": "https://lisbon.swisscom.com/",
+    "sha256": "3f09e9ece2fddc794a3a80ae0a9fc3bc2f2a0a8ee522cd92688ccbd295ce8456",
+    "source": "https://careers.recruiteecdn.com/image/upload/q_auto,f_auto,w_400,c_limit/production/images/CLaF/zwlsBKs4-AD8.png"
+  },
+  "data-swissquote": {
+    "kind": "site-icon",
+    "page": "https://www.swissquote.com/en-ch/private",
+    "sha256": "cda2e698a03806ad027023d965c4cf47df540e9e90747908ea9ca5c50e28c23e",
+    "source": "https://www.swissquote.com/favicon.ico"
+  },
+  "data-t-systems": {
+    "kind": "site-icon",
+    "page": "https://www.t-systems.com/de/en",
+    "sha256": "82c9c3603663b7e03ba1cc516815a670b987a60ce9a368361f64c5e2187ae393",
+    "source": "https://www.t-systems.com/resource/crblob/285108/ad5c28cdbc4e452445cb1bb232b860c1/favicon-16x16-png-data.png"
+  },
+  "data-team-blue": {
+    "kind": "site-icon",
+    "page": "https://team.blue/",
+    "sha256": "543aa693d4466cdb1e4dc386bd119199cb826ecedb378137ec1bcfe3cc98545b",
+    "source": "https://team.blue/cache-6967b059/img/teamblue2026/favicons/favicon.png"
+  },
+  "data-teamsystem": {
+    "kind": "organization-logo",
+    "page": "https://www.teamsystem.com/",
+    "sha256": "d9ffed8609b3ac1830b16dd540a2e621315e2c169235f4ae87a630e04ab827db",
+    "source": "https://www.teamsystem.com/img/logo-ts-google.png"
+  },
+  "data-temenos": {
+    "kind": "organization-logo",
+    "page": "https://www.temenos.com/",
+    "sha256": "fb5e8c46c8504e4bb0c08de6b004bdb97bab06b3545dd75ca3fd214909e09a9b",
+    "source": "https://www.temenos.com/wp-content/uploads/2025/04/Temenos_Logo.png"
+  },
+  "data-teya": {
+    "kind": "site-icon",
+    "page": "https://www.teya.com/",
+    "sha256": "d247346c4e2459e44a67a4b1fc6d775acfacd7d43074492f804ffef77eab9add",
+    "source": "https://teya-marketing-site.teya.com/apple-touch-icon.png"
+  },
+  "data-thought-machine": {
+    "kind": "site-icon",
+    "page": "https://www.thoughtmachine.net/",
+    "sha256": "737a18fda6ba5508bf99c1315061ae316247b05bbbc1f82bdf2efb7057d908e7",
+    "source": "https://cdn.prod.website-files.com/6371f3e94a645913703e255a/6a8cc20e3d10642dfa60eae2_tm_webclip.png"
+  },
+  "data-tieto": {
+    "kind": "site-logo",
+    "page": "https://www.tieto.com/",
+    "sha256": "46f4f54fdb2986f41ea220c7451693a749c95e8a294f825b05c2984ccdeeb993",
+    "source": "https://www.tieto.com/images/tieto-logo.svg"
+  },
+  "data-tomra": {
+    "kind": "organization-logo",
+    "page": "https://www.tomra.com/",
+    "sha256": "c9fb1a1a446135872baf18e7662729b0c319d825a230bbc34979ab06b8965808",
+    "source": "https://media.tomra.com/images/Zz1hNzMzYTk3Yzc3NGUxMWYxOTljYzJlZTQ1OTI0N2E4MA=="
+  },
+  "data-tomtom": {
+    "kind": "site-icon",
+    "page": "https://www.tomtom.com/",
+    "sha256": "a243eb404021732f110d3dab3128c3dfd49b382ea3155807f1306df1d844ab9e",
+    "source": "https://www.tomtom.com/apple-icon.png?apple-icon.013bot5raqzkq.png"
+  },
+  "data-truelayer": {
+    "kind": "organization-logo",
+    "page": "https://truelayer.com/",
+    "sha256": "70038a12d69482b2d22f3d67d420ce2207e17fb95282965e029a110ad473343d",
+    "source": "https://truelayer.com/logo.png"
+  },
+  "data-trustpilot": {
+    "kind": "site-icon",
+    "page": "https://www.trustpilot.com/",
+    "sha256": "4311a547df46c6624117fbba4362e4843f35dcb2758b98a28426140e58651ac2",
+    "source": "https://cdn.trustpilot.net/brand-assets/4.3.0/favicons/apple-touch-icon.png"
+  },
+  "data-tui-technology": {
+    "kind": "site-icon",
+    "page": "https://www.tuigroup.com/en",
+    "sha256": "cc5fff8da369e0c978c85ce84cf8f0e87774c6473d51e829bc959c29ec96e44e",
+    "source": "https://www.tuigroup.com/favicons/tui-apple-touch-icon-180x180.png"
+  },
+  "data-typeform": {
+    "kind": "organization-logo",
+    "page": "https://www.typeform.com/",
+    "sha256": "6ca679ac445c65f8d64fc4df396707987684f9fc56b3cbad5ca1681b8f9826c9",
+    "source": "https://cdn.prod.website-files.com/66ffe2174aa8e8d5661c2708/6889ccfec828e151ddd96537_ogimage.png"
+  },
+  "data-ultra-tendency": {
+    "kind": "site-icon",
+    "page": "https://ultratendency.com/",
+    "sha256": "b9f0060258cdcd5f5d6ba1ee2fd052179e726bb5e31dcdcfed405d6209efe094",
+    "source": "https://ultratendency.com/favicon.ico"
+  },
+  "data-unit4": {
+    "kind": "site-icon",
+    "page": "https://www.unit4.com/",
+    "sha256": "6f81198a226b5e694fc1097655c1831421d751595089d06c2de5e637dd780a76",
+    "source": "https://www.unit4.com/icon.png?icon.3txrac5n4hokj.png"
+  },
+  "data-valantic": {
+    "kind": "organization-logo",
+    "page": "https://www.valantic.com/en/",
+    "sha256": "9daa113444c50e28babdd085c6c7d6390de3f49b225ce40b974fa049480e5710",
+    "source": "https://www.valantic.com/wp-content/uploads/valantic-logo-square.jpg"
+  },
+  "data-valtech": {
+    "kind": "site-icon",
+    "page": "https://www.valtech.com/",
+    "sha256": "8fd844e6e0959edcbe2334006306d6159df2517602b251850d60bb9269e4bf78",
+    "source": "https://www.valtech.com/public/dist/img/favicon/apple-touch-icon.png"
+  },
+  "data-version-1": {
+    "kind": "organization-logo",
+    "page": "https://www.version1.com/",
+    "sha256": "13c65615617612070c6bff31476fd49e598e839070cc4c2dee0613cd894452c6",
+    "source": "https://www.version1.com/wp-content/uploads/2026/05/cropped-cropped-Favicon-2.png"
+  },
+  "data-vincit": {
+    "kind": "site-logo",
+    "page": "https://www.vincit.com/",
+    "sha256": "528ed63720366a4540118945c1fd92cfcdf8f25e0c8250201101a64b245e75fb",
+    "source": "https://www.vincit.com/hubfs/osuuspankki-logo.svg"
+  },
+  "data-visma": {
+    "kind": "site-icon",
+    "page": "https://www.visma.com/",
+    "sha256": "be211f9967a277bb58b2797ef6f9fd4aa129a795f879fd4050d709fcf289502f",
+    "source": "https://cdn.prod.website-files.com/69787181d8720ea08c1f22d4/6a06eb2b3fd5ee561effd68f_Favicon.png"
+  },
+  "data-volkswagen-group-digital-solutions-portugal": {
+    "kind": "site-logo",
+    "page": "https://vwg-digitalsolutions.pt/",
+    "sha256": "e315e09b7618ffca3da37a2ac386d63906daa3e3f8f57778d61fbcb027aeb202",
+    "source": "https://vwg-digitalsolutions.pt/wp-content/uploads/2025/07/VolkswagenGroup_DigitalSolutions_RGB_Portugal_Left_DeepSpaceBlue-dark.svg"
+  },
+  "data-volvo-group": {
+    "kind": "site-icon",
+    "page": "https://jobs.volvogroup.com/?locale=en_US",
+    "sha256": "bb3e2b5d28d1ff005f3dab432122666f4e89b6adf36f154e8143be2c210efe37",
+    "source": "https://rmkcdn.successfactors.com/44ea18da/e1985adf-6f2d-4841-92f9-5.png"
+  },
+  "data-wayflyer": {
+    "kind": "site-icon",
+    "page": "https://wayflyer.com/",
+    "sha256": "27bc0f22a8762abf312deed670b07fc41e7312ab1b76f2ae5d8f6e45c88f28bb",
+    "source": "https://wayflyer.com/apple-icon.png?apple-icon.0tkso_mvfgka4.png"
+  },
+  "data-we-are-meta": {
+    "kind": "organization-logo",
+    "page": "https://wearemeta.io/",
+    "sha256": "bc72e907cf54fb6fb872fe66f68b2fe5664b9946999d4decd633764c9b3edd10",
+    "source": "https://wearemeta.io/wp-content/uploads/LOGO-SM_FOR-SQUARE1.png"
+  },
+  "data-wise": {
+    "kind": "organization-logo",
+    "page": "https://wise.com/",
+    "sha256": "efcc499e519224d5f403d11e08545bd7d223901e30d7939e50280b2880154fb1",
+    "source": "https://wise.com/public-resources/assets/logos/wise-personal/logo.png"
+  },
+  "data-withsecure": {
+    "kind": "site-icon",
+    "page": "https://www.withsecure.com/en/",
+    "sha256": "941843e13c8e455e42bf6ba6f0bf11b5f2e5f6b2a5ba16c1265c582daf2d724c",
+    "source": "https://www.withsecure.com/wp-content/themes/withsecure/dist/images/favicons/apple-touch-icon.png"
+  },
+  "data-wolters-kluwer": {
+    "kind": "organization-logo",
+    "page": "https://www.wolterskluwer.com/en",
+    "sha256": "27bf521e124a3fc6253ce557ad0109f1002fbd14604225e1a759d2da321e0376",
+    "source": "https://cdn.wolterskluwer.io/wk/fundamentals/1.15.2/logo/assets/medium.svg"
+  },
+  "data-workhuman": {
+    "kind": "organization-logo",
+    "page": "https://www.workhuman.com/",
+    "sha256": "7e421f8cd745e89b3c1b599d0a9ce6dc33281e1e055ba3c859a3ce7bcedf67a0",
+    "source": "https://images.ctfassets.net/hff6luki1ys4/5kIS21NH9k3xzWNDden7pc/a81e74e276e458d0751fa9f14d0e5d4c/workhuman-logo-navy.svg"
+  },
+  "data-xebia": {
+    "kind": "organization-logo",
+    "page": "https://www.xebia.com/",
+    "sha256": "847fd956c699d87b6c69979e4e6e5b862247e1f5c9c0868a180b76fb8e53dfbf",
+    "source": "https://xebia.com/media/2025/09/xebia-logo-web.jpeg"
+  },
+  "data-xpand-it": {
+    "kind": "organization-logo",
+    "page": "https://xpand-it.com/en/",
+    "sha256": "b254330bb9326f7ef267df5b9d1f3aa9259d0bc7d9a991a410d13a2938027f5a",
+    "source": "https://xpand-it.com/wp-content/uploads/2024/08/logo-cor.svg"
+  },
+  "data-yellowipe": {
+    "kind": "site-icon",
+    "page": "https://www.yellowipe.io/en",
+    "sha256": "d868bc868eecbe701bc68edb31cfa9a262b079f4af107da7d94801f9e166e972",
+    "source": "https://www.yellowipe.io/en/icon.png?26aee6c57fa4549a"
+  },
+  "data-yld": {
+    "kind": "organization-logo",
+    "page": "https://yld.com/",
+    "sha256": "c91b023d1007507432c33197dc1a9c0fb7bb9c87b35d47f2a8c21e14687a51a7",
+    "source": "https://cdn.prod.website-files.com/6512e5cf3d7ea305319e38a2/65ae9921ba7f7fa51e214923_Background%20Colour%3DDark%20Background.svg"
+  },
+  "data-za1-4hlke": {
+    "kind": "site-icon",
+    "page": "https://www.zuehlke.com/en",
+    "sha256": "4463ded4679a5ad69324ad4724cd7c27fef5e97dbb37b96ba8fd8ef6aad2b61d",
+    "source": "https://www.zuehlke.com/favicon.png"
+  },
+  "data-zalando": {
+    "kind": "site-icon",
+    "page": "https://corporate.zalando.com/en",
+    "sha256": "b4047ad85950bf93c08c093d871aef89e64f978fe288ff48beb02f1645ff4ee7",
+    "source": "https://corporate.zalando.com/themes/custom/zalando_rebrush/favicons/apple-touch-icon.png"
+  },
+  "data-zartis": {
+    "kind": "site-logo",
+    "page": "https://www.zartis.com/",
+    "sha256": "1a39ed83a3711e63fda925b824fc7177755d7aa70d3da8161c85aaef8e04ec3d",
+    "source": "https://www.zartis.com/wp-content/uploads/2026/09/ZartisLongLogoTransparent.png"
+  },
+  "data-zeb": {
+    "kind": "site-logo",
+    "page": "https://zeb-consulting.com/en-DE",
+    "sha256": "f6ef0b8bc9dd7542921aeb4ae736907a06935740f65c8139353e00ffde20974b",
+    "source": "https://zeb-consulting.com/sites/staging/files/logo--consulting.svg"
+  },
+  "data-zego": {
+    "kind": "site-icon",
+    "page": "https://www.zego.com/",
+    "sha256": "209e600a39f397252c661eeba250373c9613aba808a3d222ce6656816b16afbb",
+    "source": "https://www.zego.com/favicon.ico?5a4d348c9d004fdb"
+  }
+}

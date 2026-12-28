@@ -46,6 +46,8 @@ Give the most weight in employer ranking to two kinds of evidence:
 
 Use the strongest dated evidence on both priorities for rank and replacement decisions. Treat tool requirements and the salary floor as vacancy-level checks. Track source health separately and use it to prioritize coverage repairs.
 
+Store each new employer's official logo or branded site icon as `assets/company-logos/<employer-id>.png`, with the source in the asset catalog. Use the same ID as `config/employers.json`. Keep historical assets available for older alerts.
+
 1. Rebenchmark the priority sources in the cloud. Measure scheduled/start/end times and determine achieved intervals by source.
 2. Expand the initial 176-company watchlist toward 200 with evidence-backed candidates, excluding previously removed companies unless new evidence justifies reconsideration.
 3. Audit every employer's official board mapping, source health, date evidence, LinkedIn jobs and possible hiring authors. Preserve gaps, schedule fixes and separate coverage from fit.

@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta, timezone
+import hashlib
 import io
 import json
 import os
@@ -12,12 +13,46 @@ from cryptography.fernet import Fernet
 
 from job_hunter.data_roles import DataRoles
 from job_hunter.models import Job, parse_date
-from job_hunter.notify import deliver, notification, retry_after_seconds
+from job_hunter.notify import company_logo_url, deliver, notification, publish, retry_after_seconds
 from job_hunter.snapshot import main as snapshot
 from job_hunter.store import Store
 
 
 class Delivery(unittest.TestCase):
+    def test_watchlist_has_a_catalogued_png_for_every_employer(self):
+        root = Path(__file__).resolve().parents[1]
+        logos = root / 'assets/company-logos'
+        employers = json.loads((root / 'config/employers.json').read_text(encoding='utf-8-sig'))
+        catalog = json.loads((logos / 'sources.json').read_text())
+        self.assertEqual(set(catalog), {path.stem for path in logos.glob('*.png')})
+        for employer in employers:
+            company_id = employer['id']
+            with self.subTest(company=company_id):
+                image = (logos / f'{company_id}.png').read_bytes()
+                self.assertTrue(image.startswith(b'\x89PNG\r\n\x1a\n'))
+                self.assertTrue(catalog[company_id]['source'].startswith('https://'))
+                self.assertEqual(hashlib.sha256(image).hexdigest(), catalog[company_id]['sha256'])
+
+    def test_company_logo_is_sent_as_an_attachment_and_icon(self):
+        revision = 'a' * 40
+        with patch.dict(os.environ, {'GITHUB_SHA': revision}):
+            logo = company_logo_url('data-zalando')
+            self.assertEqual(logo, 'https://raw.githubusercontent.com/corrida-repos/data-job-hunter/'
+                                  f'{revision}/assets/company-logos/data-zalando.png')
+            self.assertIsNone(company_logo_url('fixture'))
+            self.assertIsNone(company_logo_url('../data-zalando'))
+
+        with patch('job_hunter.notify.urllib.request.urlopen',
+                   return_value=io.BytesIO(b'{"id":"ack"}')) as post:
+            self.assertEqual(publish('fixture', 'message', 'title', 'https://example.com/job',
+                                     sequence_id='id', logo_url=logo), 'ack')
+            payload = json.loads(post.call_args.args[0].data)
+        self.assertEqual(payload['attach'], logo)
+        self.assertEqual(payload['icon'], logo)
+        self.assertEqual(payload['filename'], 'company-logo.png')
+        self.assertEqual(payload['click'], 'https://example.com/job')
+        self.assertEqual(payload['message'], 'message')
+
     def test_timeout_recovers_acknowledgement_after_snapshot_restore(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

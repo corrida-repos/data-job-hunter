@@ -17,6 +17,8 @@ A currently observed vacancy can qualify for its first ntfy alert if it passes s
 
 Vacancy alerts show the role and employer, source, first discovery time, publication date, assessment, location, and Portugal base pay, followed by the source link. Date, location, and pay use a short status when evidence is unavailable.
 
+Company logo assets are stored in [assets/company-logos](assets/company-logos). ntfy shows the logo as an image in the web feed and can use it as an icon on supported clients. The iPhone system banner can retain the ntfy icon.
+
 The pay screen excludes an explicit Portugal annual salary below €50,000 when the entire stated range falls below that amount. Missing salary and ranges that reach €50,000 can qualify. Staff and Principal titles can qualify under the same vacancy criteria. Adjacent roles such as Cloud or Solution Architect need evidence of hands-on data delivery.
 
 The tool screen excludes vacancies that clearly require or center on at least two of these families: Databricks, Snowflake, Kafka, dbt, Google Cloud, Azure, Kubernetes, Ansible, Docker, and Prometheus. Services in the same cloud family and aliases such as Kubernetes and K8s count once. Optional mentions and a choice between tools do not count as simultaneous requirements.
