@@ -3010,6 +3010,11 @@
         "date": "2026-12-28",
         "source": "https://www.mercedes-benz.io/jobs/",
         "supports": "The official board labels the sampled Portugal AI, analytics and backend engineering openings hybrid. Check for a fully remote exception before raising priority."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://www.mercedes-benz.io/jobs/",
+        "supports": "The official jobs FAQ offers remote work from any location in Portugal or Germany. The current Portugal engineering listings specify hybrid arrangements; check each role."
       }
     ],
     "people": [],
@@ -4096,43 +4101,59 @@
     }
   },
   {
-    "rank": 88,
-    "name": "Flix",
-    "careers_url": "https://flix.careers/jobs/",
+    "name": "n8n",
+    "careers_url": "https://jobs.ashbyhq.com/n8n",
+    "origin": "DE",
+    "id": "data-n8n",
     "source": {
-      "adapter": "greenhouse",
-      "board": "flix",
+      "adapter": "ashby",
+      "board": "n8n",
+      "mapped_at": "2026-12-28",
+      "discovery_url": "https://n8n.io/careers/",
       "budget_seconds": 90
     },
-    "origin": "DE",
-    "id": "data-flix",
-    "original_rank": 84,
     "coverage": "untracked",
-    "coverage_next_action": "Recheck healthy board to establish repeatability, then verify publication dates and LinkedIn channels.",
+    "coverage_next_action": "The public Ashby adapter completed a read-only check. Verify the next scheduled workflow and publication evidence.",
     "cadence_minutes": 60,
     "fit_evidence": [
       {
-        "date": "2026-12-23",
-        "source": "Initial employer watchlist",
-        "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+        "date": "2026-12-28",
+        "source": "https://n8n.io/imprint/",
+        "supports": "n8n GmbH is registered in Berlin, Germany."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://n8n.io/careers/",
+        "supports": "n8n describes a remote-first employer across Europe, the UK and select US locations, with flexible work and paid time off."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://jobs.ashbyhq.com/n8n/24ad7d68-fac9-476c-b9fa-3410d73a6d7d",
+        "supports": "Official full-time remote staff platform engineering opening lists Portugal among the eligible hiring countries."
       }
     ],
-    "people": [],
-    "fit_review_due": "2027-01-23",
-    "last_audit": {
-      "date": "2026-12-23",
-      "adapter": "greenhouse",
-      "status": "ok",
-      "listed": 174,
-      "elapsed_seconds": 10.85,
-      "complete_checks": 1,
-      "checks": 1
+    "remote_fit": {
+      "remote_anywhere": {
+        "date": "2026-12-28",
+        "source": "https://n8n.io/careers/",
+        "supports": "Remote-first employer with distributed teams across multiple regions.",
+        "status": "plausible"
+      },
+      "remote_abroad": {
+        "date": "2026-12-28",
+        "source": "https://jobs.ashbyhq.com/n8n/24ad7d68-fac9-476c-b9fa-3410d73a6d7d",
+        "supports": "The official full-time remote technical posting accepts Portugal and other countries outside Germany.",
+        "status": "plausible"
+      }
     },
-    "coverage_review_due": "2026-12-30",
+    "people": [],
+    "fit_review_due": "2027-01-28",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
-      "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
-    }
+      "next_action": "Verify the company Jobs tab using permitted access."
+    },
+    "rank": 88
   },
   {
     "rank": 89,
@@ -4174,43 +4195,60 @@
     }
   },
   {
-    "rank": 90,
-    "name": "GetYourGuide",
-    "careers_url": "https://www.getyourguide.careers/open-roles",
+    "name": "Framer",
+    "careers_url": "https://www.framer.com/careers/",
+    "origin": "NL",
+    "id": "data-framer",
     "source": {
-      "adapter": "ashby",
-      "board": "getyourguide",
-      "budget_seconds": 90
+      "adapter": "html",
+      "listing_url": "https://www.framer.com/careers/",
+      "job_pattern": "^https://www\\.framer\\.com/careers/[^/?#]+/?$",
+      "title_xpath": ".//p[1]",
+      "budget_seconds": 60,
+      "mapped_at": "2026-12-28"
     },
-    "origin": "DE",
-    "id": "data-getyourguide",
-    "original_rank": 86,
     "coverage": "untracked",
-    "coverage_next_action": "Recheck healthy board to establish repeatability, then verify publication dates and LinkedIn channels.",
+    "coverage_next_action": "The official HTML careers adapter enumerated nine links in a read-only check. Verify the next scheduled workflow and publication evidence.",
     "cadence_minutes": 60,
     "fit_evidence": [
       {
-        "date": "2026-12-23",
-        "source": "Initial employer watchlist",
-        "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+        "date": "2026-12-28",
+        "source": "https://www.framer.com/legal/terms-of-service/",
+        "supports": "Framer B.V. is a Dutch limited liability company."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://www.framer.com/careers/",
+        "supports": "Official careers site advertises remote-first work, flexible schedules and time off."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://www.framer.com/careers/analytics-engineer",
+        "supports": "The official Analytics Engineer listing is remote and advertises location flexibility. Verify the eligible hiring countries and vacancy-specific requirements."
       }
     ],
-    "people": [],
-    "fit_review_due": "2027-01-23",
-    "last_audit": {
-      "date": "2026-12-23",
-      "adapter": "ashby",
-      "status": "ok",
-      "listed": 77,
-      "elapsed_seconds": 0.36,
-      "complete_checks": 1,
-      "checks": 1
+    "remote_fit": {
+      "remote_anywhere": {
+        "date": "2026-12-28",
+        "source": "https://www.framer.com/careers/",
+        "supports": "Remote-first policy and current remote data and engineering listings.",
+        "status": "plausible"
+      },
+      "remote_abroad": {
+        "date": "2026-12-28",
+        "source": "https://www.framer.com/careers/analytics-engineer",
+        "supports": "The Analytics Engineer opening is listed as Remote with work from wherever you do your best thinking. The posting gives no Netherlands-only restriction. Confirm specific payroll countries for each role.",
+        "status": "plausible"
+      }
     },
-    "coverage_review_due": "2026-12-30",
+    "people": [],
+    "fit_review_due": "2027-01-28",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
-      "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
-    }
+      "next_action": "Verify the company Jobs tab using permitted access."
+    },
+    "rank": 90
   },
   {
     "rank": 91,

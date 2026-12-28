@@ -25,6 +25,20 @@ def qualified(row,excluded):
             and bool(row.get('fit_evidence')) and bool(row.get('source')))
 
 
+def require_remote_fit(company, findings, status):
+    origin=company.get('origin')
+    if not origin:
+        raise ValueError('Establish the employer home country before replacing a watchlist entry')
+    criteria=['remote_anywhere']
+    if origin!='PT':
+        criteria.append('remote_abroad')
+    for criterion in criteria:
+        finding=findings.get(criterion,{})
+        require_evidence(finding)
+        if finding.get('status')!=status:
+            raise ValueError(f'{criterion} needs documented evidence with status {status}')
+
+
 def apply_review(active,shortlist,excluded,changes,event):
     company=next((x for x in active if x['id']==event['company_id']),None)
     if company is None:
@@ -87,6 +101,21 @@ def apply_review(active,shortlist,excluded,changes,event):
         position=active.index(company);active[position]=replacement
         shortlist.remove(replacement);excluded.append(company)
         logged['replacement']=replacement['name'];logged['previous_rank']=position+1
+    elif action=='replace_remote_fit':
+        findings=event.get('remote_fit',{})
+        require_remote_fit(company,findings,'unlikely')
+        replacement=next((x for x in shortlist if x['id']==event['replacement_id']),None)
+        if replacement is None or not qualified(replacement,excluded):
+            raise ValueError('Replacement must be a qualified shortlist employer')
+        if any(x['id']==replacement['id'] or x['name'].casefold()==replacement['name'].casefold() for x in active):
+            raise ValueError('Replacement must be outside the active watchlist')
+        require_remote_fit(replacement,replacement.get('remote_fit',{}),'plausible')
+        position=active.index(company)
+        company.update(remote_fit=findings,exclusion_reason=evidence['supports'],
+                       exclusion_date=evidence['date'],reconsider_date=event['next_review'])
+        active[position]=replacement
+        shortlist.remove(replacement);excluded.append(company)
+        logged.update(replacement=replacement['name'],previous_rank=position+1)
     else:
         raise ValueError('Unsupported maintenance action')
     for i,row in enumerate(active,1):row['rank']=i

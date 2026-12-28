@@ -317,5 +317,117 @@
     "exclusion_reason": "Bankruptcy and operating unit transferred to an American company; independent employer availability no longer established",
     "exclusion_date": "2026-12-23",
     "exclusion_evidence": "https://en.wikipedia.org/wiki/Unbabel"
+  },
+  {
+    "rank": 88,
+    "name": "Flix",
+    "careers_url": "https://flix.careers/jobs/",
+    "source": {
+      "adapter": "greenhouse",
+      "board": "flix",
+      "budget_seconds": 90
+    },
+    "origin": "DE",
+    "id": "data-flix",
+    "original_rank": 84,
+    "coverage": "untracked",
+    "coverage_next_action": "Recheck healthy board to establish repeatability, then verify publication dates and LinkedIn channels.",
+    "cadence_minutes": 60,
+    "fit_evidence": [
+      {
+        "date": "2026-12-23",
+        "source": "Initial employer watchlist",
+        "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      }
+    ],
+    "people": [],
+    "fit_review_due": "2027-01-23",
+    "last_audit": {
+      "date": "2026-12-23",
+      "adapter": "greenhouse",
+      "status": "ok",
+      "listed": 174,
+      "elapsed_seconds": 10.85,
+      "complete_checks": 1,
+      "checks": 1
+    },
+    "coverage_review_due": "2026-12-30",
+    "linkedin_jobs": {
+      "status": "not mapped",
+      "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
+    },
+    "remote_fit": {
+      "remote_anywhere": {
+        "date": "2026-12-28",
+        "source": "https://flix.careers/jobs/",
+        "supports": "Flix explicitly describes an office-first hybrid model. Review of the official board found office-based hiring across its locations and no fully remote vacancy.",
+        "status": "unlikely"
+      },
+      "remote_abroad": {
+        "date": "2026-12-28",
+        "source": "https://flix.careers/job/8706297002?gh_jid=8706297002",
+        "supports": "Official Lisbon and Warsaw data science openings outside Germany advertise office-first hybrid work. The Lisbon listing limits working from another location to 60 days per year.",
+        "status": "unlikely"
+      }
+    },
+    "exclusion_reason": "Flix describes an office-first hybrid model across locations. The public board had 165 listings with no remote location label; official Warsaw data roles are based in Warsaw.",
+    "exclusion_date": "2026-12-28",
+    "reconsider_date": "2027-03-28"
+  },
+  {
+    "rank": 90,
+    "name": "GetYourGuide",
+    "careers_url": "https://www.getyourguide.careers/open-roles",
+    "source": {
+      "adapter": "ashby",
+      "board": "getyourguide",
+      "budget_seconds": 90
+    },
+    "origin": "DE",
+    "id": "data-getyourguide",
+    "original_rank": 86,
+    "coverage": "untracked",
+    "coverage_next_action": "Recheck healthy board to establish repeatability, then verify publication dates and LinkedIn channels.",
+    "cadence_minutes": 60,
+    "fit_evidence": [
+      {
+        "date": "2026-12-23",
+        "source": "Initial employer watchlist",
+        "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      }
+    ],
+    "people": [],
+    "fit_review_due": "2027-01-23",
+    "last_audit": {
+      "date": "2026-12-23",
+      "adapter": "ashby",
+      "status": "ok",
+      "listed": 77,
+      "elapsed_seconds": 0.36,
+      "complete_checks": 1,
+      "checks": 1
+    },
+    "coverage_review_due": "2026-12-30",
+    "linkedin_jobs": {
+      "status": "not mapped",
+      "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
+    },
+    "remote_fit": {
+      "remote_anywhere": {
+        "date": "2026-12-28",
+        "source": "https://www.getyourguide.careers/life-at-getyourguide",
+        "supports": "Company policy calls for three office days each week. The official board listed no fully remote role among 76 postings.",
+        "status": "unlikely"
+      },
+      "remote_abroad": {
+        "date": "2026-12-28",
+        "source": "https://jobs.ashbyhq.com/GetYourGuide/a3ce71fe-1628-4655-92e4-8bdb9aa1b9c8",
+        "supports": "The official Zurich Infrastructure Platform role is hybrid. The international board showed hybrid or on-site roles, and the employer policy limits telecommuting away from the work location to a temporary benefit.",
+        "status": "unlikely"
+      }
+    },
+    "exclusion_reason": "GetYourGuide advertises an in-person-first model with three office days per week. Its full public board listed 74 hybrid and two on-site roles.",
+    "exclusion_date": "2026-12-28",
+    "reconsider_date": "2027-03-28"
   }
 ]

@@ -384,5 +384,23 @@
     "company": "Zühlke",
     "reason": "Corrected a mojibake display name while preserving the employer ID, source mapping, logo and historical assets.",
     "source": "https://www.zuehlke.com/en/careers/locations/portugal"
+  },
+  {
+    "date": "2026-12-28",
+    "action": "replace_remote_fit",
+    "company": "Flix",
+    "source": "https://flix.careers/jobs/",
+    "reason": "Flix describes an office-first hybrid model across locations. The public board had 165 listings with no remote location label; official Warsaw data roles are based in Warsaw.",
+    "replacement": "n8n",
+    "previous_rank": 88
+  },
+  {
+    "date": "2026-12-28",
+    "action": "replace_remote_fit",
+    "company": "GetYourGuide",
+    "source": "https://www.getyourguide.careers/life-at-getyourguide",
+    "reason": "GetYourGuide advertises an in-person-first model with three office days per week. Its full public board listed 74 hybrid and two on-site roles.",
+    "replacement": "Framer",
+    "previous_rank": 90
   }
 ]

@@ -482,6 +482,43 @@ class Pilot(unittest.TestCase):
         self.assertEqual(excluded[0]['coverage'],'no viable coverage')
         self.assertEqual(changes[0]['replacement'],'New')
 
+    def test_maintenance_remote_fit_replaces_only_at_the_reviewed_rank(self):
+        evidence = {'source': 'https://example.com/careers', 'date': '2026-01-01',
+                    'supports': 'Synthetic careers policy'}
+        positive = dict(evidence, status='plausible')
+        negative = dict(evidence, status='unlikely')
+        for origin, findings, should_replace in (
+            ('DE', {'remote_anywhere': negative}, False),
+            ('DE', {'remote_anywhere': positive, 'remote_abroad': negative}, False),
+            ('DE', {'remote_anywhere': negative, 'remote_abroad': negative}, True),
+            ('PT', {'remote_anywhere': negative}, True),
+        ):
+            with self.subTest(origin=origin, findings=findings):
+                old = dict(self.company, rank=2, origin=origin)
+                new = {'id': 'new', 'name': 'New', 'origin': 'DE',
+                       'source': {'adapter': 'pilot'}, 'fit_evidence': [evidence],
+                       'remote_fit': {'remote_anywhere': positive, 'remote_abroad': positive}}
+                first = dict(old, id='first', name='First', rank=1)
+                last = dict(old, id='last', name='Last', rank=3)
+                active, shortlist, excluded, changes = [first, old, last], [new], [], []
+                event = {'company_id': old['id'], 'action': 'replace_remote_fit',
+                         'evidence': evidence, 'next_review': '2027-01-01',
+                         'remote_fit': findings, 'replacement_id': new['id']}
+                if should_replace:
+                    apply_review(active, shortlist, excluded, changes, event)
+                    self.assertEqual(active, [first, new, last])
+                    self.assertEqual(new['rank'], 2)
+                    self.assertEqual(excluded[0]['remote_fit'], findings)
+                    self.assertEqual(changes[0]['previous_rank'], 2)
+                    self.assertEqual(shortlist, [])
+                else:
+                    with self.assertRaises(ValueError):
+                        apply_review(active, shortlist, excluded, changes, event)
+                    self.assertEqual(active, [first, old, last])
+                    self.assertEqual(shortlist, [new])
+                    self.assertEqual(excluded, [])
+                    self.assertEqual(changes, [])
+
     def test_recruiter_change(self):
         c=dict(self.company,rank=1)
         event={'company_id':'pilot','action':'review_person','evidence':{'source':'https://example.com/departure','date':'2026-01-01','supports':'Verified synthetic departure'},'profile':c['people'][0]['profile'],'name':'Pilot Recruiter','role':'Recruiter','affiliation':'retired','next_review':'2027-01-01'}

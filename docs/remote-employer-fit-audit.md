@@ -6,15 +6,28 @@ Initial review on 2026-12-28. Scope includes all 200 active employer IDs at the 
 
 | Evidence status | Employers | How to use it |
 | --- | ---: | --- |
-| Portugal remote evidence | 24 | Recent official role or policy supports plausibility. Check role-level eligibility and conditions. |
+| Portugal remote evidence | 26 | Recent official role or policy supports plausibility. Check role-level eligibility and conditions. |
 | Prior Portugal remote lead | 6 | Existing dated evidence supports follow-up. Confirm the current arrangement. |
-| Remote signal, confirm Portugal | 17 | Remote options are visible. Verify hiring from Portugal for technical roles. |
-| Portugal hiring, remote unconfirmed | 20 | The observed role is hybrid or has no confirmed fully remote arrangement. |
-| Needs research | 133 | Find a stronger official policy or a remote Portugal posting before marking plausible. |
+| Remote signal, confirm Portugal | 18 | Remote options are visible. Verify hiring from Portugal for technical roles. |
+| Portugal hiring, remote unconfirmed | 19 | The observed role is hybrid or has no confirmed fully remote arrangement. |
+| Needs research | 131 | Find a stronger official policy or a remote Portugal posting before marking plausible. |
 
 161 official board samples completed within the audit bounds. The other 39 were partial or unavailable. Coverage is tracked independently of remote fit. Labels are employer-level evidence only. They do not approve any vacancy or change the scan schedule.
 
-Prioritize the greatest combination of evidence for Portugal-compatible remote data hiring and work-life balance. Work-life notes identify published employer claims for corroboration. Record office attendance, on-call, travel and team-specific country restrictions when relevant. Promote or replace companies only when dated evidence supports it. Keep weaker leads under review while identifying credible replacements.
+Prioritize evidence for Portugal-compatible remote data hiring and work-life balance when ranking employers. Work-life notes identify published employer claims for corroboration. Record office attendance, on-call, travel and team-specific country restrictions when relevant.
+
+## Remote hiring replacement rule
+
+Replace a foreign employer on remote fit only when both findings are supported by dated evidence. A means fully remote hiring anywhere is unlikely. B means fully remote hiring outside the employer's home country is unlikely. Domestic fully remote hiring is enough for a foreign employer to stay. For a Portugal-based employer, apply A because B is inapplicable. Temporary work abroad, hybrid, permanent remote work and international hiring are distinct arrangements. Missing evidence, an inaccessible source, or a single hybrid role leaves the decision open. Keep the replacement at the same rank with its public source and logo verified.
+
+## Replacement decisions on 2026-12-28
+
+| Rank | Previous employer | Findings | Replacement |
+| ---: | --- | --- | --- |
+| 88 | Flix | Flix describes an office-first hybrid model and its 165 advertised roles covered 32 named locations without a remote location label. Its Lisbon and Warsaw data science roles repeat the same policy. The Lisbon listing limits working from another location to 60 days per year. [Careers board](https://flix.careers/jobs/) · [Lisbon role](https://flix.careers/job/8706297002?gh_jid=8706297002) · [Warsaw role](https://flix.careers/job/8968265002?gh_jid=8968265002) | n8n is remote-first and advertises a full-time engineering role open to Portugal and other countries outside Germany. [Careers policy](https://n8n.io/careers/) · [Official role](https://jobs.ashbyhq.com/n8n/24ad7d68-fac9-476c-b9fa-3410d73a6d7d) |
+| 90 | GetYourGuide | Company policy specifies three office days a week. Its 76 official postings comprised 74 hybrid and two on-site roles. The Zurich infrastructure role was hybrid. Telecommuting is limited to 30 days per year with manager approval. [Careers policy](https://www.getyourguide.careers/life-at-getyourguide) · [Zurich role](https://jobs.ashbyhq.com/GetYourGuide/a3ce71fe-1628-4655-92e4-8bdb9aa1b9c8) | Framer describes remote-first work and flexible schedules. Its Analytics Engineer posting offers location flexibility. Verify the eligible countries for each role. [Careers policy](https://www.framer.com/careers/) · [Official role](https://www.framer.com/careers/analytics-engineer) |
+
+Mercedes-Benz.io stays because its careers FAQ explicitly offers remote work in Portugal and Germany, while individual roles on the current board can still be hybrid. Volkswagen Group Digital Solutions Portugal had 16 hybrid openings on its official board. Broader policy evidence remains open. Continue checking unresolved employers in batches. [Mercedes-Benz.io FAQ](https://www.mercedes-benz.io/jobs/) · [Volkswagen board](https://jobs.eu.lever.co/vwgds)
 
 ## Priority follow-up on 2026-12-28
 
@@ -92,7 +105,7 @@ The follow-up on ranks 51–60 found explicit Portugal-remote employer evidence 
 | 57 | RELEX Solutions | Needs research | [Evidence](https://www.relexsolutions.com/careers/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 58 | FOX IT | Portugal remote evidence | [Evidence](https://www.foxit.pt/jobs) | ok | The official board explicitly advertises platform engineering work remotely from Portugal. The reviewed senior opening asks for over five years, so it only supports employer fit. |
 | 59 | Devexperts | Needs research | [Evidence](https://careers.devexperts.com/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 60 | Mercedes-Benz.io | Portugal hiring, remote unconfirmed | [Evidence](https://www.mercedes-benz.io/jobs/) | ok | The official board labels the sampled Portugal AI, analytics and backend engineering openings hybrid. Check for a fully remote exception before raising priority. |
+| 60 | Mercedes-Benz.io | Portugal remote evidence | [Evidence](https://www.mercedes-benz.io/jobs/) | ok | The official jobs FAQ offers remote work from any location in Portugal or Germany. The current Portugal engineering listings are hybrid. Check the work arrangement for each role. |
 | 61 | Capgemini | Needs research | [Evidence](https://github.com/remoteintech/remote-jobs/blob/main/src/companies/capgemini.md) | error | Historical community directory lead. Confirm the employer’s current country and remote-work policy directly. |
 | 62 | Shift Technology | Needs research | [Evidence](https://www.shift-technology.com/careers) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 63 | BearingPoint | Needs research | [Evidence](https://www.bearingpoint.com/en/careers/open-roles/) | error | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
@@ -120,9 +133,9 @@ The follow-up on ranks 51–60 found explicit Portugal-remote employer evidence 
 | 85 | Trustpilot | Needs research | [Evidence](https://corporate.trustpilot.com/careers) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 86 | N26 | Needs research | [Evidence](https://n26.com/en-eu/careers) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 87 | Kraken Technologies | Needs research | [Evidence](https://jobs.ashbyhq.com/krakentech) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 88 | Flix | Needs research | [Evidence](https://flix.careers/jobs/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
+| 88 | n8n | Portugal remote evidence | [Evidence](https://jobs.ashbyhq.com/n8n/24ad7d68-fac9-476c-b9fa-3410d73a6d7d) | ok | The official board advertises a full-time remote staff platform role with Portugal among the hiring countries. The careers site describes flexible work and paid time off. |
 | 89 | Mirakl | Needs research | [Evidence](https://www.mirakl.com/company/careers/jobs/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 90 | GetYourGuide | Needs research | [Evidence](https://www.getyourguide.careers/open-roles) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
+| 90 | Framer | Remote signal, confirm Portugal | [Evidence](https://www.framer.com/careers/analytics-engineer) | ok | Dutch remote-first employer with a remote Analytics Engineer opening. Verify payroll eligibility in Portugal for specific roles. |
 | 91 | Perk | Needs research | [Evidence](https://www.perk.com/careers/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 92 | Mollie | Needs research | [Evidence](https://jobs.mollie.com/vacancies) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 93 | TomTom | Needs research | [Evidence](https://www.tomtom.com/careers/joboverview/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |

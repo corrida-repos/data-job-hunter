@@ -401,6 +401,12 @@
     "sha256": "4b6f34c4417eace50d13a513ca10f1a8c4246c5a50b08d66232548bf54e7afbf",
     "source": "https://static.wixstatic.com/media/b0b814_8c2103d84b744dc2bd3f82092c5a89db~mv2.png/v1/fill/w_174,h_62,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/VERSAO_PRINCIPAL.png"
   },
+  "data-framer": {
+    "kind": "github-avatar",
+    "page": "https://github.com/framer",
+    "sha256": "dc07a56f0715711810548f98e1d974fde07e7540418d941aeba4a8b02a33982f",
+    "source": "https://avatars.githubusercontent.com/u/42876?v=4"
+  },
   "data-futurice": {
     "kind": "site-icon",
     "page": "https://www.futurice.com/",
@@ -646,6 +652,12 @@
     "page": "https://n26.com/en-eu",
     "sha256": "4194e694377e365d92e3046087841c7e62ba47a934efe54e36fc7feb746457f3",
     "source": "https://n26.com/_build/logo.png"
+  },
+  "data-n8n": {
+    "kind": "github-avatar",
+    "page": "https://github.com/n8n-io",
+    "sha256": "f5c2afbea0a02561c78fb45c7080ad1db40328b8ad9be65717ab5d7fcaed383d",
+    "source": "https://avatars.githubusercontent.com/u/45487711?v=4"
   },
   "data-neotalent-conclusion": {
     "kind": "organization-logo",
