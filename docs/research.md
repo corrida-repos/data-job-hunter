@@ -46,6 +46,8 @@ Give the most weight in employer ranking to two kinds of evidence:
 
 Use the strongest dated evidence on both priorities for rank and replacement decisions. Treat tool requirements and the salary floor as vacancy-level checks. Track source health separately and use it to prioritize coverage repairs.
 
+Use the [remote employer fit audit](remote-employer-fit-audit.md) as the current evidence register for the 200-company pool. Record the date, country scope, type of remote arrangement, and official source for each positive review. Recheck earlier listings and investigate employers with incomplete evidence in batches. A Portugal office, a hybrid role, or a broad remote label alone is insufficient to confirm Portugal-compatible remote data hiring.
+
 Store each new employer's official logo or branded site icon as `assets/company-logos/<employer-id>.png`, with the source in the asset catalog. Use the same ID as `config/employers.json`. Keep historical assets available for older alerts.
 
 1. Rebenchmark the priority sources in the cloud. Measure scheduled/start/end times and determine achieved intervals by source.
