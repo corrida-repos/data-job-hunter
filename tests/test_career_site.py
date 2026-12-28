@@ -8,11 +8,32 @@ from job_hunter.data_boards import DataFetcher
 from job_hunter.data_roles import DataRoles
 from job_hunter.htmlutil import enrich_job
 from job_hunter.http import FetchError
-from job_hunter.models import Job
+from job_hunter.models import Job, canonical_url
 from job_hunter.posting_dates import publication_candidate
 
 
 class CareerSite(unittest.TestCase):
+    def test_career_site_preserves_verified_canonical_vacancy_link(self):
+        listing = 'https://careers.example.com/jobs'
+        detail = listing + '/data-quality/123'
+        source = {'id': 'fixture', 'name': 'Fixture', 'careers_url': listing, 'source': {
+            'adapter': 'career_site', 'listing_url': listing, 'preserve_canonical_link': True}}
+        for advertised, expected in ((detail+'/', detail+'/'), (listing+'/another/456/', detail)):
+            with self.subTest(advertised=advertised):
+                client = Mock()
+                pages = {
+                    listing: f'<a href="{detail}/">Data Quality Engineer</a>',
+                    detail: (f'<html><head><link rel="canonical" href="{advertised}"></head>'
+                             '<main><p>Build and maintain data-quality services and '
+                             'automate monitoring across the data platform. Document quality '
+                             'checks and maintain the incident response runbook.</p></main></html>'),
+                }
+                client.text.side_effect = lambda url, **kwargs: pages[url]
+                result = DataFetcher(client, DataRoles()).fetch(source)
+                job, = result.jobs
+                self.assertEqual(job.url, expected)
+                self.assertEqual(canonical_url(job.url), detail)
+
     def test_pcsx_screens_expanded_requirements_before_pagination_exhausts_budget(self):
         base = 'https://careers.example.com'
         title = 'Data Management Architect'

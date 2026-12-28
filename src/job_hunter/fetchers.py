@@ -110,6 +110,12 @@ class Fetcher:
             target = url or job.url
             body = self.read(target, headers=headers)
             enrich_job(job,body,target,self.s.get('body_xpath'))
+            if self.s.get('preserve_canonical_link'):
+                links = document(body).xpath('//head/link[@rel="canonical"]/@href')
+                if len(links) == 1:
+                    advertised = urljoin(target, links[0].strip())
+                    if canonical_url(advertised) == canonical_url(job.url):
+                        job.url = advertised
             if self.s.get('detail_title_xpath'):
                 nodes = document(body).xpath(self.s['detail_title_xpath'])
                 if nodes: job.title = ' '.join(nodes[0].text_content().split())

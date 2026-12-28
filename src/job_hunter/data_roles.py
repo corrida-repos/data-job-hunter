@@ -202,6 +202,10 @@ def experience_requirement(description):
         without_ranges=re.sub(rf'\b{amount}{range_end}','',line)
         matches+=re.findall(rf'\b({amount})\s*\+?\s*(?:years?|anos?)\s*(?:of |de )?(?:hands.on |professional |relevant |commercial |data engineering )?(?:experience|experiencia)\b',without_ranges)
         matches+=re.findall(rf'\b(?:minimum(?: of)?|at least|requires?|minimo(?: de)?|pelo menos)\s*({amount})\s*\+?\s*(?:years?|anos?)\b',without_ranges)
+        matches+=re.findall(
+            rf'^(?:[-–•]\s*)?(?:you (?:have|bring) )?({amount})\s*\+?\s*'
+            r'(?:years? (?:of )?working (?:in|as|on|with)|anos? (?:a trabalhar|trabalhando) (?:em|com|como))\b',
+            without_ranges)
         values.extend(int(value) if value.isdecimal() else EXPERIENCE_NUMBERS[value] for value in matches)
     return max(values) if values else None
 

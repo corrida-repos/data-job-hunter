@@ -280,6 +280,14 @@ class Pilot(unittest.TestCase):
         self.assertEqual(experience_requirement(
             'Até seis anos de experiência. Requisitos: pelo menos três anos de experiência.'),3)
 
+    def test_years_working_in_a_role_counts_as_required_experience(self):
+        requirement = '5 years working in a data related role, particularly around Data Quality monitoring.'
+        job = self.job(title='Data Quality Engineer',description=requirement,location='Porto')
+        self.assertEqual(experience_requirement(requirement), 5)
+        self.assertEqual(self.role.evaluate_with_reasons(job)['reasons'], ['experience-over-maximum'])
+        self.assertIsNone(experience_requirement('Preferred qualifications:\n'+requirement))
+        self.assertIsNone(experience_requirement('Our team has spent 5 years working in Porto.'))
+
     def test_optional_experience_section_resets_at_required_heading(self):
         for description in (
             'Preferred qualifications:\nSix years of experience.\nRequirements:\nThree years of experience.',

@@ -2609,6 +2609,11 @@
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://www.mews.com/en/careers",
+        "supports": "The employer is remote-first and advertises meeting-free Wednesdays. Regular team gatherings and new-hire travel are part of the culture. Confirm Portugal-based data hiring for each role."
       }
     ],
     "people": [],
@@ -2652,6 +2657,11 @@
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://contentsquare.com/careers/",
+        "supports": "Official policy describes hybrid work as standard, with selected fully remote roles. Its work-from-anywhere benefit is limited to a designated period. Confirm fully remote Portugal eligibility for technical openings."
       }
     ],
     "people": [],
@@ -2733,6 +2743,11 @@
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://jobs.gft.com/",
+        "supports": "The current official board offers a Work from anywhere filter. A Portugal-compatible remote technical posting was not verified."
       }
     ],
     "people": [],
@@ -2773,6 +2788,11 @@
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://www.sngular.com/files/0/827/SngularPortugalbeneficios.pdf",
+        "supports": "The official Portugal benefits document advertises full remote work within the country and flexible hours according to the client and project. Confirm the arrangement on individual data postings."
       }
     ],
     "people": [],
@@ -2897,6 +2917,11 @@
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://www.foxit.pt/jobs",
+        "supports": "The official board explicitly advertises platform engineering work remotely from Portugal. The reviewed senior opening asks for over five years, so it only supports employer fit."
       }
     ],
     "people": [],
@@ -2980,6 +3005,11 @@
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://www.mercedes-benz.io/jobs/",
+        "supports": "The official board labels the sampled Portugal AI, analytics and backend engineering openings hybrid. Check for a fully remote exception before raising priority."
       }
     ],
     "people": [],
@@ -8470,6 +8500,7 @@
     "source": {
       "adapter": "career_site",
       "listing_url": "https://jobs.issworld.com/search/?q=data&locationsearch=Porto",
+      "preserve_canonical_link": true,
       "max_pages": 8,
       "budget_seconds": 90
     },
@@ -8481,6 +8512,11 @@
         "date": "2026-12-23",
         "source": "https://jobs.issworld.com/job/Porto-Data-Operations-Engineer-4000-457/1379916857",
         "supports": "Portugal data operations vacancy requiring 1–3 years with permanent employment, health insurance and flexible hours; hybrid attendance and compensation uncertain."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://jobs.issworld.com/job/Porto-Data-Quality-Engineer-4000-457/1381071757/",
+        "supports": "The official Data Quality Engineer posting in Porto explicitly says hybrid and asks for five years working in a data-related role. Flexible hours are advertised. This vacancy does not meet the four-year ceiling or establish fully remote work."
       }
     ],
     "people": [],
