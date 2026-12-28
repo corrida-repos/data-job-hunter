@@ -573,6 +573,7 @@ class Fetcher:
         # Current public careers UI contract. Enumerate its inventory rather than
         # sitemap slugs, which can omit new jobs and retain withdrawn IDs.
         base=self.s['base'];domain=self.s['domain'];seen=set();start=0;expected=None
+        self.r.messages.append('Coverage scope: public PCSX search inventory, all locations and titles')
         for page in range(self.max_pages):
             url=base+'/api/pcsx/search?'+urlencode({'domain':domain,'query':'','location':'','start':start})
             data=self.pcsx_data(url)
@@ -590,55 +591,69 @@ class Fetcher:
                 seen.add(sid);new+=1;self.r.discovered+=1
                 if self.wanted(title):
                     target=base+'/careers/job/'+sid+'?'+urlencode({'domain':domain})
-                    self.r.jobs.append(self.new(title,target,sid))
+                    job=self.new(title,target,sid)
+                    job.metadata['require_full_details']=True
+                    self.r.jobs.append(job)
+                    self.pcsx_detail(job,base,domain)
             start+=len(rows)
             if start>=total:
                 if len(seen)!=total:self.partial(f'PCSX returned {len(seen)} unique jobs of {total}')
                 break
             if not new:raise FetchError('PCSX pagination repeated or stopped before total','pagination_error')
         else:self.partial('PCSX pagination limit reached')
-        self.r.messages.append('Coverage scope: public PCSX search inventory, all locations and titles')
-        for j in self.r.jobs:
-            if self.details>=self.max_details:
-                self.partial('PCSX candidate detail limit reached');break
-            self.details+=1
-            try:
-                body=self.read(j.url);schemas=jsonld_nodes(body)
-                matching=[]
-                for node in schemas:
-                    target=urlsplit(urljoin(j.url,node.get('url') or j.url))
-                    identity=re.search(r'/careers/job/(\d+)(?:[-/]|$)',target.path)
-                    if target.hostname==urlsplit(base).hostname and identity and identity.group(1)==j.source_id:
-                        matching.append(node)
-                if len(matching)==1:
-                    parsed=from_schema(self.c,matching[0],j.url)
-                    # Retain the stable inventory ID, even if the schema uses an ATS ID.
-                    for field in ('title','description','location','countries','workplace','posted_at','date_kind','date_evidence','valid_through','salary'):
-                        setattr(j,field,getattr(parsed,field))
-                    j.evidence.append(j.url)
-                elif schemas:
-                    raise FetchError('PCSX detail has ambiguous or unrelated JobPosting data','schema_changed')
-                else:
-                    detail_url=base+'/api/pcsx/position_details?'+urlencode({'position_id':j.source_id,'domain':domain,'hl':'en'})
-                    data=self.pcsx_data(detail_url)
-                    if str(data.get('id'))!=j.source_id or not isinstance(data.get('name'),str) or not data['name'].strip():
-                        raise FetchError('PCSX detail identity does not match listing','schema_changed')
-                    j.title=data['name'];j.description=plain(data.get('jobDescription') or '')
-                    locations=data.get('standardizedLocations') or data.get('locations') or []
-                    if not isinstance(locations,list) or not all(isinstance(x,str) for x in locations):
-                        raise FetchError('PCSX detail locations invalid','schema_changed')
-                    j.location='; '.join(locations)
-                    j.workplace={'remote':'remote','hybrid':'hybrid','onsite':'onsite'}.get(data.get('workLocationOption'),'unknown')
-                    # postedTs is not evidence of *original* publication. Only
-                    # matched JobPosting.datePosted above can supply freshness.
-                    j.metadata['pcsx_posted_ts']=data.get('postedTs')
-                    j.evidence.extend([j.url,detail_url])
-                j.detail_ok=bool(j.title.strip()) and len(j.description)>60
-                if not j.detail_ok:raise FetchError('PCSX full job description missing','schema_changed')
-            except FetchError as error:
-                j.detail_ok=False;j.metadata['detail_error']=str(error)
-                self.partial('Some PCSX candidate details unavailable; see per-job detail_error')
-        self.r.jobs=[j for j in self.r.jobs if self.wanted(j.title)]
+        self.r.jobs=[job for job in self.r.jobs if self.wanted(job.title)]
+
+    def pcsx_detail(self,job,base,domain):
+        if self.details>=self.max_details:
+            self.partial('PCSX candidate detail limit reached')
+            return
+        self.details+=1
+        try:
+            body=self.read(job.url)
+            matching=[]
+            for node in jsonld_nodes(body):
+                target=urlsplit(urljoin(job.url,node.get('url') or job.url))
+                identity=re.search(r'/careers/job/(\d+)(?:[-/]|$)',target.path)
+                if target.hostname==urlsplit(base).hostname and identity and identity.group(1)==job.source_id:
+                    matching.append(node)
+            if len(matching)==1:
+                parsed=from_schema(self.c,matching[0],job.url)
+                # Retain the stable inventory ID, even if the schema uses an ATS ID.
+                for field in ('title','description','location','countries','workplace','posted_at',
+                              'date_kind','date_evidence','valid_through','salary'):
+                    setattr(job,field,getattr(parsed,field))
+                job.evidence.append(job.url)
+            if not self.pcsx_full_description(job.description):
+                detail_url=base+'/api/pcsx/position_details?'+urlencode({
+                    'position_id':job.source_id,'domain':domain,'hl':'en'})
+                data=self.pcsx_data(detail_url)
+                if (str(data.get('id'))!=job.source_id or not isinstance(data.get('name'),str)
+                        or not data['name'].strip()):
+                    raise FetchError('PCSX detail identity does not match listing','schema_changed')
+                locations=data.get('standardizedLocations') or data.get('locations') or []
+                if not isinstance(locations,list) or not all(isinstance(x,str) for x in locations):
+                    raise FetchError('PCSX detail locations invalid','schema_changed')
+                job.title=data['name']
+                job.description=plain(data.get('jobDescription') or '')
+                if locations:
+                    job.location='; '.join(locations)
+                job.workplace={'remote':'remote','hybrid':'hybrid','onsite':'onsite'}.get(
+                    data.get('workLocationOption'),job.workplace)
+                # Keep the provider's listing timestamp separate from original publication.
+                job.metadata['pcsx_posted_ts']=data.get('postedTs')
+                job.evidence.extend([job.url,detail_url])
+            if not self.pcsx_full_description(job.description):
+                raise FetchError('PCSX full job description missing','schema_changed')
+            job.detail_ok=True
+        except FetchError as error:
+            job.detail_ok=False
+            job.metadata['detail_error']=str(error)
+            self.partial('Some PCSX candidate details unavailable; see per-job detail_error')
+
+    @staticmethod
+    def pcsx_full_description(description):
+        return len(description)>60 and not re.search(
+            r'\b(?:read more|show more|ler mais|ver mais|mehr lesen)[\s.…]*$',norm(description))
 
     def pcsx_data(self,url):
         envelope=self.read(url,as_json=True)

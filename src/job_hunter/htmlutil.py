@@ -19,7 +19,7 @@ def plain(body):
     d = document(body)
     for e in d.xpath("//script|//style|//noscript|//nav|//footer"):
         e.drop_tree()
-    for e in d.xpath("//p|//li|//h1|//h2|//h3|//div|//br|//section"):
+    for e in d.xpath("//p|//li|//h1|//h2|//h3|//div|//br|//section|//summary|//details"):
         e.tail = "\n" + (e.tail or "")
     return "\n".join(" ".join(line.split()) for line in d.text_content().splitlines() if line.strip())
 

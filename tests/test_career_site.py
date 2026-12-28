@@ -2,6 +2,7 @@ import json
 import unittest
 from pathlib import Path
 from unittest.mock import Mock
+from urllib.parse import parse_qs, urlsplit
 
 from job_hunter.data_boards import DataFetcher
 from job_hunter.data_roles import DataRoles
@@ -12,6 +13,49 @@ from job_hunter.posting_dates import publication_candidate
 
 
 class CareerSite(unittest.TestCase):
+    def test_pcsx_screens_expanded_requirements_before_pagination_exhausts_budget(self):
+        base = 'https://careers.example.com'
+        title = 'Data Management Architect'
+        requirements = '<details><summary>Read more</summary><ul><li>10+ years of relevant experience in data or configuration management.</li></ul></details>'
+        preview = 'Design and build data pipelines, and maintain the platform across the company.'
+        jobs = [{'id': identity, 'name': title} for identity in (101, 102, 103)]
+
+        def response(url, **kwargs):
+            parts = urlsplit(url)
+            query = parse_qs(parts.query)
+            if parts.path.endswith('/search'):
+                if query['start'] != ['0']:
+                    raise FetchError('Simulated source budget', 'budget_exceeded')
+                return {'status': 200, 'data': {'positions': jobs, 'count': 4}}
+            self.assertEqual(query['position_id'], ['102'])
+            return {'status': 200, 'data': {'id': 102, 'name': title,
+                    'jobDescription': f'<p>{preview}</p>{requirements}'}}
+
+        def page(url, **kwargs):
+            if '/103?' in url:
+                raise FetchError('Simulated unavailable detail', 'error')
+            description = f'<p>{preview}</p>{requirements}' if '/101?' in url else f'{preview} Read more…'
+            posting = {'@type': 'JobPosting', 'url': url, 'title': title,
+                       'description': description}
+            return f'<script type="application/ld+json">{json.dumps(posting)}</script>'
+
+        client = Mock()
+        client.json.side_effect = response
+        client.text.side_effect = page
+        source = {'id': 'fixture', 'name': 'Fixture', 'source': {
+            'adapter': 'eightfold_pcsx', 'base': base, 'domain': 'example.com'}}
+        roles = DataRoles()
+        result = DataFetcher(client, roles).fetch(source)
+
+        self.assertEqual(result.status, 'budget_exceeded')
+        self.assertEqual(result.discovered, 3)
+        self.assertEqual({job.source_id: roles.evaluate_with_reasons(job)['reasons']
+                          for job in result.jobs}, {
+            '101': ['experience-over-maximum'],
+            '102': ['experience-over-maximum'],
+            '103': ['requirements-incomplete'],
+        })
+
     def test_xpand_distinct_pages_keep_listings_when_details_or_dates_are_missing(self):
         listing = 'https://xpand-it.com/pt-pt/carreiras/oportunidades-emprego/'
         second_page = listing.rstrip('/') + '?_page=2'

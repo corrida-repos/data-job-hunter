@@ -287,6 +287,8 @@ class DataRoles:
             return self._reject('recommendation-low')
         if has_excluded_language_requirement(job.description+'\n'+required_questions):
             return self._reject('language-exclusion')
+        if job.metadata.get('require_full_details') and not job.detail_ok:
+            return self._reject('requirements-incomplete')
         needs_scope=not ROLE.search(title) or bool(re.search(r'analytics engineer|solutions? architect|cloud architect|aws architect',title))
         substantive=bool(DELIVERY.search(text))
         if needs_scope and not substantive:
