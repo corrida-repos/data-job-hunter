@@ -45,6 +45,51 @@ class Pilot(unittest.TestCase):
         self.assertEqual(len(self.store.pending()),0)
         self.assertEqual(self.store.db.execute('select count(*) from observations').fetchone()[0],2)
 
+    def test_sparse_linkedin_hiring_post_can_alert_without_an_application_link(self):
+        post = {'kind':'social','profile':self.company['people'][0]['profile'],
+                'author':'Pilot Recruiter','url':'https://www.linkedin.com/posts/pilot_activity-241',
+                'role':'Analytics Engineer','text':'We’re looking for an Analytics Engineer.'}
+        identity = ingest(self.store,self.company,post)
+        self.assertIsNotNone(identity)
+        self.assertEqual(ingest(self.store,self.company,post),identity)
+        row, = self.store.pending()
+        payload = json.loads(row['payload'])
+        self.assertEqual(payload['link'],post['url'])
+        self.assertIsNone(payload['publication'])
+        self.assertEqual(payload['assessment']['status'],'potential')
+        self.assertIn('role scope',payload['assessment']['unknown'])
+        self.assertIsNone(self.role.evaluate(self.job(title=post['role'],description=post['text'])))
+
+    def test_linkedin_hiring_posts_keep_explicit_exclusions_and_require_data_keywords(self):
+        post = {'kind':'social','profile':self.company['people'][0]['profile'],
+                'author':'Pilot Recruiter','url':'https://www.linkedin.com/posts/pilot_activity-242',
+                'role':'Analytics Engineer','text':'Hiring an Analytics Engineer.'}
+        for exclusion in (
+            'German C2 required.',
+            '5 years working in a data related role.',
+            'Independent contractor.',
+            'Main focus is dashboards.',
+            'The position is now filled.',
+        ):
+            with self.subTest(exclusion=exclusion):
+                self.assertIsNone(ingest(self.store,self.company,dict(post,text=post['text']+' '+exclusion)))
+        generic = dict(post,role='Software Engineer',text='Hiring a Software Engineer.')
+        self.assertIsNone(ingest(self.store,self.company,generic))
+        generic['text'] += ' Data platform team.'
+        self.assertIsNotNone(ingest(self.store,self.company,generic))
+
+    def test_verified_stale_or_future_linkedin_posts_do_not_alert(self):
+        now = datetime(2026,1,3,12,tzinfo=timezone.utc)
+        with patch('job_hunter.store.utcnow',return_value=now):
+            for n,date in enumerate((now-timedelta(hours=49),now+timedelta(hours=1))):
+                post = {'kind':'social','profile':self.company['people'][0]['profile'],
+                        'author':'Pilot Recruiter','url':f'https://www.linkedin.com/posts/pilot_activity-24{n}',
+                        'role':'Analytics Engineer','text':'Hiring an Analytics Engineer.',
+                        'published_at':date.isoformat(),'publication_verified':True,
+                        'publication_evidence':'Reviewed source timestamp'}
+                ingest(self.store,self.company,post)
+            self.assertEqual(self.store.pending(),[])
+
     def test_malformed_reviewed_import_shapes_are_isolated(self):
         for post in ([],None,{}, {'role':'Data Engineer','url':'javascript:x'},
                      {'role':'Data Engineer','url':'https://example.com/post','publication_verified':'false',

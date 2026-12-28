@@ -9,6 +9,10 @@ from .residence import foreign_posting_location, incompatible_residence
 ORIGINS = {'LU','IS','CH','DK','NO','IE','BE','AT','NL','DE','GB','FI','SE','FR','ES','IT','PT'}
 ROLE = re.compile(r'\b(?:data(?:base)?(?: [\w-]+){0,3} (?:engineer|architect)|analytics engineer|(?:lakehouse|etl|elt|pyspark|celonis|aws glue|big data|data integration|data pipeline) (?:developer|engineer|architect)|(?:cloud|solutions?|aws) architect|(?:engenheir[oa]|arquitet[oa]|programador[ae]?) (?:de |de integracao de )?dados)\b')
 GENERIC = re.compile(r'\b(?:software|platform|infrastructure|integration|cloud|backend) engineer\b')
+POST_DATA_SCOPE = re.compile(
+    r'\b(?:analytics engineer|data engineer(?:ing)?|data (?:platforms?|pipelines?|'
+    r'warehous(?:e|ing)|infrastructure|integration)|lakehouse|etl|elt|engenharia de dados|'
+    r'plataforma de dados|pipelines? de dados)\b')
 DELIVERY = re.compile(r'\b(?:build\w*|implement\w*|design\w*|develop\w*|maintain\w*|operat\w*|constru\w*|architect\w*|orchestrat\w*|transform\w*|desenvolv\w*)\b[^.\n]{0,160}\b(?:data (?:pipelines?|platforms?|infrastructure|integration|models?|warehouse)|etl|elt|lakehouse|data lakes?|pipelines? de dados)\b')
 SKILLS = ('AWS Glue', 'Apache Iceberg', 'PySpark', 'AWS', 'Terraform', 'Athena', 'S3', 'Celonis', 'ETL', 'Python', 'SQL')
 PT = r'\b(?:portugal|porto|lisbon|lisboa|braga|coimbra|aveiro)\b'
@@ -276,7 +280,7 @@ class DataRoles:
         title=norm(title)
         return not EXCLUDED_TITLE.search(title) and bool(ROLE.search(title) or GENERIC.search(title))
 
-    def evaluate(self,job):
+    def evaluate(self,job,*,allow_keyword_scope=False):
         self.last_reasons=[]
         title,text,loc=map(norm,(job.title,job.description,job.location))
         questions=job.metadata.get('application_questions',[])
@@ -295,7 +299,7 @@ class DataRoles:
             return self._reject('requirements-incomplete')
         needs_scope=not ROLE.search(title) or bool(re.search(r'analytics engineer|solutions? architect|cloud architect|aws architect',title))
         substantive=bool(DELIVERY.search(text))
-        if needs_scope and not substantive:
+        if needs_scope and not substantive and not (allow_keyword_scope and POST_DATA_SCOPE.search(title+' '+text)):
             return self._reject('role-scope')
         if re.search(r'\b(?:main focus|primary responsibility)\b.{0,50}(?:dashboards|reporting)',text):
             return self._reject('role-scope')

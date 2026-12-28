@@ -3,10 +3,17 @@ import re
 from urllib.parse import urlsplit
 from .data_roles import DataRoles
 from .htmlutil import norm
-from .models import Job, parse_date, canonical_url
+from .models import Job, parse_date
 
-HIRING = re.compile(r"\b(?:hiring|join our team|open role|open position|job opening|looking to hire|we are looking for|we're looking for|recruiting for|estamos a contratar|estamos a recrutar|procuramos|vaga|vagas|referral|refer candidates)\b")
+HIRING = re.compile(r"\b(?:hiring|join our team|open roles?|open positions?|job openings?|looking to hire|we are looking for|we're looking for|recruiting for|apply now|estamos a contratar|estamos a recrutar|procuramos|vaga|vagas|referral|refer candidates)\b")
 SEEKING = re.compile(r"\b(?:open to work|looking for (?:a |my next )?(?:job|opportunity)|seeking (?:a )?(?:job|opportunity))\b")
+
+
+CLOSED = re.compile(
+    r"\b(?:(?:role|position|vacancy|opening|applications?) (?:is|are|has been|have been) "
+    r"(?:now )?(?:closed|filled|no longer open)|applications? (?:has|have) (?:now )?closed|"
+    r"candidaturas? encerradas?|"
+    r"vaga (?:encerrada|preenchida))\b")
 
 
 def linkedin(url,path):
@@ -23,6 +30,9 @@ def ingest(store,company,post):
     if not isinstance(post,dict):
         return None
     if not isinstance(post.get('role'),str) or not post['role'].strip():
+        return None
+    content = post.get('text','')
+    if not isinstance(content,str):
         return None
     if post.get('application_links') is not None:
         if not isinstance(post['application_links'],list):
@@ -53,8 +63,8 @@ def ingest(store,company,post):
         person=next((x for x in people if profile_key(x.get('profile')) and profile_key(x.get('profile'))==profile_key(post.get('profile')) and x.get('affiliation')=='verified'),None)
         if not person or not author or norm(person.get('name',author))!=norm(author) or not linkedin(url,r'^/(?:posts/|feed/update/urn:li:)'):
             return None
-        text=norm(re.sub(r'([a-z])([A-Z])',r'\1 \2',post.get('text','')))
-        if not HIRING.search(text) or SEEKING.search(text):
+        text=norm(re.sub(r'([a-z])([A-Z])',r'\1 \2',content.replace('’',"'")))
+        if not HIRING.search(text) or SEEKING.search(text) or CLOSED.search(text) or post.get('closed') is True:
             return None
     elif kind=='official_linkedin_job':
         # A reviewed employer-operated job tab listing has a distinct source kind.
@@ -70,10 +80,10 @@ def ingest(store,company,post):
     if not roles.family(post['role']):
         return None
     published=published if post.get('publication_verified') is True else None
-    job=Job(company['id'],company['name'],post['role'],url,description=post.get('text',''),location=post.get('location',''),
+    job=Job(company['id'],company['name'],post['role'],url,description=content,location=post.get('location',''),
             workplace=post.get('workplace','unknown'),posted_at=published.isoformat() if published else None,date_kind='published' if published else 'unknown',
             date_evidence=publication_evidence if published else '',metadata={
                 'origin':company.get('origin'),'application_links':post.get('application_links',[]),'requisition_id':post.get('requisition_id'),
                 'employment_type':post.get('employment_type'),'known_recommendation':company.get('recommend_to_friend_pct')})
-    assessment=roles.evaluate(job)
+    assessment=roles.evaluate(job,allow_keyword_scope=kind=='social')
     return store.observe(job,assessment,kind=kind,author=author) if assessment else None
