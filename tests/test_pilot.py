@@ -66,6 +66,8 @@ class Pilot(unittest.TestCase):
                 'role':'Analytics Engineer','text':'Hiring an Analytics Engineer.'}
         for exclusion in (
             'German C2 required.',
+            'French-speaker required.',
+            'Strong experience with Informatica PowerCenter and Kafka.',
             '5 years working in a data related role.',
             'Independent contractor.',
             'Main focus is dashboards.',
@@ -403,6 +405,8 @@ class Pilot(unittest.TestCase):
             'Requirements: Docker and Apache Kafka.',
             'Strong experience with Kubernetes and Prometheus.',
             'Requisitos obrigatórios: Ansible e K8s.',
+            'Requirements: Informatica Power Center and dbt.',
+            'Strong experience with PowerCenter and Kafka.',
         ):
             with self.subTest(clause=clause):
                 job=self.job(description='Remote in Portugal. '+clause)
@@ -425,6 +429,10 @@ class Pilot(unittest.TestCase):
             'Requirements: Azure Databricks.',
             'Requirements: Kubernetes (K8s). Nice to have: Docker and Prometheus.',
             'Requirements: Ansible or Docker.',
+            'Requirements: Informatica PowerCenter and PowerCenter workflows.',
+            'Informatica PowerCenter is required. Kafka is preferred.',
+            'Experience with Informatica Power-Center or Snowflake is required.',
+            'Informatica is required. Kafka is required.',
             'Our other teams use Databricks, Snowflake and dbt.',
         ):
             with self.subTest(clause=clause):
@@ -480,6 +488,32 @@ class Pilot(unittest.TestCase):
             {'required': True, 'label': 'Do you speak German at level C2?'},
         ]})
         self.assertEqual(self.role.evaluate_with_reasons(job)['reasons'], ['language-exclusion'])
+
+    def test_explicit_french_speaker_requirements(self):
+        for title in (
+            'Data Engineer (French-speaker)',
+            'Data Engineer — French Speaking',
+            'French-speaking Senior Data Engineer',
+            'Data Engineer (francophone)',
+        ):
+            with self.subTest(title=title):
+                job = self.job(title=title)
+                self.assertEqual(self.role.evaluate_with_reasons(job)['reasons'], ['language-exclusion'])
+        for description in (
+            'We are looking for a French speaker.',
+            'Requirements: French-speaking candidates only.',
+        ):
+            with self.subTest(description=description):
+                job = self.job(description=description)
+                self.assertEqual(self.role.evaluate_with_reasons(job)['reasons'], ['language-exclusion'])
+        for description in (
+            'French speaker preferred.',
+            'French speaker or English speaker required.',
+            'English speaker or French speaker required.',
+            'Build data pipelines for French-speaking customers.',
+        ):
+            with self.subTest(description=description):
+                self.assertIsNotNone(self.role.evaluate(self.job(description=description)))
 
     def test_outside_origin(self):
         self.assertIsNone(self.role.evaluate(self.job(metadata={'origin':'US'})))

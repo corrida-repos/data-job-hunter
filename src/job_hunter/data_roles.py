@@ -35,7 +35,8 @@ UNFAMILIAR_TOOLS = re.compile(
     r'(?P<azure>azure|data factory|adf|synapse(?: analytics)?|'
     r'azure data lake storage|adls|microsoft fabric|event hubs?)|'
     r'(?P<kubernetes>kubernetes|k8s)|(?P<ansible>ansible)|'
-    r'(?P<docker>docker)|(?P<prometheus>prometheus))\b')
+    r'(?P<docker>docker)|(?P<prometheus>prometheus)|'
+    r'(?P<powercenter>powercenter|informatica[ -]+power[ -]?center))\b')
 OPTIONAL_TOOL = (
     r'optional(?:ly)?|preferred|preferably|nice to have|a plus|desirable|'
     r'bonus|opcional(?:mente)?|preferencial(?:mente)?|valorizad[oa]|desejavel')
@@ -229,7 +230,14 @@ LANGUAGE_PROFICIENCY = (
     r'(?:fluent|proficient|native|fluency|proficiency|fluente|fluencia|'
     r'(?:sehr )?gut\w*|flie(?:ss|ß)end\w*|verhandlungssicher\w*|'
     r'muttersprachlich\w*)')
+LANGUAGE_SEPARATOR = r'[\s‐‑–—-]+'
+SPEAKER_SUFFIX = rf'(?:{LANGUAGE_SEPARATOR}speak(?:ers?|ing))?'
 LANGUAGE_REQUIREMENT = re.compile(
+    rf'\bfrench{LANGUAGE_SEPARATOR}speakers?\b|'
+    rf'\bfrench{LANGUAGE_SEPARATOR}speaking\b(?:\s+(?:candidates?|applicants?|'
+    rf'(?:(?:senior|staff|principal) )?(?:data|analytics|etl|platform) (?:engineers?|architects?|developers?))\b'
+    rf'|(?=\s*(?:$|[)\]|,/–—-])))|'
+    r'\(\s*francophones?\s*\)|'
     rf'\b{LANGUAGE_PROFICIENCY}\s+(?:(?:in|em|en)\s+)?{EXCLUDED_LANGUAGE}\b|'
     rf'\b{EXCLUDED_LANGUAGE}(?:\s+(?:language|skills|proficiency|fluency|kenntnisse))?'
     rf'\s+(?:(?:is|are|e|ist|sind|est)\s+)?{LANGUAGE_MANDATORY}\b|'
@@ -260,8 +268,8 @@ def has_excluded_language_requirement(description):
             if not LANGUAGE_REQUIREMENT.search(line) or OPTIONAL_LANGUAGE.search(line):
                 continue
             alternative = r'(?:or|oder|ou|of)'
-            if re.search(rf'\b(?:{EXCLUDED_LANGUAGE}\s+{alternative}\s+{ALLOWED_LANGUAGE}|'
-                         rf'{ALLOWED_LANGUAGE}\s+{alternative}\s+{EXCLUDED_LANGUAGE})\b', line):
+            if re.search(rf'\b(?:{EXCLUDED_LANGUAGE}{SPEAKER_SUFFIX}\s+{alternative}\s+{ALLOWED_LANGUAGE}|'
+                         rf'{ALLOWED_LANGUAGE}{SPEAKER_SUFFIX}\s+{alternative}\s+{EXCLUDED_LANGUAGE})\b', line):
                 continue
             return True
     return False
@@ -293,7 +301,7 @@ class DataRoles:
             return self._reject('role-not-family')
         if job.metadata.get('known_recommendation') is not None and job.metadata['known_recommendation']<=40:
             return self._reject('recommendation-low')
-        if has_excluded_language_requirement(job.description+'\n'+required_questions):
+        if has_excluded_language_requirement('\n'.join((job.title, job.description, required_questions))):
             return self._reject('language-exclusion')
         if job.metadata.get('require_full_details') and not job.detail_ok:
             return self._reject('requirements-incomplete')

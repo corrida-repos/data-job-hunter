@@ -21,7 +21,9 @@ Company logo assets are stored in [assets/company-logos](assets/company-logos). 
 
 The pay screen excludes an explicit Portugal annual salary below €50,000 when the entire stated range falls below that amount. Missing salary and ranges that reach €50,000 can qualify. Staff and Principal titles can qualify under the same vacancy criteria. Adjacent roles such as Cloud or Solution Architect need evidence of hands-on data delivery.
 
-The tool screen excludes vacancies that clearly require or center on at least two of these families: Databricks, Snowflake, Kafka, dbt, Google Cloud, Azure, Kubernetes, Ansible, Docker, and Prometheus. Services in the same cloud family and aliases such as Kubernetes and K8s count once. Optional mentions and a choice between tools do not count as simultaneous requirements.
+The tool screen excludes vacancies that clearly require or center on at least two unfamiliar tool families. These include Databricks, Snowflake, Kafka, dbt, Google Cloud, Azure, Kubernetes, Ansible, Docker, Prometheus, and Informatica PowerCenter. Services in the same cloud family and aliases such as Kubernetes and K8s count once. Optional mentions and a choice between tools do not count as simultaneous requirements.
+
+Required French, German, or Dutch proficiency excludes a vacancy. The screen also recognizes French speaker and French-speaking labels in role titles and requirements. Optional French and roles that accept English or Portuguese as an alternative can qualify.
 
 The `--send` flag enables delivery to `NTFY_TOPIC`. A run without this flag records observations without sending anything. All sources write their individual status, elapsed time and coverage evidence, including zero-vacancy successful checks. State lives in `state/hunter.sqlite3`. To enable the limited browser renderer, install Playwright and use a local Chrome/Chromium executable.
 
