@@ -757,7 +757,12 @@ class Fetcher:
                     names=a.xpath(self.s['title_xpath'])
                     if names:title=' '.join(names[0].text_content().split())
                 if not self.wanted(title) and not self.s.get('fetch_all_details'):continue
-                j=self.new(title,link,location='')
+                location = ''
+                if self.s.get('location_xpath'):
+                    locations = a.xpath(self.s['location_xpath'])
+                    if len(locations) == 1:
+                        location = ' '.join(locations[0].text_content().split())
+                j=self.new(title,link,location=location)
                 self.detail(j)
                 if self.wanted(j.title):self.r.jobs.append(j)
             matched+=page_jobs

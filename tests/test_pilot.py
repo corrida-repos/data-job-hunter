@@ -12,7 +12,7 @@ from job_hunter.data_boards import DataFetcher
 from job_hunter.data_roles import DataRoles, experience_requirement
 from job_hunter.http import FetchError
 from job_hunter.models import FetchResult, Job, utcnow
-from job_hunter.notify import send_test
+from job_hunter.notify import notification, send_test
 from job_hunter.posting_dates import add_evidence, enrich_dates, publication_candidate
 from job_hunter.social import ingest
 from job_hunter.store import Store
@@ -200,6 +200,35 @@ class Pilot(unittest.TestCase):
         self.assertEqual(len(rows),4)
         self.assertEqual(summary['publication_evidence'],{
             'within_window':1,'outside_window':1,'future':1,'unverified':1})
+
+    def test_framer_remote_listing_label_reaches_notification(self):
+        config = Path(__file__).resolve().parents[1] / 'config' / 'employers.json'
+        company = next(row for row in json.loads(config.read_text()) if row['id'] == 'data-framer')
+        listing = """
+            <a href="./analytics-engineer">
+                <div data-framer-name="Role"><p>Analytics Engineer</p></div>
+                <div data-framer-name="Team"><p>Growth</p></div>
+                <div data-framer-name="Location"><p>Remote</p></div>
+            </a>
+        """
+        detail = """
+            <main><h1>Analytics Engineer</h1>
+              <p>Build and maintain data pipelines and data models used by several teams.</p>
+              <p>Take ownership of data quality and partner with teams on their reporting needs.</p>
+            </main>
+        """
+        fetcher = DataFetcher(None, self.role)
+        with patch.object(fetcher, 'read', side_effect=[listing, detail]):
+            result = fetcher.fetch(company)
+        self.assertTrue(result.complete)
+        job, = result.jobs
+        assessment = self.role.evaluate(job)
+        self.assertIsNotNone(assessment)
+        self.assertIn('remote arrangement', assessment['confirmed'])
+        self.assertIn('Portugal eligibility', assessment['unknown'])
+        self.store.observe(job, assessment)
+        row, = self.store.pending()
+        self.assertIn('\nLocation: Remote\n', notification(row))
 
     def test_date_lookup_rotation_reaches_later_vacancies_after_reopen(self):
         company=dict(self.company,rank=1,source={'adapter':'pilot'})

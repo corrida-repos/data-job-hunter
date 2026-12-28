@@ -4204,6 +4204,7 @@
       "listing_url": "https://www.framer.com/careers/",
       "job_pattern": "^https://www\\.framer\\.com/careers/[^/?#]+/?$",
       "title_xpath": ".//p[1]",
+      "location_xpath": ".//*[@data-framer-name='Location']//p",
       "budget_seconds": 60,
       "mapped_at": "2026-12-28"
     },
