@@ -458,6 +458,9 @@ class Pilot(unittest.TestCase):
         with patch('job_hunter.notify.publish', return_value='test-message') as publish:
             self.assertEqual(send_test('fixture', logo_employer='data-canonical'), 'test-message')
             self.assertTrue(publish.call_args.kwargs['logo_url'].endswith('/data-canonical.png'))
+            self.assertTrue(publish.call_args.kwargs['logo_attachment_url'].endswith('/previews/data-canonical.png'))
+            self.assertEqual(publish.call_args.args[1], 'Company logo preview.')
+            self.assertIsNone(publish.call_args.args[3])
             with self.assertRaisesRegex(RuntimeError, 'No stored logo'):
                 send_test('fixture', logo_employer='missing-employer')
             publish.assert_called_once()

@@ -53,24 +53,29 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 RAW_REPOSITORY = 'https://raw.githubusercontent.com/corrida-repos/data-job-hunter'
 
 
-def company_logo_url(company_id):
+def company_logo_url(company_id, *, preview=False):
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', company_id):
         return None
     path = LOGO_DIRECTORY / f'{company_id}.png'
     if not (REPOSITORY_ROOT / path).is_file():
         return None
+    preview_path = LOGO_DIRECTORY / 'previews' / path.name
+    if preview and (REPOSITORY_ROOT / preview_path).is_file():
+        path = preview_path
     revision = os.environ.get('GITHUB_SHA', '')
     if not re.fullmatch(r'[a-f0-9]{40}', revision):
         revision = 'main'
     return f'{RAW_REPOSITORY}/{revision}/{path.as_posix()}'
 
 
-def publish(topic, message, title, link, sequence_id=None, *, logo_url=None):
-    payload = {'topic': topic, 'message': message, 'title': title, 'click': link, 'priority': 4}
+def publish(topic, message, title, link, sequence_id=None, *, logo_url=None, logo_attachment_url=None):
+    payload = {'topic': topic, 'message': message, 'title': title, 'priority': 4}
+    if link:
+        payload['click'] = link
     if sequence_id:
         payload['sequence_id'] = sequence_id
     if logo_url:
-        payload.update(attach=logo_url, filename='company-logo.png', icon=logo_url)
+        payload.update(attach=logo_attachment_url or logo_url, filename='company-logo.png', icon=logo_url)
     body = json.dumps(payload).encode()
     request = urllib.request.Request('https://ntfy.sh/',body,{'Content-Type':'application/json'})
     with urllib.request.urlopen(request,timeout=12) as response:
@@ -89,13 +94,18 @@ def send_test(topic=None, *, logo_employer=None):
         'This confirms ntfy publishing is working.\n'
         'No vacancy alert was created.'
     )
+    link = 'https://github.com/corrida-repos/data-job-hunter'
+    if logo_url:
+        message = 'Company logo preview.'
+        link = None
     message_id = publish(
         topic,
         message,
         'Data Job Hunter test',
-        'https://github.com/corrida-repos/data-job-hunter',
+        link,
         sequence_id='data-job-hunter-test',
         logo_url=logo_url,
+        logo_attachment_url=company_logo_url(logo_employer, preview=True) if logo_url else None,
     )
     return message_id
 
