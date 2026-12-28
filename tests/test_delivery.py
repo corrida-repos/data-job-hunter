@@ -38,8 +38,10 @@ class Delivery(unittest.TestCase):
                 publish.assert_called_once()
                 message = publish.call_args.args[1]
                 self.assertIn('First found:',message)
-                self.assertIn('Portugal eligibility',message)
-                for missing in ('Publication date', 'salary', 'Unconfirmed:', 'Assessment:', 'health insurance'):
+                self.assertIn('Publication date: unverified',message)
+                self.assertIn('Assessment: potential',message)
+                self.assertIn('Portugal base: unconfirmed',message)
+                for missing in ('Confirmed:', 'Unconfirmed:', 'Portugal eligibility', 'health insurance'):
                     self.assertNotIn(missing,message)
             self.assertEqual(store.pending(), [])
             store.db.close()
@@ -80,11 +82,11 @@ class Delivery(unittest.TestCase):
                 publish.assert_not_called()
             self.assertEqual(final.db.execute('SELECT message_id FROM vacancies').fetchone()[0], 'ack')
 
-    def test_notification_renders_verified_date_location_and_salary_without_unknowns(self):
+    def test_notification_shows_only_requested_fields_in_order(self):
         payload = {
             'title': 'Data Engineer', 'company': 'Fixture', 'kind': 'official',
             'link': 'https://example.com/job/123', 'selection': 'first_discovery',
-            'author': 'Unverified author',
+            'author': 'Fixture author',
             'publication': {'kind': 'last_published', 'value': '2026-12-27'},
             'publication_precision': 'day', 'location': 'Remote, Portugal',
             'assessment': {'status': 'potential', 'salary': [45000, 55000],
@@ -92,19 +94,30 @@ class Delivery(unittest.TestCase):
                            'unknown': ['health insurance']},
         }
         row = {'first_seen': '2026-12-27T23:00:00+00:00', 'payload': json.dumps(payload)}
-        message = notification(row)
-        self.assertIn('Last published: 2026-12-27 (calendar date)', message)
-        self.assertIn('Location: Remote, Portugal', message)
-        self.assertIn('Portugal annual salary: €45,000–€55,000', message)
-        self.assertIn('Confirmed: Portugal eligibility, remote arrangement', message)
-        self.assertNotIn('health insurance', message)
-        self.assertNotIn('Author:', message)
+        self.assertEqual(notification(row).splitlines(), [
+            'Data Engineer — Fixture',
+            'Source: official',
+            'First found: 2026-12-27T23:00:00+00:00',
+            'Publication date: 2026-12-27 (last published)',
+            'Assessment: potential',
+            'Location: Remote, Portugal',
+            'Portugal base: €45,000–€55,000',
+            'https://example.com/job/123',
+        ])
 
+        payload.update(kind='social', publication=None, location='Porto')
         payload['assessment'].update(confirmed=[], salary=None)
         row['payload'] = json.dumps(payload)
-        message = notification(row)
-        for missing in ('Location:', 'salary:', 'Confirmed:', 'health insurance'):
-            self.assertNotIn(missing, message)
+        self.assertEqual(notification(row).splitlines(), [
+            'Data Engineer — Fixture',
+            'Source: social',
+            'First found: 2026-12-27T23:00:00+00:00',
+            'Publication date: unverified',
+            'Assessment: potential',
+            'Location: Porto',
+            'Portugal base: unconfirmed',
+            'https://example.com/job/123',
+        ])
 
     def test_retry_after_accepts_missing_invalid_and_http_date(self):
         self.assertEqual(retry_after_seconds(None), 300)

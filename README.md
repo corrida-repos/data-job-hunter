@@ -15,7 +15,7 @@ PYTHONPATH=src python -m job_hunter.coverage
 
 A currently observed vacancy can qualify for its first ntfy alert if it passes screening and its identity has no recorded ntfy acknowledgement. Previous sightings alone do not rule it out. Closed and future-dated vacancies, and vacancies verifiably published more than 48 hours ago, are excluded. Unverified publication dates can qualify, with first discovery shown separately. The scanner reconciles the current run's observations before sending its picks.
 
-Vacancy alerts include the source link, the time the scanner found the vacancy, and verified vacancy details when available. They omit unverified criteria and missing fields.
+Vacancy alerts show the role and employer, source, first discovery time, publication date, assessment, location, and Portugal base pay, followed by the source link. Date, location, and pay use a short status when evidence is unavailable.
 
 The pay screen excludes an explicit Portugal annual salary below €50,000 when the entire stated range falls below that amount. Missing salary and ranges that reach €50,000 can qualify. Staff and Principal titles can qualify under the same vacancy criteria. Adjacent roles such as Cloud or Solution Architect need evidence of hands-on data delivery.
 

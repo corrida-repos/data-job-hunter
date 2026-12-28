@@ -87,15 +87,7 @@ The inbox run reconciles the post against official listing identity, such as a r
 
 ## 6. Validate the first real pick
 
-A first alert is usable only when all of these are visible:
-
-- the role and employer;
-- direct official or application source link;
-- first discovery time, plus publication date when verified;
-- confirmed role conditions when available;
-- author identity for a timeline post;
-- source kind;
-- detection and delivery evidence.
+The ntfy app shows the send time and notification title. The body shows the role and employer, source, first discovery time, publication date, assessment, location, and Portugal base pay, in that order. The link comes last. Publication date reads `unverified` when unknown. Location and pay read `unconfirmed` when unavailable.
 
 For an official listing, confirm that the URL is the employer or official ATS board, not an aggregator. For a social post, keep the original post link and reconcile it to the official listing when available.
 

@@ -12,40 +12,38 @@ from .models import parse_date, utcnow
 def notification(row):
     p = json.loads(row['payload'])
     a = p['assessment']
-    confirmed = a.get('confirmed', [])
     candidate = p.get('publication') or {}
     published = parse_date(candidate.get('value'))
-    lines = [p['title'] + ' — ' + p['company'], 'Source: ' + p['kind']]
-    if p.get('selection') == 'first_discovery':
-        lines.append('First found: ' + row['first_seen'])
-    else:
-        lines.append('Detected: ' + row['detected_at'])
+    publication = 'unverified'
     if published:
-        label = {
-            'last_published': 'Last published',
-            'opened': 'Listing opened',
-            'released': 'Listing released',
-            'posting_start': 'Posting start',
-        }.get(candidate.get('kind'), 'Published')
-        value = (published.date().isoformat() + ' (calendar date)'
-                 if p.get('publication_precision') == 'day' else published.isoformat())
-        lines.append(f'{label}: {value}')
-    if p['kind'] == 'social' and p.get('author'):
-        lines.append('Author: ' + p['author'])
-    if p.get('location') and 'Portugal eligibility' in confirmed:
-        lines.append('Location: ' + p['location'])
+        publication = (published.date().isoformat()
+                       if p.get('publication_precision') == 'day' else published.isoformat())
+        qualifier = {
+            'last_published': 'last published',
+            'opened': 'listing opened',
+            'released': 'listing released',
+            'posting_start': 'posting start',
+        }.get(candidate.get('kind'))
+        if qualifier:
+            publication += f' ({qualifier})'
+    salary = 'unconfirmed'
     if a.get('salary'):
         low, high = a['salary']
-        amount = f'€{high:,}'
+        salary = f'€{high:,}'
         if not low:
-            amount = 'up to ' + amount
+            salary = 'up to ' + salary
         elif low != high:
-            amount = f'€{low:,}–' + amount
-        lines.append('Portugal annual salary: ' + amount)
-    if confirmed:
-        lines.append('Confirmed: ' + ', '.join(confirmed))
-    lines.append(p['link'])
-    return '\n'.join(lines)
+            salary = f'€{low:,}–' + salary
+    return '\n'.join([
+        f"{p['title']} — {p['company']}",
+        f"Source: {p['kind']}",
+        f"First found: {row['first_seen']}",
+        f"Publication date: {publication}",
+        f"Assessment: {a['status']}",
+        f"Location: {p.get('location') or 'unconfirmed'}",
+        f"Portugal base: {salary}",
+        p['link'],
+    ])
 
 
 def publish(topic, message, title, link, sequence_id=None):
