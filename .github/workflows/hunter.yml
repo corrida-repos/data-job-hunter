@@ -14,6 +14,10 @@ on:
         description: Send one ntfy test only (no vacancy scan)
         type: boolean
         default: false
+      test_logo_employer:
+        description: Optional employer ID for the test notification logo
+        type: string
+        default: ''
       send:
         description: Deliver notifications
         type: boolean
@@ -45,7 +49,8 @@ jobs:
       - name: Publish one test notification
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: PYTHONPATH=src python -m job_hunter --test-notification
+          TEST_LOGO_EMPLOYER: ${{ inputs.test_logo_employer }}
+        run: PYTHONPATH=src python -m job_hunter --test-notification --test-logo-employer "$TEST_LOGO_EMPLOYER"
   scan:
     if: github.event_name != 'workflow_dispatch' || !inputs.test_notification
     runs-on: ubuntu-latest

@@ -454,6 +454,14 @@ class Pilot(unittest.TestCase):
         self.assertEqual(args[0],'private-topic')
         self.assertEqual(kwargs.get('sequence_id'),'data-job-hunter-test')
 
+    def test_test_notification_with_logo_requires_a_stored_asset(self):
+        with patch('job_hunter.notify.publish', return_value='test-message') as publish:
+            self.assertEqual(send_test('fixture', logo_employer='data-canonical'), 'test-message')
+            self.assertTrue(publish.call_args.kwargs['logo_url'].endswith('/data-canonical.png'))
+            with self.assertRaisesRegex(RuntimeError, 'No stored logo'):
+                send_test('fixture', logo_employer='missing-employer')
+            publish.assert_called_once()
+
     def test_fair_bootstrap_reserves_new_sources(self):
         companies=[
             dict(self.company,id=f'c{i:03}',name=f'C{i}',rank=i,

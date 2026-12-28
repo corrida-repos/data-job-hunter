@@ -28,6 +28,8 @@ The safest end-to-end cloud test is a workflow dispatch:
 gh workflow run hunter.yml --repo corrida-repos/data-job-hunter -f test_notification=true
 ```
 
+Add `-f test_logo_employer=data-canonical` to attach the repository logo for that employer to the test.
+
 Wait for the run to finish:
 
 ```powershell

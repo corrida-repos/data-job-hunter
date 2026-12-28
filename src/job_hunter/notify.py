@@ -77,10 +77,13 @@ def publish(topic, message, title, link, sequence_id=None, *, logo_url=None):
         return json.load(response)['id']
 
 
-def send_test(topic=None):
+def send_test(topic=None, *, logo_employer=None):
     topic = topic or os.environ.get('NTFY_TOPIC')
     if not topic:
         raise RuntimeError('NTFY_TOPIC is not configured')
+    logo_url = company_logo_url(logo_employer) if logo_employer else None
+    if logo_employer and not logo_url:
+        raise RuntimeError('No stored logo for the requested employer ID')
     message = (
         'Data Job Hunter test notification\n'
         'This confirms ntfy publishing is working.\n'
@@ -92,6 +95,7 @@ def send_test(topic=None):
         'Data Job Hunter test',
         'https://github.com/corrida-repos/data-job-hunter',
         sequence_id='data-job-hunter-test',
+        logo_url=logo_url,
     )
     return message_id
 

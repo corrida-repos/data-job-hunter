@@ -223,10 +223,13 @@ def main():
     parser.add_argument('--inbox-only',action='store_true')
     parser.add_argument('--test-notification',action='store_true',
                         help='Publish one test alert to NTFY_TOPIC and exit')
+    parser.add_argument('--test-logo-employer', help='Attach a stored employer logo to the test')
     args=parser.parse_args()
+    if args.test_logo_employer and not args.test_notification:
+        parser.error('--test-logo-employer requires --test-notification')
     if args.test_notification:
         try:
-            message_id=send_test()
+            message_id=send_test(logo_employer=args.test_logo_employer)
         except RuntimeError as error:
             parser.error(str(error))
         print(json.dumps({'status':'published','message_id':message_id}))
