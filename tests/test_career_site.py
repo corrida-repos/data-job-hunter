@@ -215,6 +215,34 @@ class CareerSite(unittest.TestCase):
         self.assertEqual([job.url for job in result.jobs], [detail])
         self.assertIsNone(result.jobs[0].posted_at)
 
+    def test_siemens_office_site_only_work_mode_overrides_description(self):
+        config = Path(__file__).resolve().parents[1] / 'config' / 'employers.json'
+        company = next(row for row in json.loads(config.read_text()) if row['id'] == 'data-siemens')
+        listing = company['careers_url']
+        detail = listing + '/JobDetail/533822'
+        pages = {
+            listing: f'<a href="{detail}">IT Solution Architect (m/f/d)</a>',
+            detail: '''
+                <script type="application/ld+json">
+                {"@type":"JobPosting","title":"IT Solution Architect (m/f/d)",
+                 "jobLocationType":"TELECOMMUTE",
+                 "description":"Design and build data pipelines and document integrations for the teams operating the platform across Europe."}
+                </script>
+                <main>
+                    <div class="article__content__view__field">
+                        <div class="article__content__view__field__label">Work mode</div>
+                        <div class="article__content__view__field__value">Office/Site only</div>
+                    </div>
+                </main>
+            ''',
+        }
+        client = Mock()
+        client.text.side_effect = lambda url, **kwargs: pages[url]
+        roles = DataRoles()
+        job, = DataFetcher(client, roles).fetch(company).jobs
+        self.assertEqual(job.workplace, 'Office/Site only')
+        self.assertEqual(roles.evaluate_with_reasons(job)['reasons'], ['workplace-exclusion'])
+
     def test_sap_sitemap_counts_unique_vacancies_and_ignores_lastmod(self):
         host = 'https://jobs.sap.com'
         listing = host + '/en/jobs/'

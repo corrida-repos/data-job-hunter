@@ -515,6 +515,14 @@ class Pilot(unittest.TestCase):
             with self.subTest(description=description):
                 self.assertIsNotNone(self.role.evaluate(self.job(description=description)))
 
+    def test_office_only_wording_excludes_vacancy(self):
+        for wording in ('Work mode: Office/Site only', 'Office / Site only', 'In-office only'):
+            with self.subTest(wording=wording):
+                job = self.job(description=wording, location='Alfragide, Lisbon, Portugal')
+                self.assertEqual(self.role.evaluate_with_reasons(job)['reasons'], ['workplace-exclusion'])
+        job = self.job(description='Build data pipelines. Office visits are optional.', workplace='Hybrid')
+        self.assertIsNotNone(self.role.evaluate(job))
+
     def test_outside_origin(self):
         self.assertIsNone(self.role.evaluate(self.job(metadata={'origin':'US'})))
 

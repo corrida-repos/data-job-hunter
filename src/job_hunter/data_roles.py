@@ -25,6 +25,9 @@ SALARY_RANGE = re.compile(
 SALARY = re.compile(r'\b(?:salary|salario|pay|base compensation|remuneracao)\b')
 MIN_PORTUGAL_SALARY = 50_000
 EXCLUDED_TITLE = re.compile(r'\b(?:manager|director|chief|head of|internship|intern|estagio|temporary|freelance|fixed.term|contractor|presales|pre.sales|talent pool|spontaneous application|speculative application|expression of interest)\b')
+ONSITE_ONLY = re.compile(
+    r'\b(?:on.?site only|(?:in[ -])?office(?:\s*/\s*site)? only|fully (?:on.?site|in[ -]office))\b')
+ONSITE_MODES = {'onsite', 'on-site', 'on site', 'in-office', 'in office', 'office', 'site only'}
 
 
 UNFAMILIAR_TOOLS = re.compile(
@@ -315,7 +318,9 @@ class DataRoles:
         employment_excluded=re.search(r'\b(?:contractor|freelance|temporary|fixed.term|part.?time|internship)\b|^intern$',employment)
         if re.search(r'(?:not remote|no remote work|cannot work remotely|requires? relocation|must relocate|fixed.term(?: contract| role| employment)|temporary project|independent contractor|contrato de prestacao de servicos|contrato a termo certo|freelance only|b2b only)',text) or employment_excluded:
             return self._reject('employment-exclusion')
-        if re.search(r'\b(?:on.?site only|fully on.?site|part.time only|part.time position|part.time employment|tempo parcial)\b',text+' '+loc) or norm(job.workplace) in ('onsite','on-site'):
+        workplace = norm(job.workplace)
+        if (workplace in ONSITE_MODES or ONSITE_ONLY.search(' '.join((workplace, text, loc)))
+                or re.search(r'\b(?:part.time only|part.time position|part.time employment|tempo parcial)\b', text+' '+loc)):
             return self._reject('workplace-exclusion')
         expiry=parse_date(job.valid_through)
         if expiry and expiry<=utcnow():
@@ -348,7 +353,7 @@ class DataRoles:
         salary=local_salary(job)
         if salary and salary[1]<MIN_PORTUGAL_SALARY:
             return self._reject('salary-below-base')
-        remote=bool(norm(job.workplace)=='remote' or re.search(r'\b(?:fully remote|remote)\b',loc) or re.search(r'fully remote|remote (?:from|within|in) portugal',text))
+        remote=bool(workplace=='remote' or re.search(r'\b(?:fully remote|remote)\b',loc) or re.search(r'fully remote|remote (?:from|within|in) portugal',text))
         permanent=bool(re.search(r'permanent\s*[-–]?\s*(?:employment|contract|role|position|full.time)|indefinite (?:employment|contract)|contrato sem termo|contrato indeterminado',text) or 'permanent' in employment or 'indefinite' in employment)
         full_time=bool(re.search(r'full.?time|tempo inteiro',text+' '+employment))
         checks={

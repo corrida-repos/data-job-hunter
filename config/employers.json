@@ -3831,6 +3831,7 @@
     "id": "data-siemens",
     "source": {
       "adapter": "career_site",
+      "detail_workplace_xpath": "//*[@class='article__content__view__field__label' and normalize-space(.)='Work mode']/following-sibling::*[@class='article__content__view__field__value'][1]",
       "max_pages": 10,
       "budget_seconds": 90
     },

@@ -119,6 +119,12 @@ class Fetcher:
             if self.s.get('detail_title_xpath'):
                 nodes = document(body).xpath(self.s['detail_title_xpath'])
                 if nodes: job.title = ' '.join(nodes[0].text_content().split())
+            if self.s.get('detail_workplace_xpath'):
+                nodes = document(body).xpath(self.s['detail_workplace_xpath'])
+                if len(nodes) == 1:
+                    work_mode = ' '.join(nodes[0].text_content().split())
+                    if work_mode:
+                        job.workplace = work_mode
             if not job.detail_ok or len(job.description)<60:
                 self.partial('Some candidate descriptions could not be extracted')
                 job.metadata['detail_error'] = 'No recognizable full job description'
