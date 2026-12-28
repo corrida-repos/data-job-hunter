@@ -8,9 +8,9 @@ Initial review on 2026-12-28. Scope includes all 200 active employer IDs at the 
 | --- | ---: | --- |
 | Portugal remote evidence | 22 | Recent official role or policy supports plausibility. Check role-level eligibility and conditions. |
 | Prior Portugal remote lead | 6 | Existing dated evidence supports follow-up. Confirm the current arrangement. |
-| Remote signal, confirm Portugal | 13 | Remote options are visible. Verify hiring from Portugal for technical roles. |
-| Portugal hiring, remote unconfirmed | 16 | The observed role is hybrid or has no confirmed fully remote arrangement. |
-| Needs research | 143 | Find a stronger official policy or a remote Portugal posting before marking plausible. |
+| Remote signal, confirm Portugal | 16 | Remote options are visible. Verify hiring from Portugal for technical roles. |
+| Portugal hiring, remote unconfirmed | 19 | The observed role is hybrid or has no confirmed fully remote arrangement. |
+| Needs research | 137 | Find a stronger official policy or a remote Portugal posting before marking plausible. |
 
 161 official board samples completed within the audit bounds. The other 39 were partial or unavailable. Coverage is tracked independently of remote fit. Labels are employer-level evidence only. They do not approve any vacancy or change the scan schedule.
 
@@ -19,6 +19,8 @@ Prioritize the greatest combination of evidence for Portugal-compatible remote d
 ## Priority follow-up on 2026-12-28
 
 The follow-up on ranks 1–40 added direct Portugal-remote technical hiring evidence for Coverflex, Elastic, and Imaginary Cloud. Several Portuguese teams advertise hybrid roles or mandatory office time, while other teams at the same employer may work remotely. The individual rows record the distinction. The board sample column still describes the initial bounded inventory pass.
+
+The next manageable batch covered ranks 41–50. It confirmed current Portugal data hiring at Inetum, Xpand IT, Dellent, Neotalent Conclusion, Volkswagen Group Digital Solutions Portugal and Unit4, but the observed vacancies were hybrid or did not explicitly grant fully remote work. Zühlke, Neotalent Conclusion, Unit4, Dashlane and Aiven publish useful flexibility or wellbeing policies; these employer claims still need corroboration for workload, overtime, on-call and travel. No employer was removed: weak or absent fully remote evidence is not sufficient by itself. Public indexed LinkedIn pages were used only as evidence; no automated LinkedIn feed access was attempted.
 
 ## Replacement shortlist checks
 
@@ -69,16 +71,16 @@ The follow-up on ranks 1–40 added direct Portugal-remote technical hiring evid
 | 38 | Celonis | Needs research | [Evidence](https://careers.celonis.com/join-us/open-positions) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 39 | KCS iT | Portugal remote evidence | [Evidence](https://jobpage.cvwarehouse.com/?companyGuid=488b6259-1e95-443a-aefc-c526c05b2d9a&job=405110&lang=pt-PT) | ok | Official data or data-platform listing identifies remote work and a Portugal location. |
 | 40 | Consort Group | Portugal hiring, remote unconfirmed | [Evidence](https://careers.consort-group.com/jobs/8819424-data-engineer) | partial | Official data hiring in Portugal. The reviewed listing did not establish fully remote work. |
-| 41 | Zühlke | Needs research | [Evidence](https://www.zuehlke.com/en/careers/locations/portugal) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. Work-life lead: Flexible scheduling in Portugal. |
-| 42 | Inetum | Needs research | [Evidence](https://www.inetum.com/global/en/careers/jobs.html) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 43 | Xpand IT | Needs research | [Evidence](https://xpand-it.com/pt-pt/carreiras/oportunidades-emprego/) | partial | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 44 | Dellent | Portugal hiring, remote unconfirmed | [Evidence](https://dellentconsulting.com/projetos/3199214410/data-engineer) | ok | Official data hiring in Portugal. The reviewed listing did not establish fully remote work. |
-| 45 | Neotalent Conclusion | Needs research | [Evidence](https://neotalentconclusion.com/en/careers/job-opportunities/) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 46 | Volkswagen Group Digital Solutions Portugal | Portugal hiring, remote unconfirmed | [Evidence](https://jobs.eu.lever.co/vwgds/5e74bf66-b39b-4ad3-9ef9-6077dc76f07b) | ok | Observed Portugal data role was hybrid. Seek a fully remote alternative from this employer. |
-| 47 | Unit4 | Needs research | [Evidence](https://careers.unit4.com/jobs) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 48 | Xebia | Needs research | [Evidence](https://xebia.com/careers/) | partial | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
-| 49 | Dashlane | Needs research | [Evidence](https://github.com/remoteintech/remote-jobs/blob/main/src/companies/dashlane.md) | ok | Historical community directory lead. Confirm the employer’s current country and remote-work policy directly. |
-| 50 | Aiven | Portugal remote evidence | [Evidence](https://aiven.io/careers) | partial | Advertises working remotely from anywhere, lists its Portuguese entity, and advertises flexible regular hours. Individual openings can be hybrid. Work-life lead: Flexible regular hours; hybrid options vary. |
+| 41 | Zühlke | Remote signal, confirm Portugal | [Evidence](https://www.zuehlke.com/en/careers/locations/portugal) | rate_limited | Portugal policy confirms flexible and condensed hours, flexi-time, hybrid work and a remote-work allowance. Fully remote Portugal hiring is not established; office attendance is team-specific. |
+| 42 | Inetum | Portugal hiring, remote unconfirmed | [Evidence](https://www.inetum.com/global/en/careers/ee0a70b7-1235-4758-87bc-d27be564d67a.html) | ok | Current Portugal Data Engineer role is an open-ended Lisbon contract with a 50% onsite, 50% remote model. |
+| 43 | Xpand IT | Portugal hiring, remote unconfirmed | [Evidence](https://xpand-it.com/en/find-opportunities/data-engineering/data-engineer/) | partial | Current Mid/Senior Data Engineer hiring is tied to Lisbon or Braga. No fully remote arrangement is stated; a separate recruiting vacancy specifies two office days per week. |
+| 44 | Dellent | Portugal hiring, remote unconfirmed | [Evidence](https://dellentconsulting.com/en/projects/3334488640/data-engineer) | ok | Current Portugal Data Engineer listing is hybrid in Aveiro. Other recent data roles are also hybrid; remote onboarding is not remote employment. |
+| 45 | Neotalent Conclusion | Remote signal, confirm Portugal | [Evidence](https://neotalentconclusion.com/en/careers/) | ok | Official policy allows onsite, hybrid or full-remote regimes depending on the client. Benefits advertise flexible work and work-life harmony, but each data vacancy needs confirmation. |
+| 46 | Volkswagen Group Digital Solutions Portugal | Portugal hiring, remote unconfirmed | [Evidence](https://jobs.eu.lever.co/vwgds/a5c685e2-89ff-4979-9bd6-c9dd70d8e0e7) | ok | Current AWS Data Engineer opening is hybrid in Lisbon or Porto. Flexible hours and a remote-friendly setup are positive work-life signals, not fully remote eligibility. |
+| 47 | Unit4 | Remote signal, confirm Portugal | [Evidence](https://careers.unit4.com/job?srpid=fece8270-3b37-4c06-9195-207abfc620de) | rate_limited | Current Lisbon Data Engineer role advertises remote-working opportunities, uncapped time off and company-wide wellbeing days, but does not explicitly confirm fully remote work. |
+| 48 | Xebia | Needs research | [Evidence](https://xebia.com/careers/) | ok | Official careers include Portugal and a healthy-balance principle, but the reviewed Data & AI inventory was hybrid or onsite outside Portugal. Seek a first-party Portugal-remote data vacancy. |
+| 49 | Dashlane | Portugal hiring, remote unconfirmed | [Evidence](https://www.dashlane.com/about/careers/life-at-dashlane) | ok | Dashlane confirms engineering and product hiring in Lisbon. Official policy offers flexible hours, hybrid work, flexible PTO and wellbeing days; fully remote Portugal eligibility is unconfirmed. |
+| 50 | Aiven | Portugal remote evidence | [Evidence](https://aiven.io/careers) | ok | Advertises remote work from anywhere, lists its Portuguese entity, and offers flexible regular hours. Individual openings can still be hybrid or country-restricted. |
 | 51 | Mews | Needs research | [Evidence](https://www.mews.com/en/careers) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |
 | 52 | Contentsquare | Remote signal, confirm Portugal | [Evidence](https://contentsquare.com/careers/) | ok | The careers source shows remote options. The available evidence does not establish remote data hiring from Portugal. |
 | 53 | Nexthink | Needs research | [Evidence](https://nexthink.com/company/careers/jobs) | ok | The bounded review surfaced no positive evidence of Portugal-compatible remote work. |

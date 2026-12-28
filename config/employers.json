@@ -2065,7 +2065,7 @@
   },
   {
     "rank": 41,
-    "name": "ZÃ¼hlke",
+    "name": "Zühlke",
     "careers_url": "https://www.zuehlke.com/en/careers/locations/portugal",
     "source_ref": "z-hlke",
     "origin": "CH",
@@ -2091,17 +2091,33 @@
     },
     "original_rank": 31,
     "coverage": "untracked",
-    "coverage_next_action": "Recheck healthy board to establish repeatability, then verify publication dates and LinkedIn channels.",
+    "coverage_next_action": "Workday is currently rate-limited in runtime checks. Keep the official board plus native LinkedIn Jobs and verified recruiter channels under review; do not treat this transient failure as no viable coverage.",
     "cadence_minutes": 60,
     "fit_evidence": [
       {
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://www.zuehlke.com/en/careers/locations/portugal",
+        "supports": "Portugal policy confirms flexible and condensed hours, flexi-time, hybrid work and a remote-work allowance. It does not establish fully remote Portugal hiring; team alignment and office attendance remain role-specific."
       }
     ],
-    "people": [],
-    "fit_review_due": "2027-01-23",
+    "people": [
+      {
+        "name": "Ana Patrícia Correia",
+        "profile": "https://pt.linkedin.com/in/ana-p-correia",
+        "role": "Talent Acquisition Lead",
+        "affiliation": "verified",
+        "evidence_url": "https://pt.linkedin.com/in/ana-p-correia",
+        "evidence_date": "2026-12-28",
+        "next_review": "2027-01-28",
+        "feed_access": "public indexed profile only; no unauthorized LinkedIn automation"
+      }
+    ],
+    "fit_review_due": "2027-01-28",
     "last_audit": {
       "date": "2026-12-23",
       "adapter": "workday",
@@ -2111,7 +2127,7 @@
       "complete_checks": 1,
       "checks": 1
     },
-    "coverage_review_due": "2026-12-30",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
       "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
@@ -2130,18 +2146,23 @@
     "origin": "FR",
     "id": "data-inetum",
     "original_rank": 32,
-    "coverage": "untracked",
-    "coverage_next_action": "Recheck healthy board to establish repeatability, then verify publication dates and LinkedIn channels.",
+    "coverage": "covered",
+    "coverage_next_action": "Official SmartRecruiters source is healthy in the latest runtime report. Verify publication dates and keep native LinkedIn Jobs as a secondary channel.",
     "cadence_minutes": 60,
     "fit_evidence": [
       {
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://www.inetum.com/global/en/careers/ee0a70b7-1235-4758-87bc-d27be564d67a.html",
+        "supports": "Current Portugal Data Engineer role is an open-ended contract in Lisbon with a 50% onsite, 50% remote hybrid model. This confirms data hiring but not fully remote work."
       }
     ],
     "people": [],
-    "fit_review_due": "2027-01-23",
+    "fit_review_due": "2027-01-28",
     "last_audit": {
       "date": "2026-12-23",
       "adapter": "smartrecruiters",
@@ -2151,7 +2172,7 @@
       "complete_checks": 1,
       "checks": 1
     },
-    "coverage_review_due": "2026-12-30",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
       "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
@@ -2178,10 +2199,26 @@
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://xpand-it.com/en/find-opportunities/data-engineering/data-engineer/",
+        "supports": "Current Mid/Senior Data Engineer hiring is explicitly tied to Lisbon or Braga offices. The posting does not confirm fully remote work; a separate recruiting role states a two-day office requirement, so remote fit remains uncertain and team-specific."
       }
     ],
-    "people": [],
-    "fit_review_due": "2027-01-23",
+    "people": [
+      {
+        "name": "Rita Simão",
+        "profile": "https://pt.linkedin.com/in/rita-sim%C3%A3o-a9a3a46a",
+        "role": "Talent Acquisition; current Data hiring author",
+        "affiliation": "verified",
+        "evidence_url": "https://pt.linkedin.com/in/rita-sim%C3%A3o-a9a3a46a",
+        "evidence_date": "2026-12-28",
+        "next_review": "2027-01-28",
+        "feed_access": "public indexed profile only; no unauthorized LinkedIn automation"
+      }
+    ],
+    "fit_review_due": "2027-01-28",
     "last_audit": {
       "date": "2026-12-23",
       "adapter": "career_site",
@@ -2191,7 +2228,7 @@
       "complete_checks": 0,
       "checks": 1
     },
-    "coverage_review_due": "2026-12-30",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
       "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
@@ -2209,18 +2246,23 @@
       "budget_seconds": 90
     },
     "original_rank": 34,
-    "coverage": "untracked",
-    "coverage_next_action": "Investigate partial on official source, review employer-linked alternatives, LinkedIn Jobs and recruiter channels; recheck before replacement. Audit official page for linked ATS or structured vacancy inventory; browser fallback is independent.",
+    "coverage": "covered",
+    "coverage_next_action": "Employer-owned vacancy API is healthy in the latest runtime report. Verify sustained publication dates and keep LinkedIn Jobs as a secondary channel.",
     "cadence_minutes": 60,
     "fit_evidence": [
       {
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://dellentconsulting.com/en/projects/3334488640/data-engineer",
+        "supports": "Current Portugal Data Engineer listing is hybrid in Aveiro. Other recent data listings are also hybrid; remote onboarding is not evidence of fully remote employment."
       }
     ],
     "people": [],
-    "fit_review_due": "2027-01-23",
+    "fit_review_due": "2027-01-28",
     "last_audit": {
       "date": "2026-12-23",
       "adapter": "career_site",
@@ -2230,7 +2272,7 @@
       "complete_checks": 0,
       "checks": 1
     },
-    "coverage_review_due": "2026-12-30",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
       "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
@@ -2251,18 +2293,49 @@
     },
     "id": "data-neotalent-conclusion",
     "original_rank": 35,
-    "coverage": "untracked",
-    "coverage_next_action": "Investigate network_error on official source, review employer-linked alternatives, LinkedIn Jobs and recruiter channels; recheck before replacement.",
+    "coverage": "covered",
+    "coverage_next_action": "Official vacancy source recovered and is healthy in the latest runtime report. Verify publication dates and keep recruiter/LinkedIn channels secondary.",
     "cadence_minutes": 60,
     "fit_evidence": [
       {
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://neotalentconclusion.com/en/careers/",
+        "supports": "Official policy says working regime depends on the client and may be onsite, hybrid or full remote. Portugal data hiring is current, but fully remote eligibility must be verified vacancy by vacancy."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://neotalentconclusion.com/en/careers/benefits/",
+        "supports": "Official benefits page advertises a responsive work policy and work-life harmony. This is a positive work-life signal, not proof of manageable workload or limited overtime."
       }
     ],
-    "people": [],
-    "fit_review_due": "2027-01-23",
+    "people": [
+      {
+        "name": "Eliana Vieira",
+        "profile": "https://pt.linkedin.com/jobs/view/data-engineer-at-neotalent-conclusion-4473792979",
+        "role": "IT Talent Acquisition Consultant; Data Engineer job author",
+        "affiliation": "verified",
+        "evidence_url": "https://pt.linkedin.com/jobs/view/data-engineer-at-neotalent-conclusion-4473792979",
+        "evidence_date": "2026-12-28",
+        "next_review": "2027-01-28",
+        "feed_access": "public LinkedIn Jobs evidence only; no unauthorized LinkedIn automation"
+      },
+      {
+        "name": "Helena Félix",
+        "profile": "https://pt.linkedin.com/company/neotalentconclusion",
+        "role": "Head of Talent Acquisition, Conclusion Iberia",
+        "affiliation": "verified",
+        "evidence_url": "https://pt.linkedin.com/company/neotalentconclusion",
+        "evidence_date": "2026-12-28",
+        "next_review": "2027-01-28",
+        "feed_access": "public company-page evidence only; no unauthorized LinkedIn automation"
+      }
+    ],
+    "fit_review_due": "2027-01-28",
     "last_audit": {
       "date": "2026-12-23",
       "adapter": "html",
@@ -2272,7 +2345,7 @@
       "complete_checks": 0,
       "checks": 1
     },
-    "coverage_review_due": "2026-12-30",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
       "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
@@ -2294,18 +2367,23 @@
       "budget_seconds": 90
     },
     "original_rank": 36,
-    "coverage": "untracked",
-    "coverage_next_action": "Recheck healthy board to establish repeatability, then verify publication dates and LinkedIn channels.",
+    "coverage": "covered",
+    "coverage_next_action": "Official Lever board is healthy in the latest runtime report. Verify publication dates and keep native LinkedIn Jobs as a secondary channel.",
     "cadence_minutes": 60,
     "fit_evidence": [
       {
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://jobs.eu.lever.co/vwgds/a5c685e2-89ff-4979-9bd6-c9dd70d8e0e7",
+        "supports": "Current AWS Data Engineer opening is full-time hybrid in Lisbon or Porto. It advertises flexible hours and a remote-friendly team setup, but does not permit fully remote Portugal work."
       }
     ],
     "people": [],
-    "fit_review_due": "2027-01-23",
+    "fit_review_due": "2027-01-28",
     "last_audit": {
       "date": "2026-12-23",
       "adapter": "lever",
@@ -2315,7 +2393,7 @@
       "complete_checks": 1,
       "checks": 1
     },
-    "coverage_review_due": "2026-12-30",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
       "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
@@ -2336,17 +2414,32 @@
     "id": "data-unit4",
     "original_rank": 37,
     "coverage": "untracked",
-    "coverage_next_action": "Investigate blocked on official source, review employer-linked alternatives, LinkedIn Jobs and recruiter channels; recheck before replacement.",
+    "coverage_next_action": "Official source is currently rate-limited in runtime checks. Keep the employer careers page, native LinkedIn Jobs and verified official recruiter channel under review; do not treat this transient failure as no viable coverage.",
     "cadence_minutes": 60,
     "fit_evidence": [
       {
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://careers.unit4.com/job?srpid=fece8270-3b37-4c06-9195-207abfc620de",
+        "supports": "Current Data Engineer role is located in Lisbon and advertises remote-working opportunities, uncapped time off and company-wide wellbeing days. The listing does not explicitly confirm a fully remote arrangement."
       }
     ],
-    "people": [],
-    "fit_review_due": "2027-01-23",
+    "people": [
+      {
+        "name": "Muflihah Dewi",
+        "profile": "https://careers.unit4.com/talent-acquisition-team",
+        "role": "Global Recruiter for R&D, Cloud and Portugal roles",
+        "affiliation": "verified",
+        "evidence_url": "https://careers.unit4.com/talent-acquisition-team",
+        "evidence_date": "2026-12-28",
+        "next_review": "2027-01-28"
+      }
+    ],
+    "fit_review_due": "2027-01-28",
     "last_audit": {
       "date": "2026-12-23",
       "adapter": "html",
@@ -2356,7 +2449,7 @@
       "complete_checks": 0,
       "checks": 1
     },
-    "coverage_review_due": "2026-12-30",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
       "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
@@ -2374,18 +2467,23 @@
     "origin": "NL",
     "id": "data-xebia",
     "original_rank": 38,
-    "coverage": "untracked",
-    "coverage_next_action": "Recheck healthy board to establish repeatability, then verify publication dates and LinkedIn channels.",
+    "coverage": "covered",
+    "coverage_next_action": "Official Recruitee source is healthy in the latest runtime report. Verify publication dates and Portugal-specific openings; keep native LinkedIn Jobs secondary.",
     "cadence_minutes": 60,
     "fit_evidence": [
       {
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://xebia.com/careers/",
+        "supports": "Official careers page has a Portugal hiring section and a people-first balance principle, but the current Data & AI inventory reviewed was hybrid or onsite outside Portugal. Fully remote Portugal data eligibility remains unconfirmed."
       }
     ],
     "people": [],
-    "fit_review_due": "2027-01-23",
+    "fit_review_due": "2027-01-28",
     "last_audit": {
       "date": "2026-12-23",
       "adapter": "recruitee",
@@ -2395,7 +2493,7 @@
       "complete_checks": 1,
       "checks": 1
     },
-    "coverage_review_due": "2026-12-30",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
       "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
@@ -2413,18 +2511,23 @@
     "origin": "FR",
     "id": "data-dashlane",
     "original_rank": 39,
-    "coverage": "untracked",
-    "coverage_next_action": "Recheck healthy board to establish repeatability, then verify publication dates and LinkedIn channels.",
+    "coverage": "covered",
+    "coverage_next_action": "Official Greenhouse source is healthy in the latest runtime report. Verify publication dates and Portugal-specific technical openings; keep native LinkedIn Jobs secondary.",
     "cadence_minutes": 60,
     "fit_evidence": [
       {
         "date": "2026-12-23",
         "source": "Initial employer watchlist",
         "supports": "Starting priority; salary and work conditions remain vacancy-specific."
+      },
+      {
+        "date": "2026-12-28",
+        "source": "https://www.dashlane.com/about/careers/life-at-dashlane",
+        "supports": "Official policy advertises flexible hours, hybrid work, flexible PTO and four company-wide wellbeing days. Dashlane confirms active engineering and product hiring in Lisbon, but fully remote Portugal work is not established."
       }
     ],
     "people": [],
-    "fit_review_due": "2027-01-23",
+    "fit_review_due": "2027-01-28",
     "last_audit": {
       "date": "2026-12-23",
       "adapter": "greenhouse",
@@ -2434,7 +2537,7 @@
       "complete_checks": 1,
       "checks": 1
     },
-    "coverage_review_due": "2026-12-30",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
       "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."
@@ -2455,8 +2558,8 @@
     },
     "id": "data-aiven",
     "original_rank": 40,
-    "coverage": "untracked",
-    "coverage_next_action": "Recheck healthy board to establish repeatability, then verify publication dates and LinkedIn channels.",
+    "coverage": "covered",
+    "coverage_next_action": "Official careers source is healthy in the latest runtime report. Verify publication dates and role-level country restrictions; keep native LinkedIn Jobs secondary.",
     "cadence_minutes": 60,
     "fit_evidence": [
       {
@@ -2471,7 +2574,7 @@
       }
     ],
     "people": [],
-    "fit_review_due": "2027-01-23",
+    "fit_review_due": "2027-01-28",
     "last_audit": {
       "date": "2026-12-23",
       "adapter": "html",
@@ -2481,7 +2584,7 @@
       "complete_checks": 1,
       "checks": 1
     },
-    "coverage_review_due": "2026-12-30",
+    "coverage_review_due": "2027-01-04",
     "linkedin_jobs": {
       "status": "not mapped",
       "next_action": "Verify exact company Jobs tab and permitted access; no automated cadence established."

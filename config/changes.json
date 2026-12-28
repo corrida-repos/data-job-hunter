@@ -356,5 +356,33 @@
     "affiliation": "retired",
     "source": "https://www.linkedin.com/in/corinna-catalano",
     "reason": "Indexed current employer is eyeo while older activity refers to Paddle; exclude from Paddle watch."
+  },
+  {
+    "date": "2026-12-28",
+    "action": "weekly_fit_review",
+    "company": "Ranks 41-50",
+    "reason": "Reviewed Portugal-remote eligibility and work-life evidence in a manageable batch. Confirmed several hybrid Portugal data roles and useful flexibility policies; no removal was justified by absence of fully remote evidence alone.",
+    "source": "docs/remote-employer-fit-audit.md"
+  },
+  {
+    "date": "2026-12-28",
+    "action": "coverage_promote",
+    "company": "Inetum; Dellent; Neotalent Conclusion; Volkswagen Group Digital Solutions Portugal; Xebia; Dashlane; Aiven",
+    "reason": "Latest release coverage report shows healthy official sources after initial repeatability or recovery checks. Zühlke and Unit4 remain untracked because their current runtime checks are rate-limited; Xpand IT remains partial.",
+    "source": "https://github.com/corrida-repos/data-job-hunter/releases/download/hunter-state/coverage.md"
+  },
+  {
+    "date": "2026-12-28",
+    "action": "review_person",
+    "company": "Zühlke; Xpand IT; Neotalent Conclusion; Unit4",
+    "reason": "Added current public recruiter or talent-lead evidence with dated affiliation checks. LinkedIn evidence was limited to public indexed pages and native Jobs pages; no unauthorized feed automation was used.",
+    "source": "docs/remote-employer-fit-audit.md"
+  },
+  {
+    "date": "2026-12-28",
+    "action": "correct_name",
+    "company": "Zühlke",
+    "reason": "Corrected a mojibake display name while preserving the employer ID, source mapping, logo and historical assets.",
+    "source": "https://www.zuehlke.com/en/careers/locations/portugal"
   }
 ]
