@@ -32,7 +32,7 @@ class Pilot(unittest.TestCase):
         self.temp.cleanup()
 
     def job(self, **kw):
-        return Job('pilot','Pilot','Data Engineer',self.url,description=kw.pop('description','Build data pipelines. Remote in Portugal.'),**kw)
+        return Job('pilot','Pilot',kw.pop('title','Data Engineer'),self.url,description=kw.pop('description','Build data pipelines. Remote in Portugal.'),**kw)
 
     def test_social_first_and_official_duplicate(self):
         post={'profile':self.company['people'][0]['profile'],'author':'Pilot Recruiter','url':'https://www.linkedin.com/posts/pilot_activity-123','text':'We are hiring a Data Engineer. Remote in Portugal.','role':'Data Engineer','publication_verified':True,'published_at':utcnow().isoformat(),'publication_evidence':'Reviewed LinkedIn post timestamp','application_links':[self.url+'?utm_source=linkedin']}
@@ -290,9 +290,75 @@ class Pilot(unittest.TestCase):
         self.assertIsNone(experience_requirement(
             'Requirements: up to six years of experience.'))
 
-    def test_salary_threshold_overlap_is_unknown(self):
-        job=self.job(description='Portugal annual base salary €50k to €70k per year. Remote in Portugal.')
-        self.assertIn('Portugal base salary',self.role.evaluate(job)['unknown'])
+    def test_pay_excludes_only_an_explicit_upper_limit_below_50000(self):
+        for salary in ('Annual salary in Portugal: €49k.','Portugal annual base salary: €38k–€49k.',
+                       'Annual salary in Portugal: up to €49k.',
+                       'Salário anual em Portugal: 40.000 a 49.000 €.',
+                       'Annual base salary in Portugal: €49k + bonus.'):
+            with self.subTest(salary=salary):
+                result=self.role.evaluate_with_reasons(self.job(description=salary))
+                self.assertEqual(result['reasons'],['salary-below-base'])
+
+        for salary in ('','Portugal annual base salary: €50k.',
+                       'Portugal annual base salary: €45k–€50k.',
+                       'Annual salary in Portugal starting from €45k.',
+                       'Annual total compensation in Portugal: €45k.'):
+            with self.subTest(salary=salary):
+                result=self.role.evaluate(self.job(description=salary))
+                self.assertIsNotNone(result)
+                self.assertNotIn('Portugal base salary',result['unknown'])
+
+    def test_unfamiliar_tool_filter_counts_distinct_required_families(self):
+        for clause in (
+            'Strong experience with Databricks and Kafka.',
+            'Requirements:\nBigQuery and dbt.',
+            'Requisitos obrigatórios:\nAzure Data Factory e Google Cloud Dataflow.',
+            'Build data pipelines with Databricks and operate Kafka integrations.',
+            'Experience with at least two of Snowflake, Kafka, or dbt.',
+            'Kafka is required. Experience with Databricks or Snowflake.',
+            'Kafka is required. Snowflake and dbt are required, and Kafka is optional.',
+            'Requirements: Databricks and Snowflake, dbt is optional.',
+        ):
+            with self.subTest(clause=clause):
+                job=self.job(description='Remote in Portugal. '+clause)
+                self.assertEqual(self.role.evaluate_with_reasons(job)['reasons'],
+                                 ['multiple-unfamiliar-tools'])
+
+    def test_unfamiliar_tool_filter_allows_optional_and_alternative_tools(self):
+        for clause in (
+            'Databricks or Snowflake is required.',
+            'Requirements: Kafka and familiarity with AWS or Azure.',
+            'Requirements: Kafka and experience with AWS, Azure or GCP.',
+            'Experience with one of Databricks, Snowflake, and Kafka is required.',
+            'Kafka is required. Experience with Databricks, Kafka, or dbt.',
+            'Databricks is required. Nice to have:\nKafka and dbt.',
+            'Databricks is required. Our stack:\nKafka, Snowflake and dbt.',
+            'Experience with Databricks and preferably Snowflake.',
+            'Experience with Databricks, Snowflake and Kafka preferred.',
+            'Requirements: GCP, BigQuery, Dataflow and Cloud Pub/Sub.',
+            'Requirements: Azure, Azure Data Factory and Synapse.',
+            'Requirements: Azure Databricks.',
+            'Our other teams use Databricks, Snowflake and dbt.',
+        ):
+            with self.subTest(clause=clause):
+                job=self.job(description='Remote in Portugal. '+clause)
+                self.assertIsNotNone(self.role.evaluate(job))
+
+    def test_staff_and_principal_titles_still_use_vacancy_requirements(self):
+        for title in ('Staff Data Engineer','Principal Data Engineer'):
+            with self.subTest(title=title):
+                self.assertIsNotNone(self.role.evaluate(self.job(title=title)))
+                job=self.job(title=title,description='At least 5 years of experience.')
+                self.assertEqual(self.role.evaluate_with_reasons(job)['reasons'],
+                                 ['experience-over-maximum'])
+
+    def test_adjacent_architect_role_requires_evidence_of_data_delivery(self):
+        title='Hamburg Consultant Solution Architect Cloud Native & Automation'
+        job=self.job(title=title,description='',detail_ok=False)
+        self.assertEqual(self.role.evaluate_with_reasons(job)['reasons'],['role-scope'])
+        job=self.job(title='Cloud Solution Architect',
+                     description='Design data pipelines. Work remotely from Portugal.')
+        self.assertIsNotNone(self.role.evaluate(job))
 
     def test_outside_origin(self):
         self.assertIsNone(self.role.evaluate(self.job(metadata={'origin':'US'})))
@@ -333,7 +399,7 @@ class Pilot(unittest.TestCase):
 
     def test_structured_salary_and_no_talent_pool(self):
         self.assertFalse(self.role.family('Talent Pool: Data Engineer'))
-        job=self.job(location='Portugal',metadata={'compensation':{'compensationTiers':[{'title':None,'components':[{'compensationType':'Salary','interval':'1 YEAR','currencyCode':'EUR','minValue':35000,'maxValue':50000}]}]}})
+        job=self.job(location='Portugal',metadata={'compensation':{'compensationTiers':[{'title':None,'components':[{'compensationType':'Salary','interval':'1 YEAR','currencyCode':'EUR','minValue':35000,'maxValue':49000}]}]}})
         self.assertIsNone(self.role.evaluate(job))
 
     def test_test_notification_requires_topic(self):

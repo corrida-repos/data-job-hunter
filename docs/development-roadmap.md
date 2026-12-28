@@ -59,6 +59,8 @@ Last updated 2026-12-27 UTC. The completion gate is a currently observed qualify
 
 ## P2 · Retrieval quality
 
+- [x] Apply the €50,000 explicit Portugal annual salary floor. Keep vacancies eligible when pay is unavailable or the advertised range reaches €50,000. Allow Staff and Principal titles under the same vacancy criteria. Screen Databricks, Snowflake, Kafka, dbt, Google Cloud and Azure as six tool families, and require scope evidence before alerting on adjacent titles. Offline regressions cover the salary boundaries, mandatory and optional tools, choices between tools and a Bechtle Cloud Solution Architect title with missing details.
+- [ ] Reevaluate the employer ranking using dated evidence of work-life balance and remote data hiring open to candidates based in Portugal. Track source health separately.
 - [ ] Review publicly verifiable in-house recruiting authors and employer-mapped LinkedIn Jobs sources. Use permitted public search and reviewed ingestion.
 - [x] Apply the existing four-year experience ceiling to explicit small numbers written in English and Portuguese. Fixtures cover mandatory minimums, ranges using the lower endpoint, and preferred experience that does not count as mandatory.
 - [x] Verify optional six-year experience wording in English and Portuguese. Offline regressions cover “up to,” explicitly preferred or preferential wording, and a separate mandatory requirement after an optional clause. The lower endpoint remains the required range value, and explicit mandatory minimums above four years remain rejected.

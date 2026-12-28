@@ -39,6 +39,13 @@ ntfy supports free HTTP publication and phone/browser subscriptions. Its hosted 
 
 ## Expansion and maintenance
 
+Give the most weight in employer ranking to two kinds of evidence:
+
+- **Work-life balance.** Look for flexible hours, manageable workload, and limited routine overtime, on-call, travel and compulsory office attendance. Use specific employer policies and corroborated employee reports. Record sparse or conflicting evidence as uncertain.
+- **Portugal-compatible remote data hiring.** Prefer recent official data engineering vacancies that explicitly allow employees to work remotely from Portugal. A general remote policy leaves Portugal eligibility uncertain unless the employer or a vacancy confirms it.
+
+Use the strongest dated evidence on both priorities for rank and replacement decisions. Treat tool requirements and the salary floor as vacancy-level checks. Track source health separately and use it to prioritize coverage repairs.
+
 1. Rebenchmark the priority sources in the cloud. Measure scheduled/start/end times and determine achieved intervals by source.
 2. Expand the initial 176-company watchlist toward 200 with evidence-backed candidates, excluding previously removed companies unless new evidence justifies reconsideration.
 3. Audit every employer's official board mapping, source health, date evidence, LinkedIn jobs and possible hiring authors. Preserve gaps, schedule fixes and separate coverage from fit.

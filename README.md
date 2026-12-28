@@ -15,6 +15,10 @@ PYTHONPATH=src python -m job_hunter.coverage
 
 A currently observed vacancy can qualify for its first ntfy alert if it passes screening and its identity has no recorded ntfy acknowledgement. Previous sightings alone do not rule it out. Closed and future-dated vacancies, and vacancies verifiably published more than 48 hours ago, are excluded. Unverified publication dates can qualify, with first discovery shown separately. The scanner reconciles the current run's observations before sending its picks.
 
+The pay screen excludes an explicit Portugal annual salary below €50,000 when the entire stated range falls below that amount. Missing salary and ranges that reach €50,000 can qualify. Staff and Principal titles can qualify under the same vacancy criteria. Adjacent roles such as Cloud or Solution Architect need evidence of hands-on data delivery.
+
+The tool screen excludes vacancies that clearly require or center on at least two of these families: Databricks, Snowflake, Kafka, dbt, Google Cloud, and Azure. Services in the same cloud family count once. Optional mentions and a choice between tools do not count as simultaneous requirements.
+
 The `--send` flag enables delivery to `NTFY_TOPIC`. A run without this flag records observations without sending anything. All sources write their individual status, elapsed time and coverage evidence, including zero-vacancy successful checks. State lives in `state/hunter.sqlite3`. To enable the limited browser renderer, install Playwright and use a local Chrome/Chromium executable.
 
 ### Test notification in GitHub Actions
@@ -46,6 +50,6 @@ The encrypted SQLite snapshot is uploaded to the `hunter-state` release after ea
 - [Pilot outcomes](docs/pilot-results.md)
 - [Research and implementation plan](docs/research.md)
 
-The watchlist is ranked independently from source coverage. `config/employers.json` holds active employers and review dates; `config/excluded.json` preserves exclusions, `config/shortlist.json` stores replacements, and `config/changes.json` logs decisions. The weekly research automation checks source health and author affiliation and conducts wider market ranking review monthly. An evidence-based maintenance decision can also be applied locally with `python -m job_hunter.maintenance --event path.json`.
+Employer ranking prioritizes evidence of work-life balance and remote data hiring open to people based in Portugal. Source coverage is tracked separately. `config/employers.json` holds active employers and review dates, `config/excluded.json` preserves exclusions, `config/shortlist.json` stores replacements, and `config/changes.json` logs decisions. The weekly research automation checks source health and author affiliation and reviews employer rankings monthly. Apply a dated maintenance decision locally with `python -m job_hunter.maintenance --event path.json`.
 
 Verified hiring announcements can be entered via the [reviewed inbox](inbox/README.md) using the same assessment and durable outbox. Automated personal LinkedIn feed access remains unresolved. Source-specific failures and missing evidence are visible in the coverage report.
