@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urljoin, urlsplit, unquote, urlencode
 from lxml import etree, html
 
 from .fetchers import Fetcher, require_list, with_query
-from .htmlutil import document, from_schema, jsonld_nodes, norm, plain
+from .htmlutil import apply_visible_workplace, document, from_schema, jsonld_nodes, norm, plain
 from .http import FetchError
 from .models import canonical_url
 from .posting_dates import enrich_dates
@@ -754,7 +754,8 @@ class DataFetcher(Fetcher):
                 continue
             self.details += 1
             try:
-                nodes = jsonld_nodes(self.read(location))
+                body = self.read(location)
+                nodes = jsonld_nodes(body)
             except FetchError as error:
                 if error.kind in {'budget_exceeded', 'rate_limited', 'blocked',
                                   'robots_denied', 'robots_unavailable'}:
@@ -768,6 +769,7 @@ class DataFetcher(Fetcher):
                 self.partial('Some SAP vacancy pages lack a matching JobPosting')
                 continue
             job = from_schema(self.c, matching[0], location)
+            apply_visible_workplace(job, document(body))
             job.url = expected
             job.source_id = identity
             job.metadata['date_page_checked'] = True
@@ -795,6 +797,8 @@ class DataFetcher(Fetcher):
                 if not schema.get('url'):
                     continue
                 job = from_schema(self.c, schema, url)
+                if canonical_url(job.url) == canonical_url(url):
+                    apply_visible_workplace(job, doc)
                 if job.url not in seen and self.wanted(job.title):
                     self.r.jobs.append(job)
                 seen.add(job.url)

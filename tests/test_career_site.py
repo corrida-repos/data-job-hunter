@@ -229,6 +229,7 @@ class CareerSite(unittest.TestCase):
                  "description":"Design and build data pipelines and document integrations for the teams operating the platform across Europe."}
                 </script>
                 <main>
+                    <h1>IT Solution Architect (m/f/d)</h1>
                     <div class="article__content__view__field">
                         <div class="article__content__view__field__label">Work mode</div>
                         <div class="article__content__view__field__value">Office/Site only</div>
@@ -240,8 +241,45 @@ class CareerSite(unittest.TestCase):
         client.text.side_effect = lambda url, **kwargs: pages[url]
         roles = DataRoles()
         job, = DataFetcher(client, roles).fetch(company).jobs
-        self.assertEqual(job.workplace, 'Office/Site only')
+        self.assertEqual(job.workplace, 'onsite')
         self.assertEqual(roles.evaluate_with_reasons(job)['reasons'], ['workplace-exclusion'])
+
+    def test_shared_detail_parser_uses_job_scoped_work_mode_fields(self):
+        listing = 'https://careers.example.com/jobs'
+        detail = listing + '/data-engineer'
+        company = {'id': 'fixture', 'name': 'Fixture', 'careers_url': listing,
+                   'source': {'adapter': 'career_site'}}
+        schema = '''<script type="application/ld+json">
+            {"@type":"JobPosting","title":"Data Engineer",
+             "description":"Build and maintain data pipelines and document integrations for teams operating the company data platform."}
+            </script>'''
+        for field, mode in (
+            ('<dl><dt>Modalidade de trabalho</dt><dd>Presencial</dd></dl>', 'onsite'),
+            ('<table><tr><th>Workplace type</th><td>On-site</td></tr></table>', 'onsite'),
+            ('<p><strong>Work arrangement:</strong> Fully remote</p>', 'remote'),
+            ('<p>Work mode: Hybrid</p>', 'hybrid'),
+            ('<p>Work mode: Hybrid</p><p>Work mode: Remote</p>', 'unknown'),
+            ('<p>Work mode: Hybrid or Remote</p>', 'unknown'),
+            ('<div><p hidden>Work mode: Office only</p></div>', 'unknown'),
+            ('<aside><p>Work mode: Office only</p></aside>', 'unknown'),
+        ):
+            with self.subTest(field=field):
+                client = Mock()
+                pages = {
+                    listing: f'<a href="{detail}">Data Engineer</a>',
+                    detail: schema + f'''
+                        <main>
+                            <article><h1>Data Engineer</h1>{field}</article>
+                            <article><h2>Other jobs</h2><p>Work mode: Office only</p></article>
+                        </main>
+                    ''',
+                }
+                client.text.side_effect = lambda url, **kwargs: pages[url]
+                roles = DataRoles()
+                job, = DataFetcher(client, roles).fetch(company).jobs
+                self.assertEqual(job.workplace, mode)
+                expected_reasons = ['workplace-exclusion'] if mode == 'onsite' else []
+                self.assertEqual(roles.evaluate_with_reasons(job)['reasons'], expected_reasons)
 
     def test_sap_sitemap_counts_unique_vacancies_and_ignores_lastmod(self):
         host = 'https://jobs.sap.com'
@@ -267,7 +305,8 @@ class CareerSite(unittest.TestCase):
             ''',
         }
         pages[second] = (pages[detail].replace(detail, second).replace("REF-123", "REF-456")
-                         .replace('"title":', '"datePosted":"2026-12-24","title":'))
+                         .replace('"title":', '"datePosted":"2026-12-24","title":')
+                         + '<main><h1>Data Engineer</h1><p>Work mode: Office only</p></main>')
         client = Mock()
         client.text.side_effect = lambda url, **kwargs: pages[url]
         source = {'id': 'sap-fixture', 'name': 'SAP', 'careers_url': listing,
@@ -278,6 +317,7 @@ class CareerSite(unittest.TestCase):
         self.assertEqual(result.source_urls, [sitemap, detail, second])
         self.assertEqual([job.source_id for job in result.jobs], ['123', '456'])
         self.assertEqual([job.posted_at for job in result.jobs], [None, '2026-12-24'])
+        self.assertEqual([job.workplace for job in result.jobs], ['unknown', 'onsite'])
         self.assertEqual([job.metadata['requisition_id'] for job in result.jobs],
                          ['REF-123', 'REF-456'])
 

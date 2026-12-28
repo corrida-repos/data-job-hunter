@@ -11,7 +11,7 @@ from urllib.parse import urljoin, urlsplit, urlencode, parse_qsl, urlunsplit, un
 from lxml import html, etree
 from .models import Job, FetchResult, canonical_url, parse_date, utcnow
 from datetime import timedelta
-from .htmlutil import plain, document, jsonld_nodes, from_schema, enrich_job, norm
+from .htmlutil import apply_visible_workplace, plain, document, jsonld_nodes, from_schema, enrich_job, norm
 from .http import FetchError
 
 
@@ -119,12 +119,6 @@ class Fetcher:
             if self.s.get('detail_title_xpath'):
                 nodes = document(body).xpath(self.s['detail_title_xpath'])
                 if nodes: job.title = ' '.join(nodes[0].text_content().split())
-            if self.s.get('detail_workplace_xpath'):
-                nodes = document(body).xpath(self.s['detail_workplace_xpath'])
-                if len(nodes) == 1:
-                    work_mode = ' '.join(nodes[0].text_content().split())
-                    if work_mode:
-                        job.workplace = work_mode
             if not job.detail_ok or len(job.description)<60:
                 self.partial('Some candidate descriptions could not be extracted')
                 job.metadata['detail_error'] = 'No recognizable full job description'
@@ -550,6 +544,7 @@ class Fetcher:
                         j.metadata['detail_error']='Matching JobPosting missing'
                     else:
                         j=from_schema(self.c,valid[0],url)
+                        apply_visible_workplace(j, d)
                         if identity:j.source_id=identity.group(1)
                         j.detail_ok=len(j.description)>60
                         if not j.detail_ok:self.partial('Some sitemap descriptions are incomplete')
@@ -654,6 +649,7 @@ class Fetcher:
                 # Keep the provider's listing timestamp separate from original publication.
                 job.metadata['pcsx_posted_ts']=data.get('postedTs')
                 job.evidence.extend([job.url,detail_url])
+            apply_visible_workplace(job, document(body))
             if not self.pcsx_full_description(job.description):
                 raise FetchError('PCSX full job description missing','schema_changed')
             job.detail_ok=True
@@ -739,6 +735,8 @@ class Fetcher:
                 # Ignore a generic company page that accidentally embeds unrelated cards.
                 j=from_schema(self.c,node,url)
                 if not j.title or j.url in seenjobs:continue
+                if canonical_url(j.url) == canonical_url(url):
+                    apply_visible_workplace(j, d)
                 seenjobs.add(j.url);self.r.discovered+=1;page_jobs+=1
                 if self.wanted(j.title):self.r.jobs.append(j)
             for a in d.xpath(self.s.get('link_xpath', '//a[@href]')):

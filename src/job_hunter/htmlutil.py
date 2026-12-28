@@ -6,8 +6,55 @@ from urllib.parse import urljoin
 from lxml import html, etree
 from .models import Job, parse_date
 
+ONSITE_ONLY = re.compile(
+    r'\b(?:on.?site only|(?:in[ -])?office(?:\s*/\s*site)? only|fully (?:on.?site|in[ -]office))\b')
+ONSITE_MODES = {'onsite', 'on-site', 'on site', 'in-office', 'in office', 'office', 'site only', 'presencial'}
+WORK_MODE_LABELS = {
+    'work mode', 'workplace type', 'work arrangement', 'work model',
+    'modalidade de trabalho', 'regime de trabalho',
+}
+
 def norm(s):
     return " ".join("".join(c for c in unicodedata.normalize("NFKD", str(s)) if not unicodedata.combining(c)).lower().split())
+
+def workplace_mode(value):
+    value = norm(value)
+    if value in ONSITE_MODES or ONSITE_ONLY.fullmatch(value):
+        return 'onsite'
+    if value in {'remote', 'fully remote', 'remote only', '100% remote', 'remoto', '100% remoto'}:
+        return 'remote'
+    if value in {'hybrid', 'hibrido', 'hybrid (remote/office)'}:
+        return 'hybrid'
+    return None
+
+def apply_visible_workplace(job, doc):
+    """Read an unambiguous work-mode field in the section belonging to this role."""
+    title = norm(job.title)
+    headings = [node for node in doc.xpath('//h1|//h2|//h3|//h4|//*[@itemprop="title"]')
+                if norm(node.text_content()) == title]
+    if not title or len(headings) != 1 or workplace_mode(job.workplace) == 'onsite':
+        return
+    sections = headings[0].xpath('ancestor::*[self::article or self::section or self::main or @role="main"][1]')
+    if not sections:
+        return
+    modes = set()
+    fields = sections[0].xpath('.//dt|.//th|.//td|.//p|.//span|.//strong|.//b|.//div[not(.//div)]')
+    for field in fields:
+        label, _, value = field.text_content().partition(':')
+        if norm(label) not in WORK_MODE_LABELS:
+            continue
+        if field.xpath('ancestor-or-self::*[self::aside or self::nav or self::footer or self::a or '
+                       '@hidden or @aria-hidden="true"] | .//*[@hidden or @aria-hidden="true"]'):
+            continue
+        value = value.strip() or (field.tail or '').strip(' :\t\r\n')
+        if not value:
+            siblings = field.xpath('following-sibling::*[1][not(@hidden or @aria-hidden="true")]')
+            value = siblings[0].text_content() if siblings else ''
+        mode = workplace_mode(value)
+        if mode:
+            modes.add(mode)
+    if len(modes) == 1:
+        job.workplace = modes.pop()
 
 def document(body):
     try:
@@ -117,11 +164,11 @@ def enrich_job(job, body, url, body_xpath=None):
         if loc:job.location=loc
         if micro('addressCountry'):job.countries=[micro('addressCountry')]
     if not job.description:
-        d = document(body)
         nodes = d.xpath(body_xpath) if body_xpath else d.xpath("//main|//article|//*[contains(@class,'job-description')]|//*[contains(@class,'jobDescription')]|//*[contains(@class,'jobdescription')]")
         if nodes:
             job.description = plain(html.tostring(nodes[0], encoding="unicode"))
             job.detail_ok = len(job.description) > 100
+    apply_visible_workplace(job, d)
     if url not in job.evidence: job.evidence.append(url)
     from .posting_dates import enrich_dates
     enrich_dates(job, body, url)

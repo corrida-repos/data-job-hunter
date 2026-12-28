@@ -4,6 +4,8 @@ Audit date 2026-12-26 UTC · [Reviewed revision](https://github.com/corrida-repo
 
 ## Assignment
 
+For an owner-reported bug, follow the [reported-error procedure in the development roadmap](development-roadmap.md#responding-to-reported-errors). Check whether the root cause affects other employers or ATS feeds and add a regression for a second layout or source when it does.
+
 Owner update: **up to 60 minutes from publication to retrieval is acceptable.** Earlier retrieval is fine. Prefer broad hourly coverage over repeated five-minute polling of a few boards. Keep the 48-hour eligibility window for catch-up and alert immediately on confirmed detection. Do not hold results for an hour. Measure retrieval separately from delivery. This is a target for observable public vacancies, not a guarantee for blocked, delayed-index or undated sources. Work through the numbered tasks in order, one reviewable change at a time. Recheck current code before editing. For each task add a failing offline regression test, fix it, run the suite, and report test names and residual limitations. File names below refer to `src/job_hunter/` unless a repository path is given. Use function names if line numbers move.
 
 Keep the existing 200-employer watchlist, screening rules, 48-hour window, encrypted snapshots, and single screened ntfy outbox. Preserve exclusions and per-host access controls. No paid services, account automation, access-control bypasses, secret values, plaintext databases in Git, or visibility changes. Never test with real notifications. Any new external scheduler, new credential, policy change or destructive production migration requires owner approval.
