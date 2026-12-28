@@ -318,6 +318,9 @@ class Pilot(unittest.TestCase):
             'Kafka is required. Experience with Databricks or Snowflake.',
             'Kafka is required. Snowflake and dbt are required, and Kafka is optional.',
             'Requirements: Databricks and Snowflake, dbt is optional.',
+            'Requirements: Docker and Apache Kafka.',
+            'Strong experience with Kubernetes and Prometheus.',
+            'Requisitos obrigatórios: Ansible e K8s.',
         ):
             with self.subTest(clause=clause):
                 job=self.job(description='Remote in Portugal. '+clause)
@@ -338,6 +341,8 @@ class Pilot(unittest.TestCase):
             'Requirements: GCP, BigQuery, Dataflow and Cloud Pub/Sub.',
             'Requirements: Azure, Azure Data Factory and Synapse.',
             'Requirements: Azure Databricks.',
+            'Requirements: Kubernetes (K8s). Nice to have: Docker and Prometheus.',
+            'Requirements: Ansible or Docker.',
             'Our other teams use Databricks, Snowflake and dbt.',
         ):
             with self.subTest(clause=clause):

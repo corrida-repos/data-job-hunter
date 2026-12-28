@@ -19,7 +19,7 @@ Vacancy alerts show the role and employer, source, first discovery time, publica
 
 The pay screen excludes an explicit Portugal annual salary below €50,000 when the entire stated range falls below that amount. Missing salary and ranges that reach €50,000 can qualify. Staff and Principal titles can qualify under the same vacancy criteria. Adjacent roles such as Cloud or Solution Architect need evidence of hands-on data delivery.
 
-The tool screen excludes vacancies that clearly require or center on at least two of these families: Databricks, Snowflake, Kafka, dbt, Google Cloud, and Azure. Services in the same cloud family count once. Optional mentions and a choice between tools do not count as simultaneous requirements.
+The tool screen excludes vacancies that clearly require or center on at least two of these families: Databricks, Snowflake, Kafka, dbt, Google Cloud, Azure, Kubernetes, Ansible, Docker, and Prometheus. Services in the same cloud family and aliases such as Kubernetes and K8s count once. Optional mentions and a choice between tools do not count as simultaneous requirements.
 
 The `--send` flag enables delivery to `NTFY_TOPIC`. A run without this flag records observations without sending anything. All sources write their individual status, elapsed time and coverage evidence, including zero-vacancy successful checks. State lives in `state/hunter.sqlite3`. To enable the limited browser renderer, install Playwright and use a local Chrome/Chromium executable.
 

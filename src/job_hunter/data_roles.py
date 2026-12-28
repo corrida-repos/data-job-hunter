@@ -29,7 +29,9 @@ UNFAMILIAR_TOOLS = re.compile(
     r'(?P<gcp>gcp|google cloud(?: platform)?|bigquery|dataflow|dataproc|'
     r'cloud composer|cloud pub/sub|cloud spanner)|'
     r'(?P<azure>azure|data factory|adf|synapse(?: analytics)?|'
-    r'azure data lake storage|adls|microsoft fabric|event hubs?))\b')
+    r'azure data lake storage|adls|microsoft fabric|event hubs?)|'
+    r'(?P<kubernetes>kubernetes|k8s)|(?P<ansible>ansible)|'
+    r'(?P<docker>docker)|(?P<prometheus>prometheus))\b')
 OPTIONAL_TOOL = (
     r'optional(?:ly)?|preferred|preferably|nice to have|a plus|desirable|'
     r'bonus|opcional(?:mente)?|preferencial(?:mente)?|valorizad[oa]|desejavel')
