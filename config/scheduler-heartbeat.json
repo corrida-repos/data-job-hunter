@@ -1,4 +1,4 @@
 {
-  "last_requested_at": "2026-12-31T21:22:46Z",
+  "last_requested_at": "2026-12-31T23:22:49Z",
   "reason": "Recovery scan requested: no active or queued hunter workflow and the latest verified broad scan finished more than 45 minutes ago."
 }
